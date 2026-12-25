@@ -11,6 +11,7 @@ exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for 
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
+value-object-pattern = false
 virtualenv = "2026-10-23T00:00:00Z"
 
 [manifest]
@@ -483,11 +484,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.3.0"
+version = "4.6.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/5a/5bdcce1c2256e39a5d0c9e67f3bfaccdf86d951b418b2efc8736a2a700e0/filelock-4.6.2.tar.gz", hash = "sha256:0b1f2853ba8e2497316a5c8df19f02c2d658d3c4374a24206a5c8a0b071f874a", size = 773826, upload-time = "2026-12-18T00:16:36.23Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
+    { url = "https://files.pythonhosted.org/packages/61/fe/ff61ca3deea39427f160258a1ab5219db9058893e3eca33f62c881d43614/filelock-4.6.2-py3-none-any.whl", hash = "sha256:115d34506566898db8d5ff1e2a09a7a5714442ba3e85c9865bd8fa77d7ce3a05", size = 250162, upload-time = "2026-12-18T00:16:34.519Z" },
 ]
 
 [[package]]
@@ -1075,7 +1076,6 @@ name = "object-mother-pattern"
 source = { editable = "." }
 dependencies = [
     { name = "faker" },
-    { name = "python-dateutil" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
     { name = "uuid6", marker = "python_full_version < '3.14'" },
 ]
@@ -1091,7 +1091,6 @@ all = [
     { name = "python-semantic-release" },
     { name = "ruff" },
     { name = "smokeshow" },
-    { name = "types-python-dateutil" },
     { name = "value-object-pattern" },
 ]
 coverage = [
@@ -1111,7 +1110,6 @@ lint = [
     { name = "pytest-randomly" },
     { name = "ruff" },
     { name = "smokeshow" },
-    { name = "types-python-dateutil" },
     { name = "value-object-pattern" },
 ]
 release = [
@@ -1125,14 +1123,10 @@ test = [
     { name = "smokeshow" },
     { name = "value-object-pattern" },
 ]
-types = [
-    { name = "types-python-dateutil" },
-]
 
 [package.metadata]
 requires-dist = [
-    { name = "faker", specifier = ">=28.0.0" },
-    { name = "python-dateutil", specifier = ">=2.9.0" },
+    { name = "faker", specifier = ">=36.1.0" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'", specifier = ">=4.4.0" },
     { name = "uuid6", marker = "python_full_version < '3.14'", specifier = ">=2025.0.1" },
 ]
@@ -1148,8 +1142,7 @@ all = [
     { name = "python-semantic-release", specifier = ">=10.0.2" },
     { name = "ruff", specifier = ">=0.11.10" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "types-python-dateutil", specifier = ">=2.9.0.20241206" },
-    { name = "value-object-pattern", specifier = ">=1.29.2" },
+    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
 coverage = [
     { name = "coverage", extras = ["toml"], specifier = ">=7.0.0" },
@@ -1164,8 +1157,7 @@ lint = [
     { name = "pytest-randomly", specifier = ">=3.0.0" },
     { name = "ruff", specifier = ">=0.11.10" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "types-python-dateutil", specifier = ">=2.9.0.20241206" },
-    { name = "value-object-pattern", specifier = ">=1.29.2" },
+    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
 release = [
     { name = "build", specifier = ">=1.2.2" },
@@ -1176,9 +1168,9 @@ test = [
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "pytest-randomly", specifier = ">=3.0.0" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "value-object-pattern", specifier = ">=1.29.2" },
+    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
-types = [{ name = "types-python-dateutil", specifier = ">=2.9.0.20241206" }]
+types = []
 
 [[package]]
 name = "packaging"
@@ -1427,18 +1419,6 @@ wheels = [
 ]
 
 [[package]]
-name = "python-dateutil"
-version = "2.9.0.post0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "six" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz", hash = "sha256:37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3", size = 342432, upload-time = "2024-03-01T18:36:20.211Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl", hash = "sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427", size = 229892, upload-time = "2024-03-01T18:36:18.57Z" },
-]
-
-[[package]]
 name = "python-discovery"
 version = "1.6.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1616,15 +1596,6 @@ wheels = [
 ]
 
 [[package]]
-name = "six"
-version = "1.17.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
-]
-
-[[package]]
 name = "smmap"
 version = "5.0.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1740,15 +1711,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/03/51/d33db42cc72ffd8c30777547b42d01f0cbf9d95a770457698d0174b3ed71/typer-0.27.3.tar.gz", hash = "sha256:d0396f770a560ab1b0a8504e13b5f254b728cedb05c61cf0359e944e50ce8901", size = 205303, upload-time = "2026-10-06T17:24:16.61Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/ea/2e31b67051e91a133189e9c000c222502ddc6969856416de0d095de4c0b0/typer-0.27.3-py3-none-any.whl", hash = "sha256:e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff", size = 123312, upload-time = "2026-10-06T17:24:15.054Z" },
-]
-
-[[package]]
-name = "types-python-dateutil"
-version = "2.9.0.20261029"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/3f/1c/1ffbe325ab57b36f134f6c9b1074bfa36ed2a169e530ff7a70fafd5c3bb4/types_python_dateutil-2.9.0.20261029.tar.gz", hash = "sha256:3258b491686c441d8074cfc8712308741900c9ff128a06421baec3767c503511", size = 17805, upload-time = "2026-10-29T07:44:22.644Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/c3/7972ebf51261cbe2b69d2e50117a2c4b121c530b4869c60cc5dcd7d8a628/types_python_dateutil-2.9.0.20261029-py3-none-any.whl", hash = "sha256:8fd04c6e1722d2523a74d6670596fc0007077651465b686f144ae1d200dcacf5", size = 18507, upload-time = "2026-10-29T07:44:21.529Z" },
 ]
 
 [[package]]

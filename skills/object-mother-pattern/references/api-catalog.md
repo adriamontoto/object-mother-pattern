@@ -344,6 +344,7 @@ from object_mother_pattern.mothers.internet import (
     HostMother,
     HttpHttpsUrlMother,
     HttpMethodMother,
+    HttpStatusCodeMother,
     HttpUrlMother,
     HttpsUrlMother,
     ImeiMother,
@@ -395,7 +396,7 @@ from object_mother_pattern.mothers.internet import (
 - `EmailAddressMother.rfc_create() -> str`
 - `EmailAddressMother.invalid_value() -> str`
 
-### HTTP Methods
+### HTTP Methods And Status Codes
 
 - `HttpMethodMother.create(*, value: str | None = None) -> str`
 - `HttpMethodMother.connect() -> str`
@@ -409,6 +410,77 @@ from object_mother_pattern.mothers.internet import (
 - `HttpMethodMother.query() -> str`
 - `HttpMethodMother.trace() -> str`
 - `HttpMethodMother.invalid_value() -> str`
+- `HttpStatusCodeMother.create(*, value: int | None = None) -> int`
+- `HttpStatusCodeMother.informational() -> int`
+- `HttpStatusCodeMother.successful() -> int`
+- `HttpStatusCodeMother.redirection() -> int`
+- `HttpStatusCodeMother.client_error() -> int`
+- `HttpStatusCodeMother.server_error() -> int`
+- `HttpStatusCodeMother.continue_() -> int`
+- `HttpStatusCodeMother.switching_protocols() -> int`
+- `HttpStatusCodeMother.processing() -> int`
+- `HttpStatusCodeMother.early_hints() -> int`
+- `HttpStatusCodeMother.upload_resumption_supported() -> int`
+- `HttpStatusCodeMother.ok() -> int`
+- `HttpStatusCodeMother.created() -> int`
+- `HttpStatusCodeMother.accepted() -> int`
+- `HttpStatusCodeMother.non_authoritative_information() -> int`
+- `HttpStatusCodeMother.no_content() -> int`
+- `HttpStatusCodeMother.reset_content() -> int`
+- `HttpStatusCodeMother.partial_content() -> int`
+- `HttpStatusCodeMother.multi_status() -> int`
+- `HttpStatusCodeMother.already_reported() -> int`
+- `HttpStatusCodeMother.im_used() -> int`
+- `HttpStatusCodeMother.multiple_choices() -> int`
+- `HttpStatusCodeMother.moved_permanently() -> int`
+- `HttpStatusCodeMother.found() -> int`
+- `HttpStatusCodeMother.see_other() -> int`
+- `HttpStatusCodeMother.not_modified() -> int`
+- `HttpStatusCodeMother.use_proxy() -> int`
+- `HttpStatusCodeMother.unused() -> int`
+- `HttpStatusCodeMother.temporary_redirect() -> int`
+- `HttpStatusCodeMother.permanent_redirect() -> int`
+- `HttpStatusCodeMother.bad_request() -> int`
+- `HttpStatusCodeMother.unauthorized() -> int`
+- `HttpStatusCodeMother.payment_required() -> int`
+- `HttpStatusCodeMother.forbidden() -> int`
+- `HttpStatusCodeMother.not_found() -> int`
+- `HttpStatusCodeMother.method_not_allowed() -> int`
+- `HttpStatusCodeMother.not_acceptable() -> int`
+- `HttpStatusCodeMother.proxy_authentication_required() -> int`
+- `HttpStatusCodeMother.request_timeout() -> int`
+- `HttpStatusCodeMother.conflict() -> int`
+- `HttpStatusCodeMother.gone() -> int`
+- `HttpStatusCodeMother.length_required() -> int`
+- `HttpStatusCodeMother.precondition_failed() -> int`
+- `HttpStatusCodeMother.content_too_large() -> int`
+- `HttpStatusCodeMother.uri_too_long() -> int`
+- `HttpStatusCodeMother.unsupported_media_type() -> int`
+- `HttpStatusCodeMother.range_not_satisfiable() -> int`
+- `HttpStatusCodeMother.expectation_failed() -> int`
+- `HttpStatusCodeMother.im_a_teapot() -> int`
+- `HttpStatusCodeMother.misdirected_request() -> int`
+- `HttpStatusCodeMother.unprocessable_content() -> int`
+- `HttpStatusCodeMother.locked() -> int`
+- `HttpStatusCodeMother.failed_dependency() -> int`
+- `HttpStatusCodeMother.too_early() -> int`
+- `HttpStatusCodeMother.upgrade_required() -> int`
+- `HttpStatusCodeMother.precondition_required() -> int`
+- `HttpStatusCodeMother.too_many_requests() -> int`
+- `HttpStatusCodeMother.request_header_fields_too_large() -> int`
+- `HttpStatusCodeMother.unavailable_for_legal_reasons() -> int`
+- `HttpStatusCodeMother.internal_server_error() -> int`
+- `HttpStatusCodeMother.not_implemented() -> int`
+- `HttpStatusCodeMother.bad_gateway() -> int`
+- `HttpStatusCodeMother.service_unavailable() -> int`
+- `HttpStatusCodeMother.gateway_timeout() -> int`
+- `HttpStatusCodeMother.http_version_not_supported() -> int`
+- `HttpStatusCodeMother.variant_also_negotiates() -> int`
+- `HttpStatusCodeMother.insufficient_storage() -> int`
+- `HttpStatusCodeMother.loop_detected() -> int`
+- `HttpStatusCodeMother.not_extended() -> int`
+- `HttpStatusCodeMother.network_authentication_required() -> int`
+- `HttpStatusCodeMother.invalid_value() -> int`
 
 ### IP Addresses, Networks, MAC, Ports
 

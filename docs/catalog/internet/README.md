@@ -5,7 +5,14 @@ Internet mothers generate web, network, and protocol-shaped test data.
 ## Imports
 
 ```python
-from object_mother_pattern.mothers.internet import DomainMother, EmailAddressMother, HttpMethodMother, HttpsUrlMother, PortMother
+from object_mother_pattern.mothers.internet import (
+    DomainMother,
+    EmailAddressMother,
+    HttpMethodMother,
+    HttpStatusCodeMother,
+    HttpsUrlMother,
+    PortMother,
+)
 ```
 
 ## URLs, Hosts, And Domains
@@ -19,11 +26,12 @@ from object_mother_pattern.mothers.internet import DomainMother, EmailAddressMot
 | `HostMother` | Host values. |
 | `DomainMother` | Domain values. |
 
-## HTTP Methods
+## HTTP Methods And Status Codes
 
 | Mother | Typical Uses |
 | --- | --- |
 | `HttpMethodMother` | Supported, case-sensitive HTTP request methods. |
+| `HttpStatusCodeMother` | HTTP response status codes from 100 through 599, with helpers per response class and every registered code. |
 
 ## Addresses, Networks, And Ports
 

@@ -1,7 +1,3 @@
-"""
-Test module for the EmailAddressMother class.
-"""
-
 from typing import Any
 
 from pytest import MonkeyPatch, mark, raises as assert_raises
@@ -12,14 +8,7 @@ from object_mother_pattern.mothers.people import UsernameMother
 
 
 def _domain_factory_that_fails_after_first_call() -> Any:
-    """
-    Create a domain factory that only supports explicit string-case calls.
-    """
-
     def factory(cls: type[DomainMother], /, **kwargs: object) -> str:
-        """
-        Create a test domain or fail like an exhausted random domain generator.
-        """
         if 'string_case' in kwargs:
             return 'example.com'
 
@@ -29,15 +18,9 @@ def _domain_factory_that_fails_after_first_call() -> Any:
 
 
 def _domain_factory_that_returns_one_oversized_domain() -> Any:
-    """
-    Create a domain factory that first returns an oversized domain.
-    """
     calls = 0
 
     def factory(cls: type[DomainMother], /, **kwargs: object) -> str:
-        """
-        Create one oversized domain and then valid test domains.
-        """
         nonlocal calls
         if 'string_case' in kwargs:
             return 'example.com'
@@ -52,23 +35,14 @@ def _domain_factory_that_returns_one_oversized_domain() -> Any:
 
 
 def _long_username_factory(cls: type[UsernameMother], /, **kwargs: object) -> str:
-    """
-    Create an oversized username for local-part validation tests.
-    """
     return 'x' * 65
 
 
 def _oversized_rfc_domain_factory(cls: type[DomainMother]) -> str:
-    """
-    Create an oversized RFC domain for fallback tests.
-    """
     return 'x' * 254
 
 
 def _assert_valid_email(value: str, *, min_length: int = 6, max_length: int = 254) -> None:
-    """
-    Assert that a generated email has the expected basic shape and length.
-    """
     local_part, domain_part = value.split('@')
 
     assert type(value) is str
@@ -80,17 +54,11 @@ def _assert_valid_email(value: str, *, min_length: int = 6, max_length: int = 25
 
 @mark.unit_testing
 def test_email_address_mother_create_method_happy_path() -> None:
-    """
-    Check that EmailAddressMother create method returns a valid email address.
-    """
     _assert_valid_email(EmailAddressMother.create(), min_length=8, max_length=64)
 
 
 @mark.unit_testing
 def test_email_address_mother_create_method_with_value() -> None:
-    """
-    Check that EmailAddressMother create method returns the provided value.
-    """
     value = 'ada@example.com'
 
     assert EmailAddressMother.create(value=value) == value
@@ -98,9 +66,6 @@ def test_email_address_mother_create_method_with_value() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_invalid_value_type() -> None:
-    """
-    Check that EmailAddressMother create method raises a TypeError when value is not a string.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother value must be a string.',
@@ -110,9 +75,6 @@ def test_email_address_mother_create_method_invalid_value_type() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_invalid_length_types() -> None:
-    """
-    Check that EmailAddressMother create method validates length parameter types.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother min_length must be an integer.',
@@ -128,9 +90,6 @@ def test_email_address_mother_create_method_invalid_length_types() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_invalid_length_bounds() -> None:
-    """
-    Check that EmailAddressMother create method validates length bounds.
-    """
     with assert_raises(
         expected_exception=ValueError,
         match='EmailAddressMother min_length must be at least 6.',
@@ -152,9 +111,6 @@ def test_email_address_mother_create_method_invalid_length_bounds() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_with_domain() -> None:
-    """
-    Check that EmailAddressMother create method uses the provided domain.
-    """
     value = EmailAddressMother.create(domain='example.com', string_case=StringCase.LOWERCASE)
 
     assert value.endswith('@example.com')
@@ -163,9 +119,6 @@ def test_email_address_mother_create_method_with_domain() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_invalid_domain_type() -> None:
-    """
-    Check that EmailAddressMother create method raises a TypeError when domain is not a string.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother domain must be a string.',
@@ -175,9 +128,6 @@ def test_email_address_mother_create_method_invalid_domain_type() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_domain_too_long() -> None:
-    """
-    Check that EmailAddressMother create method rejects an oversized provided domain.
-    """
     with assert_raises(
         expected_exception=ValueError,
         match='Domain "example.com" is too long',
@@ -187,9 +137,6 @@ def test_email_address_mother_create_method_domain_too_long() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_string_case_uppercase() -> None:
-    """
-    Check that EmailAddressMother can force uppercase local parts.
-    """
     value = EmailAddressMother.create(domain='example.com', string_case=StringCase.UPPERCASE)
 
     assert value.split('@')[0].isupper()
@@ -197,17 +144,11 @@ def test_email_address_mother_create_method_string_case_uppercase() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_string_case_mixedcase() -> None:
-    """
-    Check that EmailAddressMother accepts mixed-case generation.
-    """
     _assert_valid_email(EmailAddressMother.create(domain='example.com', string_case=StringCase.MIXEDCASE))
 
 
 @mark.unit_testing
 def test_email_address_mother_create_method_invalid_string_case_type() -> None:
-    """
-    Check that EmailAddressMother validates string_case type.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother string_case must be a StringCase.',
@@ -217,9 +158,6 @@ def test_email_address_mother_create_method_invalid_string_case_type() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_create_method_fallback_exact_short_length(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check deterministic fallback generation for exact short lengths.
-    """
     monkeypatch.setattr(DomainMother, 'create', _domain_factory_that_fails_after_first_call())
 
     assert EmailAddressMother.create(min_length=6, max_length=6, string_case=StringCase.LOWERCASE) == 'xx@a.b'
@@ -229,9 +167,6 @@ def test_email_address_mother_create_method_fallback_exact_short_length(monkeypa
 
 @mark.unit_testing
 def test_email_address_mother_create_method_retries_oversized_generated_domain(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check that create retries when a generated domain cannot satisfy length bounds.
-    """
     monkeypatch.setattr(DomainMother, 'create', _domain_factory_that_returns_one_oversized_domain())
 
     _assert_valid_email(
@@ -243,9 +178,6 @@ def test_email_address_mother_create_method_retries_oversized_generated_domain(m
 
 @mark.unit_testing
 def test_email_address_mother_create_method_fallback_exact_long_length(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check deterministic fallback generation when a max-length local part needs a custom domain.
-    """
     monkeypatch.setattr(DomainMother, 'create', _domain_factory_that_fails_after_first_call())
 
     assert len(EmailAddressMother.create(min_length=75, max_length=75, string_case=StringCase.LOWERCASE)) == 75
@@ -254,9 +186,6 @@ def test_email_address_mother_create_method_fallback_exact_long_length(monkeypat
 
 @mark.unit_testing
 def test_email_address_mother_create_method_fallback_range(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check fallback generation for range constraints.
-    """
     monkeypatch.setattr(DomainMother, 'create', _domain_factory_that_fails_after_first_call())
 
     _assert_valid_email(
@@ -268,9 +197,6 @@ def test_email_address_mother_create_method_fallback_range(monkeypatch: MonkeyPa
 
 @mark.unit_testing
 def test_email_address_mother_generate_local_part_rejects_long_values(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check local-part generation rejects values longer than RFC permits.
-    """
     monkeypatch.setattr(UsernameMother, 'create', classmethod(_long_username_factory))
 
     with assert_raises(
@@ -282,9 +208,6 @@ def test_email_address_mother_generate_local_part_rejects_long_values(monkeypatc
 
 @mark.unit_testing
 def test_email_address_mother_of_length_method_happy_path() -> None:
-    """
-    Check that EmailAddressMother of_length method returns an email of the requested length.
-    """
     length = 16
 
     assert len(EmailAddressMother.of_length(length=length)) == length
@@ -292,9 +215,6 @@ def test_email_address_mother_of_length_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_rfc_create_method_happy_path() -> None:
-    """
-    Check that EmailAddressMother rfc_create method returns an RFC-shaped email address.
-    """
     value = EmailAddressMother.rfc_create()
 
     _assert_valid_email(value)
@@ -303,15 +223,9 @@ def test_email_address_mother_rfc_create_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_email_address_mother_rfc_create_method_recovers_from_domain_error(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check that RFC generation retries transient domain-generation failures.
-    """
     calls = 0
 
     def domain_factory(cls: type[DomainMother]) -> str:
-        """
-        Fail once and then return a valid RFC domain.
-        """
         nonlocal calls
         calls += 1
         if calls == 1:
@@ -325,9 +239,6 @@ def test_email_address_mother_rfc_create_method_recovers_from_domain_error(monke
 
 @mark.unit_testing
 def test_email_address_mother_rfc_create_method_fallback(monkeypatch: MonkeyPatch) -> None:
-    """
-    Check that RFC generation falls back after exhausting invalid domains.
-    """
     monkeypatch.setattr(DomainMother, 'rfc_create', classmethod(_oversized_rfc_domain_factory))
 
     _assert_valid_email(EmailAddressMother.rfc_create())
@@ -335,7 +246,4 @@ def test_email_address_mother_rfc_create_method_fallback(monkeypatch: MonkeyPatc
 
 @mark.unit_testing
 def test_email_address_mother_invalid_value_method() -> None:
-    """
-    Check that invalid_value returns a string.
-    """
     assert type(EmailAddressMother.invalid_value()) is str

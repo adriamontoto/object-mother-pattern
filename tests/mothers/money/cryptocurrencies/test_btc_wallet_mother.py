@@ -1,7 +1,3 @@
-"""
-Test module for the BtcWalletMother class.
-"""
-
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import IntegerMother, StringCase, StringMother
@@ -10,9 +6,6 @@ from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 
 @mark.unit_testing
 def test_btc_wallet_mother_happy_path() -> None:
-    """
-    Test BtcWalletMother happy path.
-    """
     value = BtcWalletMother.create()
 
     assert type(value) is str
@@ -21,9 +14,6 @@ def test_btc_wallet_mother_happy_path() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_value() -> None:
-    """
-    Test BtcWalletMother create method with value.
-    """
     value = BtcWalletMother.create()
 
     assert BtcWalletMother.create(value=value) == value
@@ -31,9 +21,6 @@ def test_btc_wallet_mother_value() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_random_word_number() -> None:
-    """
-    Test BtcWalletMother create method with random word number.
-    """
     word_number = IntegerMother.positive()
     value = BtcWalletMother.create(word_number=word_number)
 
@@ -43,9 +30,6 @@ def test_btc_wallet_mother_random_word_number() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_value_type() -> None:
-    """
-    Test BtcWalletMother create method with invalid value type.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='BtcWalletMother value must be a string.',
@@ -55,9 +39,6 @@ def test_btc_wallet_mother_invalid_value_type() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_word_number_type() -> None:
-    """
-    Test BtcWalletMother create method with invalid word_number type.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='BtcWalletMother word_number must be an integer.',
@@ -67,9 +48,6 @@ def test_btc_wallet_mother_invalid_word_number_type() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_word_number_value() -> None:
-    """
-    Test BtcWalletMother create method with invalid word_number value.
-    """
     with assert_raises(
         expected_exception=ValueError,
         match='BtcWalletMother word_number must be greater than or equal to 1.',
@@ -79,17 +57,11 @@ def test_btc_wallet_mother_invalid_word_number_value() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_type() -> None:
-    """
-    Test BtcWalletMother create method with invalid type.
-    """
     assert type(BtcWalletMother.invalid_type()) is not str
 
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_value() -> None:
-    """
-    Test BtcWalletMother invalid_value method.
-    """
     value = BtcWalletMother.invalid_value()
 
     assert type(value) is str
@@ -98,9 +70,6 @@ def test_btc_wallet_mother_invalid_value() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_lowercase_case() -> None:
-    """
-    Test BtcWalletMother create method with lowercase case.
-    """
     value = BtcWalletMother.create(string_case=StringCase.LOWERCASE)
 
     assert value.islower()
@@ -108,9 +77,6 @@ def test_btc_wallet_mother_lowercase_case() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_uppercase_case() -> None:
-    """
-    Test BtcWalletMother create method with uppercase case.
-    """
     value = BtcWalletMother.create(string_case=StringCase.UPPERCASE)
 
     assert value.isupper()
@@ -118,9 +84,6 @@ def test_btc_wallet_mother_uppercase_case() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_mixed_case() -> None:
-    """
-    Test BtcWalletMother create method with mixed case.
-    """
     value = BtcWalletMother.create(string_case=StringCase.MIXEDCASE)
 
     assert all(char.islower() or char.isupper() or char.isspace() for char in value)
@@ -128,9 +91,6 @@ def test_btc_wallet_mother_mixed_case() -> None:
 
 @mark.unit_testing
 def test_btc_wallet_mother_invalid_case() -> None:
-    """
-    Test BtcWalletMother create method with invalid case.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='BtcWalletMother string_case must be a StringCase.',

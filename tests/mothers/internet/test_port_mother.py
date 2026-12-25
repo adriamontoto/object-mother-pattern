@@ -1,7 +1,3 @@
-"""
-Test module for the PortMother class.
-"""
-
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers.internet import PortMother
@@ -10,9 +6,6 @@ from object_mother_pattern.mothers.primitives import IntegerMother
 
 @mark.unit_testing
 def test_port_mother_happy_path() -> None:
-    """
-    Test PortMother happy path.
-    """
     value = PortMother.create()
 
     assert type(value) is int
@@ -20,18 +13,12 @@ def test_port_mother_happy_path() -> None:
 
 
 def test_port_mother_value() -> None:
-    """
-    Test PortMother create method with value.
-    """
     value = IntegerMother.create(min=0, max=65535)
 
     assert PortMother.create(value=value) == value
 
 
 def test_port_mother_invalid_type() -> None:
-    """
-    Test PortMother create method with invalid type.
-    """
     with assert_raises(
         expected_exception=TypeError,
         match='PortMother value must be a integer.',
@@ -40,9 +27,6 @@ def test_port_mother_invalid_type() -> None:
 
 
 def test_port_mother_standard_ports() -> None:
-    """
-    Test PortMother standard port methods.
-    """
     assert PortMother.ftp_data() == 20
     assert PortMother.ftp_control() == 21
     assert PortMother.ssh() == 22
@@ -77,9 +61,6 @@ def test_port_mother_standard_ports() -> None:
 
 
 def test_port_mother_invalid_value() -> None:
-    """
-    Test PortMother invalid_value method.
-    """
     port = PortMother.invalid_value()
 
     assert type(port) is int

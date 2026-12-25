@@ -5,7 +5,7 @@ Internet mothers generate web, network, and protocol-shaped test data.
 ## Imports
 
 ```python
-from object_mother_pattern.mothers.internet import DomainMother, EmailAddressMother, HttpsUrlMother, PortMother
+from object_mother_pattern.mothers.internet import DomainMother, EmailAddressMother, HttpMethodMother, HttpsUrlMother, PortMother
 ```
 
 ## URLs, Hosts, And Domains
@@ -18,6 +18,12 @@ from object_mother_pattern.mothers.internet import DomainMother, EmailAddressMot
 | `HttpHttpsUrlMother` | HTTP or HTTPS URL values. |
 | `HostMother` | Host values. |
 | `DomainMother` | Domain values. |
+
+## HTTP Methods
+
+| Mother | Typical Uses |
+| --- | --- |
+| `HttpMethodMother` | Supported, case-sensitive HTTP request methods. |
 
 ## Addresses, Networks, And Ports
 

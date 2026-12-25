@@ -343,6 +343,7 @@ from object_mother_pattern.mothers.internet import (
     EmailAddressMother,
     HostMother,
     HttpHttpsUrlMother,
+    HttpMethodMother,
     HttpUrlMother,
     HttpsUrlMother,
     ImeiMother,
@@ -393,6 +394,21 @@ from object_mother_pattern.mothers.internet import (
 - `EmailAddressMother.of_length(*, length: int) -> str`
 - `EmailAddressMother.rfc_create() -> str`
 - `EmailAddressMother.invalid_value() -> str`
+
+### HTTP Methods
+
+- `HttpMethodMother.create(*, value: str | None = None) -> str`
+- `HttpMethodMother.connect() -> str`
+- `HttpMethodMother.delete() -> str`
+- `HttpMethodMother.get() -> str`
+- `HttpMethodMother.head() -> str`
+- `HttpMethodMother.options() -> str`
+- `HttpMethodMother.patch() -> str`
+- `HttpMethodMother.post() -> str`
+- `HttpMethodMother.put() -> str`
+- `HttpMethodMother.query() -> str`
+- `HttpMethodMother.trace() -> str`
+- `HttpMethodMother.invalid_value() -> str`
 
 ### IP Addresses, Networks, MAC, Ports
 

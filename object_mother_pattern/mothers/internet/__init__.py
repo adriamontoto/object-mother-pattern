@@ -3,6 +3,7 @@ from .domain_mother import DomainMother
 from .email_address_mother import EmailAddressMother
 from .host_mother import HostMother
 from .http_https_url_mother import HttpHttpsUrlMother
+from .http_method_mother import HttpMethodMother
 from .http_url_mother import HttpUrlMother
 from .https_url_mother import HttpsUrlMother
 from .imei_mother import ImeiMother
@@ -25,6 +26,7 @@ __all__ = (
     'EmailAddressMother',
     'HostMother',
     'HttpHttpsUrlMother',
+    'HttpMethodMother',
     'HttpUrlMother',
     'HttpsUrlMother',
     'ImeiMother',

@@ -3,6 +3,7 @@ from .nie_mother import NieMother
 from .nif_mother import NifMother
 from .nuss_mother import NussMother
 from .passport_mother import PassportMother
+from .phone_number_mother import PhoneNumberMother
 from .vehicle_plates import (
     AdministrativeTechnicianVehiclePlateMother,
     AirForceVehiclePlateMother,
@@ -54,6 +55,7 @@ __all__ = (
     'OrdinaryTruckVehiclePlateMother',
     'OrdinaryVehiclePlateMother',
     'PassportMother',
+    'PhoneNumberMother',
     'ProvincialSystemVehiclePlateMother',
     'StateMotorPoolVehiclePlateMother',
     'TemporalCompanyNotRegisteredVehiclePlateMother',

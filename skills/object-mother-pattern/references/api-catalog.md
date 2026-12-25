@@ -350,6 +350,8 @@ from object_mother_pattern.mothers.identifiers.countries.spain import (
 - `PhoneNumberMother.without_country_code() -> str`
 - `PhoneNumberMother.invalid_value() -> str`
 
+Generated phone numbers start with 6/7 (mobile) or 8/9 (landline). They may carry a `+34`, `34` or `0034` prefix with or without a space, and the digits may be grouped with spaces or hyphens. The `with_*` methods put one space after the prefix; `without_country_code()` has no prefix.
+
 ### Vehicle Plates
 
 All specific Spanish vehicle-plate mothers support:

@@ -54,7 +54,7 @@ from object_mother_pattern.mothers.identifiers.countries.spain import DniMother,
 | `NifMother` | Spanish NIF values. |
 | `NussMother` | Spanish social security identifier values. |
 | `PassportMother` | Spanish passport-like values. |
-| `PhoneNumberMother` | Spanish phone number values. |
+| `PhoneNumberMother` | Spanish mobile and landline numbers, with optional country prefix and digit grouping. |
 | `VehiclePlateMother` | Any supported Spanish vehicle plate format; supports `plate_type`, `exclude` and `string_case`. |
 
 ## Spanish Vehicle Plates

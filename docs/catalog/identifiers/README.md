@@ -25,12 +25,13 @@ from object_mother_pattern.mothers.identifiers.world import Iso3166Alpha2CodeMot
 
 | Mother | Typical Uses |
 | --- | --- |
-| `CountryTldMother` | Country top-level-domain test values. |
-| `Iso3166Alpha2CodeMother` | ISO 3166 alpha-2 code test values. |
-| `Iso3166Alpha3CodeMother` | ISO 3166 alpha-3 code test values. |
-| `Iso3166NumericCodeMother` | ISO 3166 numeric code test values. |
-| `PhoneCodeMother` | International phone code test values. |
-| `VinMother` | Vehicle identification number test values. |
+| `Bcp47LanguageTagMother` | BCP 47 language tags such as `es` or `es-ES`, with `language()` and `language_region()` helpers. |
+| `CountryTldMother` | Country code top-level domains such as `.es`. |
+| `Iso3166Alpha2CodeMother` | ISO 3166-1 alpha-2 codes, all 249 assigned codes in upper case. |
+| `Iso3166Alpha3CodeMother` | ISO 3166-1 alpha-3 codes, all 249 assigned codes in upper case. |
+| `Iso3166NumericCodeMother` | ISO 3166-1 numeric codes as `int`. |
+| `PhoneCodeMother` | International dialling codes such as `+34`. |
+| `VinMother` | 17-character VINs with a valid check digit. |
 
 ## Spanish Identifiers
 

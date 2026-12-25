@@ -235,6 +235,7 @@ Import:
 
 ```python
 from object_mother_pattern.mothers.identifiers.world import (
+    Bcp47LanguageTagMother,
     CountryTldMother,
     Iso3166Alpha2CodeMother,
     Iso3166Alpha3CodeMother,
@@ -244,6 +245,10 @@ from object_mother_pattern.mothers.identifiers.world import (
 )
 ```
 
+- `Bcp47LanguageTagMother.create(*, value: str | None = None) -> str`
+- `Bcp47LanguageTagMother.language() -> str`
+- `Bcp47LanguageTagMother.language_region() -> str`
+- `Bcp47LanguageTagMother.invalid_value() -> str`
 - `CountryTldMother.create(*, value: str | None = None) -> str`
 - `CountryTldMother.invalid_value() -> str`
 - `Iso3166Alpha2CodeMother.create(*, value: str | None = None) -> str`
@@ -256,6 +261,8 @@ from object_mother_pattern.mothers.identifiers.world import (
 - `PhoneCodeMother.invalid_value() -> str`
 - `VinMother.create(*, value: str | None = None) -> str`
 - `VinMother.invalid_value() -> str`
+
+World mothers return canonical formats: `.es`, `ES`, `ESP`, `724` (`int`) and `+34`. VINs carry a valid check digit at position 9.
 
 ## Spanish Identifiers
 
@@ -355,14 +362,12 @@ from object_mother_pattern.mothers.internet import (
     Ipv6AddressMother,
     Ipv6NetworkMother,
     KebabCaseKeyMother,
-    KebabCaseKeyMother,
     KeyMother,
     MacAddressMother,
     MediaTypeMother,
     PortMother,
     SemanticVersionMother,
     SlugMother,
-    SnakeCaseKeyMother,
     SnakeCaseKeyMother,
     UrlMother,
     UserAgentMother,

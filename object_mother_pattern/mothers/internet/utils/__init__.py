@@ -19,7 +19,9 @@ def get_aws_cloud_regions() -> tuple[str, ...]:
         .read_text(encoding='utf-8')
         .splitlines()
     )
-    filtered_lines = tuple(line for line in lines if not line.startswith('#') and (_line := line.strip().lower()))
+    filtered_lines = tuple(
+        stripped for line in lines if (stripped := line.strip().lower()) and not stripped.startswith('#')
+    )
 
     return filtered_lines
 
@@ -43,7 +45,7 @@ def get_tld_dict() -> dict[int, tuple[str, ...]]:
     )
 
     temp: dict[int, list[str]] = {}
-    tlds = tuple(line for line in lines if not line.startswith('#') and (_line := line.strip().lower()))
+    tlds = tuple(stripped for line in lines if (stripped := line.strip().lower()) and not stripped.startswith('#'))
     for tld in tlds:
         key = len(tld)
         temp.setdefault(key, []).append(tld)
@@ -70,7 +72,7 @@ def get_label_dict() -> dict[int, tuple[str, ...]]:
     )
 
     temp: dict[int, list[str]] = {}
-    labels = tuple(line for line in lines if not line.startswith('#') and (_line := line.strip().lower()))
+    labels = tuple(stripped for line in lines if (stripped := line.strip().lower()) and not stripped.startswith('#'))
     for label in labels:
         key = len(label)
         temp.setdefault(key, []).append(label)

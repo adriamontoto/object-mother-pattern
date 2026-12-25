@@ -1,4 +1,7 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
+from value_object_pattern.usables.money import IbanValueObject
 
 from object_mother_pattern.mothers import IbanMother
 
@@ -18,7 +21,7 @@ def _iban_is_valid(iban: str) -> bool:
 
 
 @mark.unit_testing
-def test_iban_mother_create_happy_path() -> None:
+def test_iban_mother_create_method_happy_path() -> None:
     value = IbanMother.create()
 
     assert type(value) is str
@@ -28,7 +31,7 @@ def test_iban_mother_create_happy_path() -> None:
 
 
 @mark.unit_testing
-def test_iban_mother_with_country_code() -> None:
+def test_iban_mother_create_method_with_country_code() -> None:
     value = IbanMother.create(country_code='DE')
 
     assert value.startswith('DE')
@@ -37,23 +40,39 @@ def test_iban_mother_with_country_code() -> None:
 
 
 @mark.unit_testing
-def test_iban_mother_with_value() -> None:
+def test_iban_mother_create_method_spanish_iban_has_valid_control_digits() -> None:
+    for _ in range(500):
+        value = IbanMother.create(country_code='ES')
+
+        assert len(value) == 24
+        assert value[2:].isdigit()
+        assert IbanValueObject(value=value).value == value
+
+
+@mark.unit_testing
+def test_iban_mother_spanish_control_digit_known_account() -> None:
+    assert IbanMother._spanish_control_digit(digits='0021000418') == 4
+    assert IbanMother._spanish_control_digit(digits='0200051332') == 5
+
+
+@mark.unit_testing
+def test_iban_mother_create_method_with_value() -> None:
     value = 'GB82WEST12345698765432'
 
     assert IbanMother.create(value=value) == value
 
 
 @mark.unit_testing
-def test_iban_mother_invalid_country_code() -> None:
+def test_iban_mother_create_method_invalid_country_code() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='IbanMother country_code must be one of',
+        match=escape(pattern=f'IbanMother country_code must be one of {sorted(IbanMother._COUNTRY_LENGTHS)}.'),
     ):
         IbanMother.create(country_code='ZZ')
 
 
 @mark.unit_testing
-def test_iban_mother_invalid_type() -> None:
+def test_iban_mother_invalid_type_method() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='IbanMother value must be a string.',
@@ -62,7 +81,7 @@ def test_iban_mother_invalid_type() -> None:
 
 
 @mark.unit_testing
-def test_iban_mother_invalid_country_code_type() -> None:
+def test_iban_mother_create_method_invalid_country_code_type() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='IbanMother country_code must be a string.',
@@ -71,7 +90,7 @@ def test_iban_mother_invalid_country_code_type() -> None:
 
 
 @mark.unit_testing
-def test_iban_mother_invalid_value() -> None:
+def test_iban_mother_invalid_value_method() -> None:
     invalid = IbanMother.invalid_value()
     assert type(invalid) is str
     if len(invalid) >= 4 and invalid[:2].isalpha():

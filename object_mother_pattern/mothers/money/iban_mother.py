@@ -23,8 +23,9 @@ class IbanMother(BaseMother[str]):
     Generate IBAN strings for tests.
 
     Generated values use one of the supported country lengths and compute the IBAN check digits with the mod-97
-    algorithm. Passing `value` returns the explicit value after type validation, which is useful when a test needs a
-    stable fixture. Passing `country_code` restricts generated values to that country.
+    algorithm. Spanish values also carry valid national control digits. Passing `value` returns the explicit value after
+    type validation, which is useful when a test needs a stable fixture. Passing `country_code` restricts generated
+    values to that country.
     """
 
     _COUNTRY_LENGTHS: ClassVar[dict[str, int]] = {
@@ -77,6 +78,7 @@ class IbanMother(BaseMother[str]):
     }
 
     _BBAN_CHARS: str = ascii_uppercase + digits
+    _SPANISH_CONTROL_WEIGHTS: tuple[int, ...] = (1, 2, 4, 8, 5, 10, 9, 7, 3, 6)
 
     @classmethod
     @override
@@ -105,7 +107,11 @@ class IbanMother(BaseMother[str]):
         length = cls._COUNTRY_LENGTHS[code]
         bban_length = length - 4
 
-        bban = ''.join(cls._random_bban_char() for _ in range(bban_length))
+        if code == 'ES':
+            bban = cls._random_spanish_bban()
+        else:
+            bban = ''.join(cls._random_bban_char() for _ in range(bban_length))
+
         checksum = cls._compute_checksum(code=code, bban=bban)
 
         return f'{code}{checksum}{bban}'
@@ -180,3 +186,34 @@ class IbanMother(BaseMother[str]):
         """
         index = randint(0, len(cls._BBAN_CHARS) - 1)  # noqa: S311
         return cls._BBAN_CHARS[index]
+
+    @classmethod
+    def _random_spanish_bban(cls) -> str:
+        """
+        Create a random Spanish BBAN: bank and branch (8 digits), control digits (2) and account number (10 digits).
+
+        Returns:
+            str: Random 20-digit Spanish BBAN with valid control digits.
+        """
+        bank_and_branch = f'{randint(a=0, b=10**8 - 1):08d}'  # noqa: S311
+        account = f'{randint(a=0, b=10**10 - 1):010d}'  # noqa: S311
+        first_control = cls._spanish_control_digit(digits=f'00{bank_and_branch}')
+        second_control = cls._spanish_control_digit(digits=account)
+
+        return f'{bank_and_branch}{first_control}{second_control}{account}'
+
+    @classmethod
+    def _spanish_control_digit(cls, *, digits: str) -> int:
+        """
+        Compute a Spanish account control digit with the weighted mod-11 algorithm.
+
+        Args:
+            digits (str): The 10 digits covered by the control digit.
+
+        Returns:
+            int: Control digit from 0 to 9.
+        """
+        total = sum(int(digit) * weight for digit, weight in zip(digits, cls._SPANISH_CONTROL_WEIGHTS, strict=True))
+        control = 11 - total % 11
+
+        return {10: 1, 11: 0}.get(control, control)

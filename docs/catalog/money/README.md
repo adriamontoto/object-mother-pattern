@@ -13,7 +13,7 @@ from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 
 | Mother | Typical Uses |
 | --- | --- |
-| `IbanMother` | IBAN values with supported country lengths and computed check digits. |
+| `IbanMother` | IBAN values with supported country lengths and computed check digits. Spanish values also have valid national control digits. |
 | `CreditCardMother` | Any supported credit-card brand. |
 | `VisaCreditCardMother` | Visa-like card numbers with Luhn checksum. |
 | `MastercardCreditCardMother` | Mastercard-like card numbers with Luhn checksum. |

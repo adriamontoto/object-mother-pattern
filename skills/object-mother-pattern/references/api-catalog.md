@@ -40,7 +40,7 @@ from object_mother_pattern import (
 Import:
 
 ```python
-from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother
+from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother, UnionMother
 ```
 
 ### BaseMother
@@ -65,6 +65,13 @@ from object_mother_pattern.models import BaseMother, DictMother, EnumerationMoth
 
 - `create(*, value: E | None = None, exclude: Iterable[E] | None = None) -> E`
 - `invalid_type(remove_types: Iterable[type[Any]] | None = None) -> Any`
+
+### UnionMother
+
+Parameterize it with a union of mothers, inline or as a base class: `UnionMother[IntegerMother | StringMother]`.
+
+- `create(*, value: Any | None = None) -> Any`
+- `invalid_type(*, remove_types: Iterable[type[Any]] | None = None) -> Any`: excludes every type that the mothers accept.
 
 ## Primitives
 

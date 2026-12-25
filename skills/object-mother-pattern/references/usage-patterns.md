@@ -56,7 +56,7 @@ from object_mother_pattern import (
     StringDatetimeMother,
     StringMother,
 )
-from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother
+from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother, UnionMother
 from object_mother_pattern.mothers.internet import EmailAddressMother, UrlMother
 from object_mother_pattern.mothers.identifiers.uuid import UuidV4Mother
 from object_mother_pattern.mothers.people import UsernameMother
@@ -108,6 +108,26 @@ status = StatusMother.create(exclude={Status.ARCHIVED})
 ```
 
 Use `create(value=...)` to validate that an explicit enum member belongs to the enum. Use `exclude=...` when the code path must avoid one or more enum values.
+
+## Unions
+
+Use `UnionMother` to create values with any of the mothers of a union, inline or as a named mother:
+
+```python
+from object_mother_pattern import IntegerMother, StringMother
+from object_mother_pattern.models import UnionMother
+
+value = UnionMother[IntegerMother | StringMother].create()
+
+
+class IdentifierMother(UnionMother[IntegerMother | StringMother]):
+    pass
+
+
+identifier = IdentifierMother.create()
+```
+
+`create()` selects a random mother. `create(value=...)` returns the result of the first mother that accepts the value, and raises `TypeError` when none does. The union can contain `None`, enumeration mothers, custom mothers and other union mothers. `value=None` always asks for a random value. Type checkers see the result as `Any`.
 
 ## Domain Selection
 

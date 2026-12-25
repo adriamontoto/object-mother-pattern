@@ -37,6 +37,7 @@ Read only the references needed for the task:
 - Keep random values out of exact assertions. Assert properties such as type, length, range, prefix, suffix, UUID version, URL scheme, or parsed components.
 - Date and datetime range helpers shift calendar years and clamp leap days to February 28 when necessary. Use explicit bounds for deterministic boundary tests.
 - Compose `ListMother` and `DictMother` with callables such as `IntegerMother.positive`, `StringMother.create`, or lambdas.
+- Combine mothers with `UnionMother[IntegerMother | StringMother]` when a value can have several types. See `references/usage-patterns.md`.
 - Treat generated financial, identifier, person, and network values as test fixtures only, not real credentials, identities, ownership proof, or production data.
 
 ## Common Imports

@@ -19,11 +19,12 @@ For deeper category references, use:
 | `EnumerationMother[E]` | Base class for enum value mothers. |
 | `ListMother` | Lists with optional length bounds and item factories. |
 | `DictMother` | Dictionaries with optional length bounds, key factories, and value factories. |
+| `UnionMother[A \| B]` | Values of any of the mothers of a union. |
 
 Import:
 
 ```python
-from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother
+from object_mother_pattern.models import BaseMother, DictMother, EnumerationMother, ListMother, UnionMother
 ```
 
 ## Primitives

@@ -212,7 +212,7 @@ The package includes mothers for:
 
 | Category | Examples |
 | --- | --- |
-| Models | `BaseMother`, `EnumerationMother`, `ListMother`, `DictMother` |
+| Models | `BaseMother`, `EnumerationMother`, `ListMother`, `DictMother`, `UnionMother` |
 | Primitives | `BooleanMother`, `BytesMother`, `FloatMother`, `IntegerMother`, `StringMother` |
 | Dates | `DateMother`, `DatetimeMother`, `StringDateMother`, `StringDatetimeMother`, times, durations, cron expressions, timezone mothers |
 | Identifiers | UUID mothers, ULIDs, language tags, Spanish identifiers, world/country code identifiers |

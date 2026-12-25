@@ -83,6 +83,26 @@ status = StatusMother.create(exclude={Status.ARCHIVED})
 
 `create(value=...)` validates that the provided value belongs to the configured enum.
 
+## Combine Mothers
+
+Use `UnionMother` to create values with any of the mothers of a union, inline or as a named mother:
+
+```python
+from object_mother_pattern import IntegerMother, StringMother
+from object_mother_pattern.models import UnionMother
+
+value = UnionMother[IntegerMother | StringMother].create()
+
+
+class IdentifierMother(UnionMother[IntegerMother | StringMother]):
+    pass
+
+
+identifier = IdentifierMother.create()
+```
+
+`create()` selects a random mother. `create(value=...)` returns the result of the first mother that accepts the value, and raises `TypeError` when none does. The union can contain `None`, enumeration mothers, custom mothers and other union mothers. `value=None` always asks for a random value. Type checkers see the result as `Any`.
+
 ## Create A Custom Mother
 
 New mothers should subclass `BaseMother[T]` and follow the local convention:

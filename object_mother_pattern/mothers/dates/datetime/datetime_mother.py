@@ -10,12 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from random import choice
 
-from dateutil.relativedelta import relativedelta
-
 from object_mother_pattern.models import BaseMother
+
+from .._calendar import shift_years
 
 
 class DatetimeMother(BaseMother[datetime]):
@@ -78,7 +78,7 @@ class DatetimeMother(BaseMother[datetime]):
 
         today = datetime.now(tz=UTC)
         if start_datetime is None:
-            start_datetime = today - relativedelta(years=100)
+            start_datetime = shift_years(value=today, years=-100)
 
         if end_datetime is None:
             end_datetime = today
@@ -135,7 +135,7 @@ class DatetimeMother(BaseMother[datetime]):
         """
         today = datetime.now(tz=UTC)
         if start_datetime is None:
-            start_datetime = today - relativedelta(years=100)
+            start_datetime = shift_years(value=today, years=-100)
 
         if end_datetime is None:
             end_datetime = today
@@ -157,17 +157,18 @@ class DatetimeMother(BaseMother[datetime]):
         if range < 0:
             raise ValueError('DatetimeMother range must be a positive integer.')
 
-        epsilon = relativedelta(days=1)
+        # Widening both windows by epsilon keeps them non-empty when range is 0.
+        epsilon = timedelta(days=1)
         return choice(  # noqa: S311
             seq=[
                 cls._random().date_time_between(
-                    start_date=start_datetime - relativedelta(years=range),
+                    start_date=shift_years(value=start_datetime, years=-range) - epsilon,
                     end_date=start_datetime - epsilon,
                     tzinfo=UTC,
                 ),
                 cls._random().date_time_between(
                     start_date=end_datetime + epsilon,
-                    end_date=end_datetime + relativedelta(years=range),
+                    end_date=shift_years(value=end_datetime, years=range) + epsilon,
                     tzinfo=UTC,
                 ),
             ]
@@ -185,6 +186,6 @@ class DatetimeMother(BaseMother[datetime]):
             datetime: Timezone-aware datetime.
         """
         if date.tzinfo is None:
-            date = date.replace(tzinfo=UTC)  # pragma: no cover
+            date = date.replace(tzinfo=UTC)
 
         return date

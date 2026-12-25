@@ -10,12 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from random import choice
 
-from dateutil.relativedelta import relativedelta
-
 from object_mother_pattern.models import BaseMother
+
+from .._calendar import shift_years
 
 
 class DateMother(BaseMother[date]):
@@ -82,7 +82,7 @@ class DateMother(BaseMother[date]):
 
         today = datetime.now(tz=UTC).date()
         if start_date is None:
-            start_date = today - relativedelta(years=100)
+            start_date = shift_years(value=today, years=-100)
 
         if end_date is None:
             end_date = today
@@ -137,7 +137,7 @@ class DateMother(BaseMother[date]):
         """
         today = datetime.now(tz=UTC).date()
         if start_date is None:
-            start_date = today - relativedelta(years=100)
+            start_date = shift_years(value=today, years=-100)
 
         if end_date is None:
             end_date = today
@@ -157,16 +157,17 @@ class DateMother(BaseMother[date]):
         if range < 0:
             raise ValueError('DateMother range must be a positive integer.')
 
-        epsilon = relativedelta(days=1)
+        # Widening both windows by epsilon keeps them non-empty when range is 0.
+        epsilon = timedelta(days=1)
         return choice(  # noqa: S311
             seq=[
                 cls._random().date_between(
-                    start_date=start_date - relativedelta(years=range),
+                    start_date=shift_years(value=start_date, years=-range) - epsilon,
                     end_date=start_date - epsilon,
                 ),
                 cls._random().date_between(
                     start_date=end_date + epsilon,
-                    end_date=end_date + relativedelta(years=range),
+                    end_date=shift_years(value=end_date, years=range) + epsilon,
                 ),
             ]
         )

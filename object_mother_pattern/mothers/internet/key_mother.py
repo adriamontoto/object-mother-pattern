@@ -140,6 +140,97 @@ class KeyMother(BaseMother[str]):
         return cls.create(min_length=length, max_length=length)
 
     @classmethod
+    def snake_case(cls, *, min_length: int = 1, max_length: int = 64) -> str:
+        """
+        Create a random snake_case dotted key value.
+
+        Args:
+            min_length (int, optional): Minimum length of the key. Must be >= 1. Defaults to 1.
+            max_length (int, optional): Maximum length of the key. Must be >= 1 and >= `min_length`. Defaults to 64.
+
+        Raises:
+            TypeError: If `min_length` is not an integer.
+            TypeError: If `max_length` is not an integer.
+            ValueError: If `min_length` is less than 1.
+            ValueError: If `max_length` is less than 1.
+            ValueError: If `min_length` is greater than `max_length`.
+
+        Returns:
+            str: A randomly generated snake_case dotted key value.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import KeyMother
+
+        key = KeyMother.snake_case()
+        print(key)
+        # >>> account.api_keys.rotate_after_days
+        ```
+        """
+        return cls._formatted_case(min_length=min_length, max_length=max_length, separator='_')
+
+    @classmethod
+    def kebab_case(cls, *, min_length: int = 1, max_length: int = 64) -> str:
+        """
+        Create a random kebab-case dotted key value.
+
+        Args:
+            min_length (int, optional): Minimum length of the key. Must be >= 1. Defaults to 1.
+            max_length (int, optional): Maximum length of the key. Must be >= 1 and >= `min_length`. Defaults to 64.
+
+        Raises:
+            TypeError: If `min_length` is not an integer.
+            TypeError: If `max_length` is not an integer.
+            ValueError: If `min_length` is less than 1.
+            ValueError: If `max_length` is less than 1.
+            ValueError: If `min_length` is greater than `max_length`.
+
+        Returns:
+            str: A randomly generated kebab-case dotted key value.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import KeyMother
+
+        key = KeyMother.kebab_case()
+        print(key)
+        # >>> account.api-keys.rotate-after-days
+        ```
+        """
+        return cls._formatted_case(min_length=min_length, max_length=max_length, separator='-')
+
+    @classmethod
+    def _formatted_case(cls, *, min_length: int, max_length: int, separator: str) -> str:
+        """
+        Create a dotted key whose inner segments use the provided separator.
+
+        Args:
+            min_length (int): Minimum length of the key.
+            max_length (int): Maximum length of the key.
+            separator (str): Separator to use inside each dotted key segment.
+
+        Returns:
+            str: A randomly generated formatted dotted key value.
+        """
+        cls.create(min_length=min_length, max_length=max_length)
+        total_length = randint(a=min_length, b=max_length)  # noqa: S311
+        dot_count = cls._separator_count(total_length=total_length)
+        segment_lengths = cls._segment_lengths(
+            total_alphanumeric=total_length - dot_count,
+            total_segments=dot_count + 1,
+        )
+
+        return '.'.join(
+            StringMother._create_delimited_case(
+                min_length=segment_length,
+                max_length=segment_length,
+                characters=cls._ALPHANUMERIC,
+                separator=separator,
+            )
+            for segment_length in segment_lengths
+        )
+
+    @classmethod
     def _separator_count(cls, *, total_length: int) -> int:
         """
         Generate the number of separators for a key with `total_length`.

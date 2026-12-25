@@ -1,3 +1,4 @@
+from re import escape
 from typing import Any
 
 from pytest import MonkeyPatch, mark, raises as assert_raises
@@ -74,13 +75,16 @@ def test_email_address_mother_create_method_invalid_value_type() -> None:
 
 
 @mark.unit_testing
-def test_email_address_mother_create_method_invalid_length_types() -> None:
+def test_email_address_mother_create_method_invalid_min_length_type() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother min_length must be an integer.',
     ):
         EmailAddressMother.create(min_length=IntegerMother.invalid_type())
 
+
+@mark.unit_testing
+def test_email_address_mother_create_method_invalid_max_length_type() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='EmailAddressMother max_length must be an integer.',
@@ -89,19 +93,25 @@ def test_email_address_mother_create_method_invalid_length_types() -> None:
 
 
 @mark.unit_testing
-def test_email_address_mother_create_method_invalid_length_bounds() -> None:
+def test_email_address_mother_create_method_min_length_too_small() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='EmailAddressMother min_length must be at least 6.',
     ):
         EmailAddressMother.create(min_length=5)
 
+
+@mark.unit_testing
+def test_email_address_mother_create_method_max_length_too_large() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='EmailAddressMother max_length must be at most 254.',
     ):
         EmailAddressMother.create(max_length=255)
 
+
+@mark.unit_testing
+def test_email_address_mother_create_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='EmailAddressMother min_length must be less than or equal to max_length.',
@@ -130,7 +140,7 @@ def test_email_address_mother_create_method_invalid_domain_type() -> None:
 def test_email_address_mother_create_method_domain_too_long() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='Domain "example.com" is too long',
+        match=escape(pattern='Domain "example.com" is too long to satisfy min_length 8.'),
     ):
         EmailAddressMother.create(min_length=8, max_length=8, domain='example.com')
 
@@ -196,7 +206,7 @@ def test_email_address_mother_create_method_fallback_range(monkeypatch: MonkeyPa
 
 
 @mark.unit_testing
-def test_email_address_mother_generate_local_part_rejects_long_values(monkeypatch: MonkeyPatch) -> None:
+def test_email_address_mother_generate_local_part_method_rejects_long_values(monkeypatch: MonkeyPatch) -> None:
     monkeypatch.setattr(UsernameMother, 'create', classmethod(_long_username_factory))
 
     with assert_raises(

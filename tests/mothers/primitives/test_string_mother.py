@@ -1369,7 +1369,7 @@ def test_string_mother_kebab_case_method_invalid_min_length_type() -> None:
 def test_string_mother_kebab_case_method_invalid_min_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be greater than or equal',
+        match='StringMother min_length must be greater than or equal to 0.',
     ):
         StringMother.kebab_case(min_length=-1)
 
@@ -1378,7 +1378,7 @@ def test_string_mother_kebab_case_method_invalid_min_length_value() -> None:
 def test_string_mother_kebab_case_method_invalid_max_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother max_length must be greater than or equal',
+        match='StringMother max_length must be greater than or equal to 0.',
     ):
         StringMother.kebab_case(max_length=-1)
 
@@ -1387,7 +1387,7 @@ def test_string_mother_kebab_case_method_invalid_max_length_value() -> None:
 def test_string_mother_kebab_case_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be less than or equal',
+        match='StringMother min_length must be less than or equal to max_length.',
     ):
         StringMother.kebab_case(min_length=2, max_length=1)
 
@@ -1436,7 +1436,7 @@ def test_string_mother_camel_case_method_invalid_min_length_type() -> None:
 def test_string_mother_camel_case_method_invalid_min_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be greater than or equal',
+        match='StringMother min_length must be greater than or equal to 0.',
     ):
         StringMother.camel_case(min_length=-1)
 
@@ -1445,7 +1445,7 @@ def test_string_mother_camel_case_method_invalid_min_length_value() -> None:
 def test_string_mother_camel_case_method_invalid_max_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother max_length must be greater than or equal',
+        match='StringMother max_length must be greater than or equal to 0.',
     ):
         StringMother.camel_case(max_length=-1)
 
@@ -1454,7 +1454,7 @@ def test_string_mother_camel_case_method_invalid_max_length_value() -> None:
 def test_string_mother_camel_case_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be less than or equal',
+        match='StringMother min_length must be less than or equal to max_length.',
     ):
         StringMother.camel_case(min_length=2, max_length=1)
 
@@ -1534,7 +1534,7 @@ def test_string_mother_snake_case_method_invalid_min_length_type() -> None:
 def test_string_mother_snake_case_method_invalid_min_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be greater than or equal',
+        match='StringMother min_length must be greater than or equal to 0.',
     ):
         StringMother.snake_case(min_length=-1)
 
@@ -1543,7 +1543,7 @@ def test_string_mother_snake_case_method_invalid_min_length_value() -> None:
 def test_string_mother_snake_case_method_invalid_max_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother max_length must be greater than or equal',
+        match='StringMother max_length must be greater than or equal to 0.',
     ):
         StringMother.snake_case(max_length=-1)
 
@@ -1552,7 +1552,7 @@ def test_string_mother_snake_case_method_invalid_max_length_value() -> None:
 def test_string_mother_snake_case_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be less than or equal',
+        match='StringMother min_length must be less than or equal to max_length.',
     ):
         StringMother.snake_case(min_length=2, max_length=1)
 
@@ -1601,7 +1601,7 @@ def test_string_mother_screaming_snake_case_method_invalid_min_length_type() -> 
 def test_string_mother_screaming_snake_case_method_invalid_min_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be greater than or equal',
+        match='StringMother min_length must be greater than or equal to 0.',
     ):
         StringMother.screaming_snake_case(min_length=-1)
 
@@ -1610,7 +1610,7 @@ def test_string_mother_screaming_snake_case_method_invalid_min_length_value() ->
 def test_string_mother_screaming_snake_case_method_invalid_max_length_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother max_length must be greater than or equal',
+        match='StringMother max_length must be greater than or equal to 0.',
     ):
         StringMother.screaming_snake_case(max_length=-1)
 
@@ -1619,6 +1619,6 @@ def test_string_mother_screaming_snake_case_method_invalid_max_length_value() ->
 def test_string_mother_screaming_snake_case_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='StringMother min_length must be less than or equal',
+        match='StringMother min_length must be less than or equal to max_length.',
     ):
         StringMother.screaming_snake_case(min_length=2, max_length=1)

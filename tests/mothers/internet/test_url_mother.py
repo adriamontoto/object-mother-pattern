@@ -1,4 +1,5 @@
 from ipaddress import ip_address
+from re import escape
 from urllib.parse import urlsplit
 
 from pytest import mark, raises as assert_raises
@@ -117,7 +118,7 @@ def test_url_mother_with_scheme_method_invalid_type() -> None:
 def test_url_mother_with_scheme_method_invalid_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='UrlMother scheme must start with a letter',
+        match=escape(pattern='UrlMother scheme must start with a letter and contain only letters, digits, +, -, or .'),
     ):
         UrlMother.with_scheme(scheme='1http')
 

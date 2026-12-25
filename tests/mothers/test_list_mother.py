@@ -46,13 +46,16 @@ def test_list_mother_create_method_invalid_value_type() -> None:
 
 
 @mark.unit_testing
-def test_list_mother_create_method_invalid_length_types() -> None:
+def test_list_mother_create_method_invalid_min_length_type() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='ListMother min_length must be an integer.',
     ):
         ListMother.create(min_length=IntegerMother.invalid_type())
 
+
+@mark.unit_testing
+def test_list_mother_create_method_invalid_max_length_type() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='ListMother max_length must be an integer.',
@@ -61,19 +64,25 @@ def test_list_mother_create_method_invalid_length_types() -> None:
 
 
 @mark.unit_testing
-def test_list_mother_create_method_invalid_length_bounds() -> None:
+def test_list_mother_create_method_negative_min_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='ListMother min_length must be greater than or equal to 0.',
     ):
         ListMother.create(min_length=-1)
 
+
+@mark.unit_testing
+def test_list_mother_create_method_negative_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='ListMother max_length must be greater than or equal to 0.',
     ):
         ListMother.create(max_length=-1)
 
+
+@mark.unit_testing
+def test_list_mother_create_method_min_length_greater_than_max_length() -> None:
     with assert_raises(
         expected_exception=ValueError,
         match='ListMother min_length must be less than or equal to max_length.',

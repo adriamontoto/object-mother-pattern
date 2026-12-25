@@ -11,12 +11,24 @@ else:
 
 
 from datetime import tzinfo
-from random import choice
+from functools import lru_cache
 from zoneinfo import ZoneInfo, available_timezones
 
 from value_object_pattern.usables.dates import TimezoneValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
+
+
+@lru_cache(maxsize=1)
+def _get_timezones() -> tuple[str, ...]:
+    """
+    Get the available timezone keys, sorted so a seed always picks the same timezone.
+
+    Returns:
+        tuple[str, ...]: Sorted IANA timezone keys.
+    """
+    return tuple(sorted(available_timezones()))
 
 
 class TimezoneMother(BaseMother[tzinfo]):
@@ -62,4 +74,4 @@ class TimezoneMother(BaseMother[tzinfo]):
 
             return value
 
-        return ZoneInfo(choice(seq=list(available_timezones())))  # noqa: S311
+        return ZoneInfo(choice(seq=_get_timezones()))  # noqa: S311

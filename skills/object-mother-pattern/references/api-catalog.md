@@ -47,6 +47,7 @@ from object_mother_pattern.models import BaseMother, DictMother, EnumerationMoth
 
 - `create(*, value: Any | None = None) -> T`
 - `invalid_type(*, remove_types: Iterable[type[Any]] | None = None) -> Any`
+- `seed(*, value: int | None) -> None`: seeds the random values of all mothers; `None` makes them unpredictable again.
 
 ### ListMother
 

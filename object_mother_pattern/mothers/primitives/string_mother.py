@@ -11,7 +11,6 @@ else:
 
 
 from base64 import b16encode, b32encode, b64encode
-from random import choice, randint, sample
 
 from value_object_pattern.usables import (
     IntegerValueObject,
@@ -21,6 +20,7 @@ from value_object_pattern.usables import (
 )
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint, sample
 
 from .bytes_mother import BytesMother
 from .utils.alphabets import (

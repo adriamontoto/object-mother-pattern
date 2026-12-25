@@ -10,7 +10,6 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import randint
 from string import ascii_uppercase, digits
 from typing import ClassVar
 
@@ -18,6 +17,7 @@ from value_object_pattern.usables import StringValueObject
 from value_object_pattern.usables.money import IbanValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 

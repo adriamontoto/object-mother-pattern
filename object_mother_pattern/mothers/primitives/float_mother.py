@@ -12,12 +12,12 @@ else:
 
 from fractions import Fraction
 from math import ceil, floor
-from random import choice, randint
 from typing import Any, Iterable
 
 from value_object_pattern.usables import NumberValueObject, PositiveNumberValueObject, PositiveOrZeroIntegerValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint
 
 
 class FloatMother(BaseMother[float]):

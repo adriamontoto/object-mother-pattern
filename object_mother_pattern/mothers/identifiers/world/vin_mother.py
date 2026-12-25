@@ -10,12 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
 from typing import ClassVar
 
 from value_object_pattern.usables.identifiers.world import VinValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 

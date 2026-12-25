@@ -10,11 +10,10 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import randbytes, randint
-
 from value_object_pattern.usables import BytesValueObject, PositiveIntegerValueObject, PositiveOrZeroIntegerValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import randbytes, randint
 
 
 class BytesMother(BaseMother[bytes]):

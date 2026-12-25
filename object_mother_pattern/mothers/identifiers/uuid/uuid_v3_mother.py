@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
 from uuid import NAMESPACE_DNS, NAMESPACE_OID, NAMESPACE_URL, NAMESPACE_X500, UUID, uuid3
 
 from value_object_pattern.usables import StringValueObject
 from value_object_pattern.usables.identifiers import UuidV3ValueObject, UuidValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 from object_mother_pattern.mothers import StringMother
 
 

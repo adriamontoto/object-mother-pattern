@@ -16,8 +16,10 @@ from typing import Any, Generic, Iterable, TypeVar, get_args, get_origin
 
 from value_object_pattern import ValueObject
 from value_object_pattern.models.collections import ListValueObject
+from value_object_pattern.usables import IntegerValueObject
 
 from ._invalid_type import create_invalid_type
+from ._random import seed
 
 T = TypeVar('T')
 
@@ -160,6 +162,40 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
             remove_types.add(cls._target_type())
 
         return create_invalid_type(remove_types=remove_types)
+
+    @classmethod
+    def seed(cls, *, value: int | None) -> None:
+        """
+        Seed the random values of all the mothers, so the same seed creates the same values again.
+
+        A seed also fixes the current time of the mothers to the start of the current UTC day, so date, datetime, ULID
+        and UUID values stay the same during that day. `None` makes the values unpredictable again. The
+        `OBJECT_MOTHER_PATTERN_SEED` environment variable seeds the mothers on import, and pytest-randomly seeds them
+        before each test with its `--randomly-seed` value.
+
+        Args:
+            value (int | None): Seed of the random values, or None to make them unpredictable again.
+
+        Raises:
+            TypeError: If the provided `value` is not an integer.
+
+        Example:
+        ```python
+        from object_mother_pattern import IntegerMother
+        from object_mother_pattern.models import BaseMother
+
+        BaseMother.seed(value=42)
+        first = IntegerMother.create()
+
+        BaseMother.seed(value=42)
+        print(IntegerMother.create() == first)
+        # >>> True
+        ```
+        """
+        if value is not None:
+            IntegerValueObject(value=value, title=cls.__name__, parameter='value')
+
+        seed(value=value)
 
     @classmethod
     def _target_type(cls) -> Any:

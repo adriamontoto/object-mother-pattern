@@ -11,12 +11,12 @@ else:
 
 
 from collections.abc import Callable, Hashable
-from random import randint
 from typing import Any, TypeVar, cast
 
 from value_object_pattern.models.collections import DictValueObject
 from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
 
+from ._random import randint
 from .base_mother import BaseMother
 
 K = TypeVar('K', bound=Hashable)

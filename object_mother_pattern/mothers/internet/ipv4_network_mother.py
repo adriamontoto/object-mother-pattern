@@ -11,11 +11,11 @@ else:
 
 
 from ipaddress import IPv4Network
-from random import getrandbits, randint
 
 from value_object_pattern.usables.internet import Ipv4NetworkValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import getrandbits, randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 

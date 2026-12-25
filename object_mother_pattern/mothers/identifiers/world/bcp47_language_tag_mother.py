@@ -10,11 +10,10 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
-
 from value_object_pattern.usables.identifiers.world import Bcp47LanguageTagValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .utils import get_bcp47_language_subtags, get_iso3166_alpha2_codes

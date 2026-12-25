@@ -1,4 +1,4 @@
-from random import randint
+from object_mother_pattern.models._random import randint
 
 
 def generate_luhn_number(*, prefix: str, length: int) -> str:

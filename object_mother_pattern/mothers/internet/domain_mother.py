@@ -11,13 +11,13 @@ else:
 
 
 from functools import lru_cache
-from random import choice, randint, sample
 from typing import Callable, assert_never
 
 from value_object_pattern.usables import BooleanValueObject, IntegerValueObject
 from value_object_pattern.usables.internet import DomainValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint, sample
 from object_mother_pattern.mothers import StringCase
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother

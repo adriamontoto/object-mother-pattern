@@ -11,11 +11,11 @@ else:
 
 
 from datetime import timedelta
-from random import randint
 
 from value_object_pattern.usables.dates import DurationValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import randint
 
 
 class DurationMother(BaseMother[timedelta]):

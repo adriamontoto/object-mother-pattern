@@ -128,7 +128,7 @@ Architecture conventions:
 
 - New mothers should subclass `object_mother_pattern.models.BaseMother[T]`.
 - `create()` should accept an optional explicit `value` when consistent with nearby mothers, validate it, and return it unchanged when valid.
-- Random generation uses standard-library `random`; do not add a new randomness dependency without a clear need.
+- Random generation uses the shared generator in `object_mother_pattern/models/_random.py`, so `BaseMother.seed()` makes every mother reproducible. Import `choice`, `randint` and the other functions from it, not from the standard-library `random` module. Use its `now()` instead of `datetime.now()`, and its `random_uuid()` or `time_uuid()` instead of the `uuid` functions. Do not add a new randomness dependency without a clear need.
 - Keep domain mothers in the closest existing category under `object_mother_pattern/mothers/`.
 - Add public exports only when the mother is intended for package users.
 - Keep static data files, such as word or region lists, under the relevant `utils/` package.

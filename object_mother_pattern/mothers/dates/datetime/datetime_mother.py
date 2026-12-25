@@ -11,12 +11,12 @@ else:
 
 
 from datetime import UTC, datetime, timedelta
-from random import choice, randint
 
 from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
 from value_object_pattern.usables.dates import DatetimeValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, now, randint
 
 from .._calendar import out_of_range_windows, shift_years
 
@@ -78,7 +78,7 @@ class DatetimeMother(BaseMother[datetime]):
 
             return value
 
-        today = datetime.now(tz=UTC)
+        today = now()
         if start_datetime is None:
             start_datetime = shift_years(value=today, years=-100)
 
@@ -134,7 +134,7 @@ class DatetimeMother(BaseMother[datetime]):
         # >>> 2055-07-08 15:30:49.091827+00:00
         ```
         """
-        today = datetime.now(tz=UTC)
+        today = now()
         if start_datetime is None:
             start_datetime = shift_years(value=today, years=-100)
 

@@ -10,11 +10,10 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
-
 from value_object_pattern.usables.identifiers.world import Iso3166NumericCodeValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 
 from .utils import get_iso3166_numeric_codes
 

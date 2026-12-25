@@ -188,6 +188,7 @@ Hardcoded values are still the best choice when the value is the point of the te
 - Use fixed literals for exact serialization, snapshots, URLs, JSON, SQL, error messages, and UI copy.
 - Use explicit boundary values for deliberate limits such as minimum length, maximum length, zero, one, empty strings, first date, last date, or a known invalid format.
 - Use a known literal when reproducing a specific bug.
+- Use `BaseMother.seed(value=...)`, the `OBJECT_MOTHER_PATTERN_SEED` environment variable, or pytest-randomly's `--randomly-seed` to create the same random values again. See the [testing guide](docs/testing/README.md#reproducing-random-values).
 - Use `create(value=...)` when you want an explicit value but still want the mother to validate that it belongs to the expected shape.
 
 ```python

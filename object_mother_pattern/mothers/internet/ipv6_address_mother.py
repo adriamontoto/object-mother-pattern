@@ -11,11 +11,11 @@ else:
 
 
 from ipaddress import IPv6Address
-from random import getrandbits
 
 from value_object_pattern.usables.internet import Ipv6AddressValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import getrandbits
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 

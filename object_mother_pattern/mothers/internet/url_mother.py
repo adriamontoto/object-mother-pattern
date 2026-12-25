@@ -10,7 +10,6 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
 from re import Pattern, compile as re_compile
 from typing import Final
 
@@ -18,6 +17,7 @@ from value_object_pattern.usables import StringValueObject
 from value_object_pattern.usables.internet import UrlValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 from object_mother_pattern.mothers import StringMother
 
 from .host_mother import HostMother

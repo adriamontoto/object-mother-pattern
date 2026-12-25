@@ -10,17 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-if version_info >= (3, 14):
-    from uuid import uuid7  # pragma: no cover
-else:
-    from uuid6 import uuid7  # pragma: no cover
-
-
 from uuid import UUID
 
 from value_object_pattern.usables.identifiers import UuidV7ValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import time_uuid
 
 
 class UuidV7Mother(BaseMother[UUID]):
@@ -68,6 +63,4 @@ class UuidV7Mother(BaseMother[UUID]):
 
             return value
 
-        uuid: UUID = uuid7()
-
-        return uuid
+        return time_uuid(version=7)

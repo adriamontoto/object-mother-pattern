@@ -11,12 +11,12 @@ else:
 
 
 from collections.abc import Callable
-from random import randint
 from typing import Any, TypeVar, cast
 
 from value_object_pattern.models.collections import ListValueObject
 from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
 
+from ._random import randint
 from .base_mother import BaseMother
 
 T = TypeVar('T')

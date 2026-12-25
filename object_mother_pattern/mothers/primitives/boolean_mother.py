@@ -10,11 +10,10 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import uniform
-
 from value_object_pattern.usables import BooleanValueObject, PositiveOrZeroFloatValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import uniform
 
 
 class BooleanMother(BaseMother[bool]):

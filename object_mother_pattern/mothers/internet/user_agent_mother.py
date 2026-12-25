@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice, randint
 from string import ascii_lowercase
 
 from value_object_pattern.usables import PositiveIntegerValueObject
 from value_object_pattern.usables.internet import UserAgentValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .utils._user_agents import create_browser_user_agent

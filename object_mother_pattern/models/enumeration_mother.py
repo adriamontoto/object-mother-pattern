@@ -13,10 +13,10 @@ else:
 from abc import ABC
 from enum import Enum
 from inspect import isclass
-from random import choice
 from typing import Any, Generic, Iterable, TypeVar, get_args, get_origin
 
 from ._invalid_type import create_invalid_type
+from ._random import choice
 
 E = TypeVar('E', bound=Enum)
 

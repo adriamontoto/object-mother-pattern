@@ -129,6 +129,28 @@ assert all(value > 0 for value in payload.values())
 
 Use exact dictionaries when the code under test branches on key names.
 
+## Reproducing Random Values
+
+All mothers share one random number generator. Seed it to create the same values again, for example to reproduce a failing test:
+
+```python
+from object_mother_pattern import IntegerMother
+from object_mother_pattern.models import BaseMother
+
+BaseMother.seed(value=42)
+first = IntegerMother.create()
+
+BaseMother.seed(value=42)
+assert IntegerMother.create() == first
+```
+
+- `BaseMother.seed(value=None)` makes the values unpredictable again.
+- The `OBJECT_MOTHER_PATTERN_SEED` environment variable seeds the mothers when the package is imported, for example `OBJECT_MOTHER_PATTERN_SEED=42 pytest`.
+- With pytest-randomly installed, the mothers are seeded before each test with the `--randomly-seed` value, so `pytest --randomly-seed=12345` reproduces the mother values of a previous run.
+- The generator is separate from the global `random` module, so calls to `random` in the code under test do not change the mother values.
+- A seed fixes the current time of the mothers to the start of the current UTC day. Date, datetime, ULID and UUID values with the same seed are the same during that UTC day and change on the next day.
+- Custom mothers that use the global `random` module are seeded by pytest-randomly, but not by `BaseMother.seed()` or the environment variable.
+
 ## Anti-Flakiness Checklist
 
 - Do not use generated strings in snapshots.

@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice, randint
 from string import ascii_lowercase
 from typing import assert_never
 
 from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint
 from object_mother_pattern.mothers import StringCase
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother

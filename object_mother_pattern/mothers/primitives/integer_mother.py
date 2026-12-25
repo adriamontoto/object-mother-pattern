@@ -10,8 +10,6 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice, randint
-
 from value_object_pattern.usables import (
     EvenIntegerValueObject,
     IntegerValueObject,
@@ -20,6 +18,7 @@ from value_object_pattern.usables import (
 )
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randint
 
 
 class IntegerMother(BaseMother[int]):

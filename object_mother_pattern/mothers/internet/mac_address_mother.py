@@ -11,13 +11,13 @@ else:
 
 
 from enum import StrEnum, unique
-from random import choice, randbytes, randrange
 from typing import assert_never
 
 from value_object_pattern import EnumerationValueObject
 from value_object_pattern.usables.internet import MacAddressValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, randbytes, randrange
 from object_mother_pattern.mothers import StringCase
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother

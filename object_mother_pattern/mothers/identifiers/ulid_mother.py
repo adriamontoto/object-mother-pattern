@@ -10,12 +10,10 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from datetime import UTC, datetime
-from random import getrandbits, randint
-
 from value_object_pattern.usables.identifiers import UlidValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import getrandbits, now, randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -73,7 +71,7 @@ class UlidMother(BaseMother[str]):
 
             return value
 
-        timestamp = randint(a=0, b=int(datetime.now(tz=UTC).timestamp() * 1000))  # noqa: S311
+        timestamp = randint(a=0, b=int(now().timestamp() * 1000))  # noqa: S311
 
         return cls._encode(number=(timestamp << cls._RANDOMNESS_BITS) | getrandbits(cls._RANDOMNESS_BITS))
 

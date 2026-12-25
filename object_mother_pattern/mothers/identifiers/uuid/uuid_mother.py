@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
 from uuid import UUID
 
 from value_object_pattern.models.collections import SetValueObject
 from value_object_pattern.usables.identifiers import UuidValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 
 from .uuid_v1_mother import UuidV1Mother
 from .uuid_v3_mother import UuidV3Mother

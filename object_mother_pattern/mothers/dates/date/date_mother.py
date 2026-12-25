@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from datetime import UTC, date, datetime, timedelta
-from random import choice, randint
+from datetime import date, timedelta
 
 from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
 from value_object_pattern.usables.dates import DateValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, now, randint
 
 from .._calendar import out_of_range_windows, shift_years
 
@@ -82,7 +82,7 @@ class DateMother(BaseMother[date]):
 
             return value
 
-        today = datetime.now(tz=UTC).date()
+        today = now().date()
         if start_date is None:
             start_date = shift_years(value=today, years=-100)
 
@@ -136,7 +136,7 @@ class DateMother(BaseMother[date]):
         # >>> 1881-01-28
         ```
         """
-        today = datetime.now(tz=UTC).date()
+        today = now().date()
         if start_date is None:
             start_date = shift_years(value=today, years=-100)
 

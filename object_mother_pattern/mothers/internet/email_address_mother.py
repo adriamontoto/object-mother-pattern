@@ -10,13 +10,13 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice
 from typing import assert_never
 
 from value_object_pattern.usables import IntegerValueObject
 from value_object_pattern.usables.internet import DomainValueObject, EmailAddressValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice
 from object_mother_pattern.mothers import StringCase, StringMother
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.people import UsernameMother

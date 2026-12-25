@@ -10,12 +10,11 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import randint
-
 from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
 from value_object_pattern.usables.internet import SemanticVersionValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 

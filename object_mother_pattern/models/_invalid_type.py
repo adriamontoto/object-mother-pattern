@@ -12,11 +12,12 @@ from functools import lru_cache
 from inspect import isclass
 from ipaddress import IPv4Address, IPv6Address
 from pathlib import Path
-from random import choice
 from re import Pattern, compile, escape
 from typing import Any
 from uuid import UUID
 from zoneinfo import ZoneInfo
+
+from ._random import choice
 
 
 @unique

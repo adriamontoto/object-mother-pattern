@@ -11,11 +11,11 @@ else:
 
 
 from ipaddress import IPv4Address, IPv4Network
-from random import choice, getrandbits, randint
 
 from value_object_pattern.usables.internet import Ipv4AddressValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import choice, getrandbits, randint
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 _PRIVATE_NETWORKS = (IPv4Network('10.0.0.0/8'), IPv4Network('172.16.0.0/12'), IPv4Network('192.168.0.0/16'))

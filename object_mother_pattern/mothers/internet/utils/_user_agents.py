@@ -2,7 +2,7 @@
 Templates and parts used to create user agents of current browsers.
 """
 
-from random import choice, randint
+from object_mother_pattern.models._random import choice, randint
 
 # Browsers freeze parts of these tokens on purpose: Windows 11 reports 10.0, and macOS reports 10_15_7 or 10.15.
 _DESKTOPS = (

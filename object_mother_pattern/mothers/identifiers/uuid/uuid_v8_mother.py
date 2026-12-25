@@ -10,17 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-if version_info >= (3, 14):
-    from uuid import uuid8  # pragma: no cover
-else:
-    from uuid6 import uuid8  # pragma: no cover
-
-
 from uuid import UUID
 
 from value_object_pattern.usables.identifiers import UuidV8ValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import random_uuid
 
 
 class UuidV8Mother(BaseMother[UUID]):
@@ -68,6 +63,4 @@ class UuidV8Mother(BaseMother[UUID]):
 
             return value
 
-        uuid: UUID = uuid8()
-
-        return uuid
+        return random_uuid(version=8)

@@ -10,11 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from value_object_pattern.usables.identifiers import UuidV4ValueObject
 
 from object_mother_pattern.models import BaseMother
+from object_mother_pattern.models._random import random_uuid
 
 
 class UuidV4Mother(BaseMother[UUID]):
@@ -62,4 +63,4 @@ class UuidV4Mother(BaseMother[UUID]):
 
             return value
 
-        return uuid4()
+        return random_uuid(version=4)

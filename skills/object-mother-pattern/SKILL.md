@@ -1,7 +1,7 @@
 ---
 name: object-mother-pattern
 description: Use this skill whenever a user is writing Python tests, pytest fixtures, validation tests, factories, or generated test data with the object-mother-pattern package. It teaches agents how to choose and call Object Mother classes, compose ListMother and DictMother, create custom BaseMother subclasses, update exports and docs, and avoid brittle random assertions. Trigger when prompts mention object mothers, object_mother_pattern, Object Mother Pattern, test data, invalid values, boundary values, UUIDs, dates, URLs, identifiers, credit cards, or package mother APIs.
-compatibility: Python projects using object-mother-pattern. The package supports Python 3.11 and newer; this repository tests Python 3.11, 3.12, 3.13, and 3.14.
+compatibility: Python projects using object-mother-pattern. The package supports Python 3.11 and newer; this repository tests Python 3.11, 3.12, 3.13, 3.14, and 3.15.
 ---
 
 # Object Mother Pattern
@@ -35,6 +35,8 @@ Read only the references needed for the task:
 - Use fixed literals for snapshots, serialization, exact strings, SQL, JSON, URLs, and reproduced bugs.
 - Use `create(value=...)` when a test needs a known value but should still exercise mother validation.
 - Keep random values out of exact assertions. Assert properties such as type, length, range, prefix, suffix, UUID version, URL scheme, or parsed components.
+- Date and datetime range helpers shift calendar years and clamp leap days to February 28 when necessary. Use explicit
+  bounds for deterministic boundary tests.
 - Compose `ListMother` and `DictMother` with callables such as `IntegerMother.positive`, `StringMother.create`, or lambdas.
 - Treat generated financial, identifier, person, and network values as test fixtures only, not real credentials, identities, ownership proof, or production data.
 

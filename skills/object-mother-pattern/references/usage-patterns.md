@@ -117,7 +117,7 @@ must avoid one or more enum values.
 
 - Use `StringMother` for generic string constraints.
 - Use `UsernameMother`, `FullNameMother`, `PasswordMother`, or `TextMother` for human-readable fixture shapes.
-- Use URL, host, domain, IP, network, port, key, slug, email, IMEI, AWS region, and user-agent mothers for internet-shaped data.
+- Use URL, host, domain, IP, network, port, HTTP method, HTTP status-code, key, slug, email, IMEI, AWS region, and user-agent mothers for internet-shaped data.
 - Use UUID version-specific mothers when code branches on UUID version.
 - Use Spanish/world identifier mothers only when that domain format is relevant.
 - Use brand-specific credit-card mothers when the brand matters; use `CreditCardMother` when any supported brand is acceptable.

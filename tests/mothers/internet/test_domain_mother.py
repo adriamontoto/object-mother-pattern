@@ -231,9 +231,18 @@ def test_domain_mother_create_method_min_permitted_min_labels_value() -> None:
 
 @mark.unit_testing
 def test_domain_mother_create_method_min_labels_random_value() -> None:
-    min_labels = IntegerMother.create(min=2, max=127)
+    min_labels = IntegerMother.create(min=2, max=126)
 
     DomainMother.create(min_length=4, max_length=253, min_labels=min_labels, max_labels=127)
+
+
+@mark.unit_testing
+def test_domain_mother_create_method_unfeasible_min_labels() -> None:
+    with assert_raises(
+        expected_exception=ValueError,
+        match='DomainMother could not generate a domain with the given length and label constraints.',
+    ):
+        DomainMother.create(min_length=4, max_length=253, min_labels=127, max_labels=127)
 
 
 @mark.unit_testing
@@ -308,28 +317,28 @@ def test_domain_mother_create_method_min_labels_greater_than_max_labels() -> Non
 
 
 @mark.unit_testing
-def test_domain_mother_lowercase_case() -> None:
+def test_domain_mother_create_method_lowercase_case() -> None:
     value = DomainMother.create(string_case=StringCase.LOWERCASE)
 
     assert value.islower()
 
 
 @mark.unit_testing
-def test_domain_mother_uppercase_case() -> None:
+def test_domain_mother_create_method_uppercase_case() -> None:
     value = DomainMother.create(string_case=StringCase.UPPERCASE)
 
     assert value.isupper()
 
 
 @mark.unit_testing
-def test_domain_mother_mixed_case() -> None:
+def test_domain_mother_create_method_mixed_case() -> None:
     value = DomainMother.create(string_case=StringCase.MIXEDCASE)
 
     assert all(char.islower() or char.isupper() or char.isdigit() or char == '-' or char == '.' for char in value)
 
 
 @mark.unit_testing
-def test_domain_mother_invalid_case() -> None:
+def test_domain_mother_create_method_invalid_case() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='DomainMother string_case must be a StringCase.',
@@ -338,7 +347,7 @@ def test_domain_mother_invalid_case() -> None:
 
 
 @mark.unit_testing
-def test_domain_mother_invalid_include_hyphens() -> None:
+def test_domain_mother_create_method_invalid_include_hyphens() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='DomainMother include_hyphens must be a boolean.',
@@ -347,7 +356,7 @@ def test_domain_mother_invalid_include_hyphens() -> None:
 
 
 @mark.unit_testing
-def test_domain_mother_invalid_include_numbers() -> None:
+def test_domain_mother_create_method_invalid_include_numbers() -> None:
     with assert_raises(
         expected_exception=TypeError,
         match='DomainMother include_numbers must be a boolean.',

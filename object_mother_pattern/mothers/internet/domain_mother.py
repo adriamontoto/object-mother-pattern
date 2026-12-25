@@ -161,6 +161,9 @@ class DomainMother(BaseMother[str]):
             except (ValueError, KeyError):
                 continue
 
+        else:
+            raise ValueError('DomainMother could not generate a domain with the given length and label constraints.')
+
         domain = cls._noisy_domain(domain=domain, include_hyphens=include_hyphens, include_numbers=include_numbers)
 
         match string_case:

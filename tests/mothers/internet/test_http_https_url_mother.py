@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.internet.uri import HttpHttpsUrlValueObject
 
@@ -21,11 +23,24 @@ def test_http_https_url_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_http_https_url_mother_create_method_invalid_value_type() -> None:
+    value = HttpHttpsUrlMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='HttpHttpsUrlMother value must be a string.',
+        match=escape(pattern=f'HttpHttpsUrlMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        HttpHttpsUrlMother.create(value=value)
+
+
+@mark.unit_testing
+def test_http_https_url_mother_create_method_invalid_value_format() -> None:
+    value = HttpHttpsUrlMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'HttpHttpsUrlMother value <<<{value}>>> is not a valid url.'),
     ):
-        HttpHttpsUrlMother.create(value=HttpHttpsUrlMother.invalid_type())
+        HttpHttpsUrlMother.create(value=value)
 
 
 @mark.unit_testing

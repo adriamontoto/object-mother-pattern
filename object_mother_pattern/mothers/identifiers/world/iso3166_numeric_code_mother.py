@@ -12,6 +12,8 @@ else:
 
 from random import choice
 
+from value_object_pattern.usables.identifiers.world import Iso3166NumericCodeValueObject
+
 from object_mother_pattern.models import BaseMother
 
 from .utils import get_iso3166_numeric_codes
@@ -46,6 +48,7 @@ class Iso3166NumericCodeMother(BaseMother[int]):
 
         Raises:
             TypeError: If the provided `value` is not an integer.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             int: A valid ISO 3166-1 numeric code.
@@ -60,8 +63,7 @@ class Iso3166NumericCodeMother(BaseMother[int]):
         ```
         """
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('Iso3166NumericCodeMother value must be an integer.')
+            Iso3166NumericCodeValueObject(value=value, title=cls.__name__)
 
             return value
 

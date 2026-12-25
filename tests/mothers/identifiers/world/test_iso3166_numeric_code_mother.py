@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world import Iso3166NumericCodeValueObject
 
@@ -36,11 +38,24 @@ def test_iso3166_numeric_code_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_iso3166_numeric_code_mother_create_method_invalid_value_type() -> None:
+    value = Iso3166NumericCodeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='Iso3166NumericCodeMother value must be an integer.',
+        match=escape(pattern=f'Iso3166NumericCodeMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        Iso3166NumericCodeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_iso3166_numeric_code_mother_create_method_invalid_value_format() -> None:
+    value = Iso3166NumericCodeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'Iso3166NumericCodeMother value <<<{value}>>> must be a positive integer.'),
     ):
-        Iso3166NumericCodeMother.create(value=Iso3166NumericCodeMother.invalid_type())
+        Iso3166NumericCodeMother.create(value=value)
 
 
 @mark.unit_testing

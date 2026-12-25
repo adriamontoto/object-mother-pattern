@@ -12,6 +12,13 @@ else:
 
 from random import choice, randint
 
+from value_object_pattern.usables import (
+    EvenIntegerValueObject,
+    IntegerValueObject,
+    OddIntegerValueObject,
+    PositiveIntegerValueObject,
+)
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -64,19 +71,15 @@ class IntegerMother(BaseMother[int]):
         ```
         """
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('IntegerMother value must be an integer.')
+            IntegerValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min) is not int:
-            raise TypeError('IntegerMother min value must be an integer.')
-
-        if type(max) is not int:
-            raise TypeError('IntegerMother max value must be an integer.')
+        IntegerValueObject(value=min, title=cls.__name__, parameter='min')
+        IntegerValueObject(value=max, title=cls.__name__, parameter='max')
 
         if min > max:
-            raise ValueError('IntegerMother min value must be less than or equal to max value.')
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 
         return randint(a=min, b=max)  # noqa: S311
 
@@ -209,11 +212,7 @@ class IntegerMother(BaseMother[int]):
         ```
         """
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('IntegerMother value must be an integer.')
-
-            if value % 2 != 0:
-                raise ValueError('IntegerMother value must be even.')
+            EvenIntegerValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -244,11 +243,7 @@ class IntegerMother(BaseMother[int]):
         ```
         """
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('IntegerMother value must be an integer.')
-
-            if value % 2 == 0:
-                raise ValueError('IntegerMother value must be odd.')
+            OddIntegerValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -284,20 +279,13 @@ class IntegerMother(BaseMother[int]):
         # >>> -163
         ```
         """
-        if type(min) is not int:
-            raise TypeError('IntegerMother min value must be an integer.')
-
-        if type(max) is not int:
-            raise TypeError('IntegerMother max value must be an integer.')
+        IntegerValueObject(value=min, title=cls.__name__, parameter='min')
+        IntegerValueObject(value=max, title=cls.__name__, parameter='max')
 
         if min > max:
-            raise ValueError('IntegerMother min value must be less than or equal to max value.')
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 
-        if type(range) is not int:
-            raise TypeError('IntegerMother range must be an integer.')
-
-        if range <= 0:
-            raise ValueError('IntegerMother range must be greater than 0.')
+        PositiveIntegerValueObject(value=range, title=cls.__name__, parameter='range')
 
         return choice(  # noqa: S311
             seq=(

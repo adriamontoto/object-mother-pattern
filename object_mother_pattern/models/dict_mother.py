@@ -14,10 +14,19 @@ from collections.abc import Callable, Hashable
 from random import randint
 from typing import Any, TypeVar, cast
 
+from value_object_pattern.models.collections import DictValueObject
+from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
+
 from .base_mother import BaseMother
 
 K = TypeVar('K', bound=Hashable)
 V = TypeVar('V')
+
+
+class _DictValueObject(DictValueObject[Any, Any]):
+    """
+    Ensure the provided value is a dict.
+    """
 
 
 class DictMother(BaseMother[dict[K, V]]):
@@ -124,8 +133,7 @@ class DictMother(BaseMother[dict[K, V]]):
         Returns:
             dict[K, V]: The provided dictionary value.
         """
-        if type(value) is not dict:
-            raise TypeError('DictMother value must be a dictionary.')
+        _DictValueObject(value=value, title=cls.__name__)
 
         return value
 
@@ -145,20 +153,12 @@ class DictMother(BaseMother[dict[K, V]]):
             ValueError: If `max_length` is less than 0.
             ValueError: If `min_length` is greater than `max_length`.
         """
-        if type(min_length) is not int:
-            raise TypeError('DictMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('DictMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('DictMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('DictMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('DictMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
     @classmethod
     def _ensure_mothers(
@@ -179,10 +179,10 @@ class DictMother(BaseMother[dict[K, V]]):
             TypeError: If `value_mother` is not callable.
         """
         if key_mother is not None and not callable(key_mother):
-            raise TypeError('DictMother key_mother must be callable.')
+            raise TypeError(f'{cls.__name__} key_mother <<<{key_mother}>>> must be callable. Got <<<{type(key_mother).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
         if value_mother is not None and not callable(value_mother):
-            raise TypeError('DictMother value_mother must be callable.')
+            raise TypeError(f'{cls.__name__} value_mother <<<{value_mother}>>> must be callable. Got <<<{type(value_mother).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
     @classmethod
     def _build(
@@ -214,7 +214,7 @@ class DictMother(BaseMother[dict[K, V]]):
         while len(values) < length:
             attempts += 1
             if attempts > max_attempts:
-                raise ValueError('DictMother key_mother must create enough unique keys.')
+                raise ValueError(f'{cls.__name__} key_mother <<<{key_mother}>>> must create at least <<<{length}>>> unique keys.')  # noqa: E501  # fmt: skip
 
             key = cast('K', len(values)) if key_mother is None else key_mother()
             cls._ensure_hashable_key(key=key)
@@ -240,7 +240,7 @@ class DictMother(BaseMother[dict[K, V]]):
         try:
             hash(key)
         except TypeError as exception:
-            raise TypeError('DictMother key_mother must create hashable keys.') from exception
+            raise TypeError(f'{cls.__name__} key <<<{key}>>> must be hashable. Got <<<{type(key).__name__}>>> type.') from exception  # noqa: E501  # fmt: skip
 
     @classmethod
     def empty(cls) -> dict[Any, Any]:

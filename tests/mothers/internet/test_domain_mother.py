@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import BooleanMother, IntegerMother, StringCase, StringMother
@@ -117,11 +119,24 @@ def test_domain_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_value_type() -> None:
+    value = DomainMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother value must be a string.',
+        match=escape(pattern=f'DomainMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(value=value)
+
+
+@mark.unit_testing
+def test_domain_mother_create_method_invalid_value_format() -> None:
+    value = DomainMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'DomainMother value <<<{value}>>> has not a valid top level domain.'),
     ):
-        DomainMother.create(value=DomainMother.invalid_type())
+        DomainMother.create(value=value)
 
 
 @mark.unit_testing
@@ -148,29 +163,33 @@ def test_domain_mother_create_method_min_length_random_value() -> None:
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_min_length_type() -> None:
+    min_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother min_length must be an integer.',
-    ):
-        DomainMother.create(min_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'DomainMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_min_length_too_small_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_length must be at least 4.',
+        match=escape(pattern='DomainMother min_length <<<3>>> must be greater than or equal to <<<4>>>.'),
     ):
         DomainMother.create(min_length=3)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_min_length_random_too_small_value() -> None:
+    min_length = IntegerMother.create(max=3)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_length must be at least 4.',
+        match=escape(pattern=f'DomainMother min_length <<<{min_length}>>> must be greater than or equal to <<<4>>>.'),
     ):
-        DomainMother.create(min_length=IntegerMother.create(max=3))
+        DomainMother.create(min_length=min_length)
 
 
 @mark.unit_testing
@@ -187,29 +206,33 @@ def test_domain_mother_create_method_max_length_random_value() -> None:
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_max_length_type() -> None:
+    max_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother max_length must be an integer.',
-    ):
-        DomainMother.create(max_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'DomainMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(max_length=max_length)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_max_length_too_large_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother max_length must be at most 253.',
+        match=escape(pattern='DomainMother max_length <<<254>>> must be lower than or equal to <<<253>>>.'),
     ):
         DomainMother.create(max_length=254)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_max_length_random_too_large_value() -> None:
+    max_length = IntegerMother.create(min=254, max=1000)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
+        match=escape(pattern=f'DomainMother max_length <<<{max_length}>>> must be lower than or equal to <<<253>>>.'),
     ):
-        DomainMother.create(max_length=IntegerMother.create(min=254))
+        DomainMother.create(max_length=max_length)
 
 
 @mark.unit_testing
@@ -219,8 +242,8 @@ def test_domain_mother_create_method_min_length_greater_than_max_length() -> Non
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_length must be less than or equal to max_length.',
-    ):
+        match=escape(pattern=f'DomainMother min_length <<<{max_length}>>> must be lower than or equal to max_length <<<{min_length}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DomainMother.create(min_length=max_length, max_length=min_length)
 
 
@@ -240,45 +263,51 @@ def test_domain_mother_create_method_min_labels_random_value() -> None:
 def test_domain_mother_create_method_unfeasible_min_labels() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother could not generate a domain with the given length and label constraints.',
-    ):
+        match=escape(pattern='DomainMother could not generate a domain with length between <<<4>>> and <<<253>>> and labels between <<<127>>> and <<<127>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DomainMother.create(min_length=4, max_length=253, min_labels=127, max_labels=127)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_min_labels_type() -> None:
+    min_labels = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother min_labels must be an integer.',
-    ):
-        DomainMother.create(min_labels=IntegerMother.invalid_type())
+        match=escape(pattern=f'DomainMother min_labels <<<{min_labels}>>> must be an integer. Got <<<{type(min_labels).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(min_labels=min_labels)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_min_labels_too_small_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_labels must be at least 2.',
+        match=escape(pattern='DomainMother min_labels <<<1>>> must be greater than or equal to <<<2>>>.'),
     ):
         DomainMother.create(min_labels=1)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_min_labels_random_negative_value() -> None:
+    min_labels = IntegerMother.create(max=1)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_labels must be at least 2.',
+        match=escape(pattern=f'DomainMother min_labels <<<{min_labels}>>> must be greater than or equal to <<<2>>>.'),
     ):
-        DomainMother.create(min_labels=IntegerMother.create(max=1))
+        DomainMother.create(min_labels=min_labels)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_max_labels_type() -> None:
+    max_labels = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother max_labels must be an integer.',
-    ):
-        DomainMother.create(max_labels=IntegerMother.invalid_type())
+        match=escape(pattern=f'DomainMother max_labels <<<{max_labels}>>> must be an integer. Got <<<{type(max_labels).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(max_labels=max_labels)
 
 
 @mark.unit_testing
@@ -290,18 +319,20 @@ def test_domain_mother_create_method_max_permitted_max_labels_value() -> None:
 def test_domain_mother_create_method_max_labels_too_large_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother max_labels must be at most 127.',
+        match=escape(pattern='DomainMother max_labels <<<128>>> must be lower than or equal to <<<127>>>.'),
     ):
         DomainMother.create(max_labels=128)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_max_labels_random_too_large_value() -> None:
+    max_labels = IntegerMother.create(min=128, max=253)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother max_labels must be at most 127.',
+        match=escape(pattern=f'DomainMother max_labels <<<{max_labels}>>> must be lower than or equal to <<<127>>>.'),
     ):
-        DomainMother.create(max_labels=IntegerMother.create(min=128, max=253))
+        DomainMother.create(max_labels=max_labels)
 
 
 @mark.unit_testing
@@ -311,8 +342,8 @@ def test_domain_mother_create_method_min_labels_greater_than_max_labels() -> Non
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DomainMother min_labels must be less than or equal to max_labels.',
-    ):
+        match=escape(pattern=f'DomainMother min_labels <<<{max_labels}>>> must be lower than or equal to max_labels <<<{min_labels}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DomainMother.create(min_labels=max_labels, max_labels=min_labels)
 
 
@@ -339,29 +370,42 @@ def test_domain_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother string_case must be a StringCase.',
-    ):
-        DomainMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'DomainMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_domain_mother_create_method_string_case_string_value() -> None:
+    value = DomainMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_include_hyphens() -> None:
+    include_hyphens = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother include_hyphens must be a boolean.',
-    ):
-        DomainMother.create(include_hyphens=BooleanMother.invalid_type())
+        match=escape(pattern=f'DomainMother include_hyphens <<<{include_hyphens}>>> must be a boolean. Got <<<{type(include_hyphens).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(include_hyphens=include_hyphens)
 
 
 @mark.unit_testing
 def test_domain_mother_create_method_invalid_include_numbers() -> None:
+    include_numbers = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother include_numbers must be a boolean.',
-    ):
-        DomainMother.create(include_numbers=BooleanMother.invalid_type())
+        match=escape(pattern=f'DomainMother include_numbers <<<{include_numbers}>>> must be a boolean. Got <<<{type(include_numbers).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.create(include_numbers=include_numbers)
 
 
 @mark.unit_testing
@@ -391,11 +435,13 @@ def test_domain_mother_of_length_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_domain_mother_of_length_method_invalid_length_type() -> None:
+    length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DomainMother min_length must be an integer.',
-    ):
-        DomainMother.of_length(length=IntegerMother.invalid_type())
+        match=escape(pattern=f'DomainMother min_length <<<{length}>>> must be an integer. Got <<<{type(length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DomainMother.of_length(length=length)
 
 
 @mark.unit_testing
@@ -438,3 +484,17 @@ def test_domain_mother_rfc_create_method_happy_path() -> None:
         assert domain_label in all_labels or '-' in domain_label or domain_label.isalnum()
         assert all(c.isalnum() or c == '-' for c in domain_label)
         assert not domain_label.startswith('-') and not domain_label.endswith('-')
+
+
+@mark.unit_testing
+def test_domain_mother_create_method_never_includes_excluded_numbers() -> None:
+    for _ in range(300):
+        value = DomainMother.create(include_numbers=False)
+
+        assert not any(character.isdigit() for character in value)
+
+
+@mark.unit_testing
+def test_domain_mother_create_method_never_includes_excluded_hyphens() -> None:
+    for _ in range(300):
+        assert '-' not in DomainMother.create(include_hyphens=False)

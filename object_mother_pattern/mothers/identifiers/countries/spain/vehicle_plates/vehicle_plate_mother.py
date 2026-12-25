@@ -13,8 +13,11 @@ else:
 from random import choice
 from typing import Iterable, assert_never
 
+from value_object_pattern.usables.identifiers.world.europe.spain import VehiclePlateValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .administrative_technician_vehicle_plate_mother import AdministrativeTechnicianVehiclePlateMother
@@ -67,7 +70,7 @@ class VehiclePlateMother(BaseMother[str]):
         value: str | None = None,
         plate_type: VehiclePlateType | str | None = None,
         exclude: Iterable[VehiclePlateType | str] | None = None,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random valid Spanish vehicle plate. If a specific plate value is provided via `value`, it is returned
@@ -78,11 +81,12 @@ class VehiclePlateMother(BaseMother[str]):
             plate_type (VehiclePlateType | str | None, optional): Type of the plate. Defaults to None (random type).
             exclude (Iterable[VehiclePlateType | str] | None, optional): Plate types to skip when picking randomly.
             Defaults to None.
-            string_case (StringCase | None, optional): Case of the plate letters. Defaults to None (random case).
+            string_case (StringCase | str | None, optional): Case of the plate letters. Defaults to None (random case).
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If the provided `string_case` is not a StringCase.
+            ValueError: If the provided `value` does not have a valid format.
+            TypeError: If the provided `string_case` is not a StringCase or its string value.
             TypeError: If `plate_type` or an item of `exclude` is not a VehiclePlateType or string.
             ValueError: If `plate_type` or an item of `exclude` is not a supported plate type.
             ValueError: If `plate_type` is also in `exclude`.
@@ -102,13 +106,12 @@ class VehiclePlateMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('VehiclePlateMother value must be a string.')
+            VehiclePlateValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if string_case is not None and type(string_case) is not StringCase:
-            raise TypeError('VehiclePlateMother string_case must be a StringCase.')
+        if string_case is not None:
+            string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         available = cls._filtered_plate_types(exclude=exclude)
 
@@ -117,7 +120,7 @@ class VehiclePlateMother(BaseMother[str]):
         else:
             plate_type_to_use = cls._coerce_plate_type(value=plate_type)
             if plate_type_to_use not in available:
-                raise ValueError('VehiclePlateMother plate_type is excluded.')
+                raise ValueError(f'{cls.__name__} plate_type <<<{plate_type_to_use.value}>>> must not be excluded.')
 
         return cls._mother_for_plate_type(plate_type=plate_type_to_use).create(string_case=string_case)
 
@@ -144,6 +147,8 @@ class VehiclePlateMother(BaseMother[str]):
             exclude (Iterable[VehiclePlateType | str] | None): Plate types to exclude.
 
         Raises:
+            TypeError: If an item of `exclude` is not a VehiclePlateType or string.
+            ValueError: If an item of `exclude` is not a supported plate type.
             ValueError: If `exclude` contains all the plate types.
 
         Returns:
@@ -156,7 +161,7 @@ class VehiclePlateMother(BaseMother[str]):
         excluded = {cls._coerce_plate_type(value=item) for item in exclude}
         remaining = tuple(plate_type for plate_type in plate_types if plate_type not in excluded)
         if not remaining:
-            raise ValueError('VehiclePlateMother cannot exclude all plate types.')
+            raise ValueError(f'{cls.__name__} exclude must not contain all the values of <<<VehiclePlateType>>>.')
 
         return remaining
 
@@ -179,13 +184,13 @@ class VehiclePlateMother(BaseMother[str]):
             return value
 
         if type(value) is not str:
-            raise TypeError('VehiclePlateMother plate_type must be a VehiclePlateType or string.')
+            raise TypeError(f'VehiclePlateMother plate_type <<<{value}>>> must be a VehiclePlateType or string. Got <<<{type(value).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
         try:
             return VehiclePlateType(value.lower())
 
         except ValueError as exc:
-            raise ValueError(f'VehiclePlateMother plate_type must be one of {[t.value for t in VehiclePlateType]}.') from exc  # noqa: E501  # fmt: skip
+            raise ValueError(f'VehiclePlateMother plate_type <<<{value}>>> must be one of <<<{[t.value for t in VehiclePlateType]}>>>.') from exc  # noqa: E501  # fmt: skip
 
     @staticmethod
     def _mother_for_plate_type(*, plate_type: VehiclePlateType) -> type[BaseVehiclePlateMother]:  # noqa: C901

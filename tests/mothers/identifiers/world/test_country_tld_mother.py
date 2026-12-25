@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world import CountryTldValueObject
 
@@ -38,11 +40,24 @@ def test_country_tld_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_country_tld_mother_create_method_invalid_value_type() -> None:
+    value = CountryTldMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CountryTldMother value must be a string.',
+        match=escape(pattern=f'CountryTldMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CountryTldMother.create(value=value)
+
+
+@mark.unit_testing
+def test_country_tld_mother_create_method_invalid_value_format() -> None:
+    value = CountryTldMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CountryTldMother value <<<{value}>>> is not a valid country TLD.'),
     ):
-        CountryTldMother.create(value=CountryTldMother.invalid_type())
+        CountryTldMother.create(value=value)
 
 
 @mark.unit_testing

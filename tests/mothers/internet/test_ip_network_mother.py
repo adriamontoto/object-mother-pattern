@@ -1,4 +1,5 @@
 from ipaddress import ip_network
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -21,11 +22,24 @@ def test_ip_network_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_ip_network_mother_create_method_invalid_value_type() -> None:
+    value = IpNetworkMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IpNetworkMother value must be a string.',
+        match=escape(pattern=f'IpNetworkMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IpNetworkMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ip_network_mother_create_method_invalid_value_format() -> None:
+    value = IpNetworkMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'IpNetworkMother value <<<{value}>>> must be an IPv4 or IPv6 network.'),
     ):
-        IpNetworkMother.create(value=IpNetworkMother.invalid_type())
+        IpNetworkMother.create(value=value)
 
 
 @mark.unit_testing

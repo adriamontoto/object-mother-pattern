@@ -12,6 +12,8 @@ else:
 
 from random import choice
 
+from value_object_pattern.usables import StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -45,8 +47,7 @@ class DiscoverCreditCardMother(BaseMother[str]):
             str: Explicit or generated Discover-like card number.
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('DiscoverCreditCardMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
             return value
 
         prefix = choice(seq=cls._PREFIXES)  # noqa: S311

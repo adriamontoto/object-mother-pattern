@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import IntegerMother, StringCase, StringMother
@@ -28,47 +30,57 @@ def test_full_name_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_full_name_mother_create_method_invalid_value_type() -> None:
+    value = FullNameMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='FullNameMother value must be a string.',
-    ):
-        FullNameMother.create(value=FullNameMother.invalid_type())
+        match=escape(pattern=f'FullNameMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        FullNameMother.create(value=value)
 
 
 @mark.unit_testing
 def test_full_name_mother_create_method_invalid_min_length_type() -> None:
+    min_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='FullNameMother min_length must be an integer.',
-    ):
-        FullNameMother.create(min_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'FullNameMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        FullNameMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_full_name_mother_create_method_invalid_max_length_type() -> None:
+    max_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='FullNameMother max_length must be an integer.',
-    ):
-        FullNameMother.create(max_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'FullNameMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        FullNameMother.create(max_length=max_length)
 
 
 @mark.unit_testing
 def test_full_name_mother_create_method_min_length_less_than_one() -> None:
+    min_length = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='FullNameMother min_length must be greater than or equal to 1.',
+        match=escape(pattern=f'FullNameMother min_length <<<{min_length}>>> must be a positive integer.'),
     ):
-        FullNameMother.create(min_length=IntegerMother.negative())
+        FullNameMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_full_name_mother_create_method_max_length_less_than_one() -> None:
+    max_length = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='FullNameMother max_length must be greater than or equal to 1.',
+        match=escape(pattern=f'FullNameMother max_length <<<{max_length}>>> must be a positive integer.'),
     ):
-        FullNameMother.create(max_length=IntegerMother.negative())
+        FullNameMother.create(max_length=max_length)
 
 
 @mark.unit_testing
@@ -78,8 +90,8 @@ def test_full_name_mother_create_method_min_length_greater_than_max_length() -> 
 
     with assert_raises(
         expected_exception=ValueError,
-        match='FullNameMother min_length must be less than or equal to max_length.',
-    ):
+        match=escape(pattern=f'FullNameMother min_length <<<{max_value}>>> must be lower than or equal to max_length <<<{min_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         FullNameMother.create(min_length=max_value, max_length=min_value)
 
 
@@ -106,8 +118,20 @@ def test_full_name_mother_create_method_case_mixed() -> None:
 
 @mark.unit_testing
 def test_full_name_mother_create_method_invalid_full_name_case_type() -> None:
-    with assert_raises(TypeError, match='FullNameMother string_case must be a StringCase.'):
-        FullNameMother.create(string_case=StringMother.invalid_type())
+    string_case = StringMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'FullNameMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        FullNameMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_full_name_mother_create_method_string_case_string_value() -> None:
+    value = FullNameMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing

@@ -1,3 +1,4 @@
+from re import escape
 from uuid import UUID
 
 from pytest import mark, raises as assert_raises
@@ -36,26 +37,32 @@ def test_string_uuid4_mother_invalid_value_method() -> None:
 
 @mark.unit_testing
 def test_string_uuid4_mother_create_method_invalid_value_type() -> None:
+    value = StringUuidV4Mother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StringUuidV4Mother value must be a string.',
-    ):
-        StringUuidV4Mother.create(value=StringUuidV4Mother.invalid_type())
+        match=escape(pattern=f'StringUuidV4Mother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringUuidV4Mother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_uuid4_mother_create_method_not_uuid_value() -> None:
+    value = StringMother.create()
+
     with assert_raises(
-        expected_exception=TypeError,
-        match='StringUuidV4Mother value must be a UUID.',
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringUuidV4Mother value <<<{value}>>> is not a valid UUID.'),
     ):
-        StringUuidV4Mother.create(value=StringMother.create())
+        StringUuidV4Mother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_uuid4_mother_create_method_invalid_uuid_version() -> None:
+    value = str(UuidMother.create(exclude_versions={4}))
+
     with assert_raises(
-        expected_exception=TypeError,
-        match='UuidV4Mother value must be a UUID4.',
-    ):
-        StringUuidV4Mother.create(value=str(UuidMother.create(exclude_versions={4})))
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringUuidV4Mother value <<<{value}>>> must be a UUID version 4. Got version <<<{UUID(value).version}>>>.'),  # noqa: E501
+    ):  # fmt: skip
+        StringUuidV4Mother.create(value=value)

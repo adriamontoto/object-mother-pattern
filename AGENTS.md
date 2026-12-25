@@ -56,8 +56,8 @@ There is no database or application server to start.
 - Keep changes scoped to the requested behavior; avoid unrelated cleanup.
 - Add or update tests for behavior changes.
 - For public API changes, update exports in `object_mother_pattern/__init__.py` or package `__init__.py` files as needed.
-- For public mother/API changes, update `skills/object-mother-pattern/` and regenerate `skills/object-mother-pattern.skill`
-  so downstream agents can install current package guidance.
+- For public mother/API changes, update `skills/object-mother-pattern/` so downstream agents can install current package
+  guidance.
 - Keep `object_mother_pattern/py.typed` present so package typing remains advertised.
 - This repository includes `uv.lock`; keep it aligned with `pyproject.toml` and avoid unrelated lockfile churn.
 

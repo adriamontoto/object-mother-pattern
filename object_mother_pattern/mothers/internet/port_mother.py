@@ -10,6 +10,8 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from value_object_pattern.usables.internet import PortValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.integer_mother import IntegerMother
 
@@ -40,6 +42,7 @@ class PortMother(BaseMother[int]):
 
         Raises:
             TypeError: If the provided `value` is not an integer.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             int: A randomly generated port value.
@@ -54,8 +57,7 @@ class PortMother(BaseMother[int]):
         ```
         """
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('PortMother value must be a integer.')
+            PortValueObject(value=value, title=cls.__name__)
 
             return value
 

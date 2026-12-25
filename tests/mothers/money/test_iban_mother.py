@@ -63,30 +63,43 @@ def test_iban_mother_create_method_with_value() -> None:
 
 
 @mark.unit_testing
+def test_iban_mother_create_method_invalid_value_format() -> None:
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern='IbanMother value is not a valid International Bank Account Number.'),
+    ):
+        IbanMother.create(value=IbanMother.invalid_value())
+
+
+@mark.unit_testing
 def test_iban_mother_create_method_invalid_country_code() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match=escape(pattern=f'IbanMother country_code must be one of {sorted(IbanMother._COUNTRY_LENGTHS)}.'),
-    ):
+        match=escape(pattern=f'IbanMother country_code <<<ZZ>>> must be one of <<<{sorted(IbanMother._COUNTRY_LENGTHS)}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         IbanMother.create(country_code='ZZ')
 
 
 @mark.unit_testing
 def test_iban_mother_invalid_type_method() -> None:
+    value = IbanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IbanMother value must be a string.',
-    ):
-        IbanMother.create(value=IbanMother.invalid_type())
+        match=escape(pattern=f'IbanMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IbanMother.create(value=value)
 
 
 @mark.unit_testing
 def test_iban_mother_create_method_invalid_country_code_type() -> None:
+    country_code = IbanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IbanMother country_code must be a string.',
-    ):
-        IbanMother.create(country_code=IbanMother.invalid_type())
+        match=escape(pattern=f'IbanMother country_code <<<{country_code}>>> must be a string. Got <<<{type(country_code).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IbanMother.create(country_code=country_code)
 
 
 @mark.unit_testing

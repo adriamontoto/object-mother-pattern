@@ -12,6 +12,8 @@ else:
 
 from uuid import UUID
 
+from value_object_pattern.usables.identifiers import StringUuidV8ValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives import StringMother
 
@@ -44,8 +46,8 @@ class StringUuidV8Mother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If the provided `value` is not a valid UUID string.
-            TypeError: If the provided `value` is not a UUID8.
+            ValueError: If the provided `value` is not a valid UUID string.
+            ValueError: If the provided `value` is not a UUID8.
 
         Returns:
             str: A random string universally unique identifier value.
@@ -60,16 +62,9 @@ class StringUuidV8Mother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringUuidV8Mother value must be a string.')
+            StringUuidV8ValueObject(value=value, title=cls.__name__)
 
-            try:
-                UUID(value)
-
-            except Exception as exception:
-                raise TypeError('StringUuidV8Mother value must be a UUID.') from exception
-
-            return str(UuidV8Mother.create(value=UUID(value)))
+            return str(UUID(value))
 
         return str(UuidV8Mother.create())
 

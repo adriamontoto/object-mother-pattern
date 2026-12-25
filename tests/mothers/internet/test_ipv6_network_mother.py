@@ -1,4 +1,5 @@
 from ipaddress import IPv6Network
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -21,11 +22,24 @@ def test_ipv6_network_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_ipv6_network_mother_create_method_invalid_value_type() -> None:
+    value = Ipv6NetworkMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='Ipv6NetworkMother value must be a string.',
+        match=escape(pattern=f'Ipv6NetworkMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        Ipv6NetworkMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ipv6_network_mother_create_method_invalid_value_format() -> None:
+    value = Ipv6NetworkMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'Ipv6NetworkMother value <<<{value}>>> is not a valid IPv6 network.'),
     ):
-        Ipv6NetworkMother.create(value=Ipv6NetworkMother.invalid_type())
+        Ipv6NetworkMother.create(value=value)
 
 
 @mark.unit_testing

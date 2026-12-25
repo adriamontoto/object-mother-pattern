@@ -13,6 +13,9 @@ else:
 from random import choice
 from uuid import NAMESPACE_DNS, NAMESPACE_OID, NAMESPACE_URL, NAMESPACE_X500, UUID, uuid5
 
+from value_object_pattern.usables import StringValueObject
+from value_object_pattern.usables.identifiers import UuidV5ValueObject, UuidValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringMother
 
@@ -45,7 +48,7 @@ class UuidV5Mother(BaseMother[UUID]):
 
         Raises:
             TypeError: If the provided `value` is not a UUID.
-            TypeError: If the provided `value` is not a UUID5.
+            ValueError: If the provided `value` is not a UUID5.
             TypeError: If the provided `namespace` is not a UUID.
             TypeError: If the provided `name` is not a string.
 
@@ -62,24 +65,18 @@ class UuidV5Mother(BaseMother[UUID]):
         ```
         """
         if value is not None:
-            if not isinstance(value, UUID):
-                raise TypeError('UuidV5Mother value must be a UUID.')
-
-            if value.version != 5:
-                raise TypeError('UuidV5Mother value must be a UUID5.')
+            UuidV5ValueObject(value=value, title=cls.__name__)
 
             return value
 
         if namespace is None:
             namespace = choice((NAMESPACE_DNS, NAMESPACE_OID, NAMESPACE_URL, NAMESPACE_X500))  # noqa: S311
 
-        if type(namespace) is not UUID:
-            raise TypeError('UuidV5Mother namespace must be a UUID.')
+        UuidValueObject(value=namespace, title=cls.__name__, parameter='namespace')
 
         if name is None:
             name = StringMother.create()
 
-        if type(name) is not str:
-            raise TypeError('UuidV5Mother name must be a string.')
+        StringValueObject(value=name, title=cls.__name__, parameter='name')
 
         return uuid5(namespace=namespace, name=name)

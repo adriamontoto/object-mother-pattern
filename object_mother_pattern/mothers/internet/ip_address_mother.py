@@ -10,6 +10,8 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from value_object_pattern.usables.internet import IpAddressValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.internet.ipv4_address_mother import Ipv4AddressMother
 from object_mother_pattern.mothers.internet.ipv6_address_mother import Ipv6AddressMother
@@ -44,6 +46,7 @@ class IpAddressMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: A randomly generated IP address value.
@@ -58,8 +61,7 @@ class IpAddressMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('IpAddressMother value must be a string.')
+            IpAddressValueObject(value=value, title=cls.__name__)
 
             return value
 

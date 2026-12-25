@@ -11,11 +11,14 @@ else:
 
 
 from datetime import UTC, date, datetime, timedelta
-from random import choice
+from random import choice, randint
+
+from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
+from value_object_pattern.usables.dates import DateValueObject
 
 from object_mother_pattern.models import BaseMother
 
-from .._calendar import shift_years
+from .._calendar import out_of_range_windows, shift_years
 
 
 class DateMother(BaseMother[date]):
@@ -75,8 +78,7 @@ class DateMother(BaseMother[date]):
         ```
         """
         if value is not None:
-            if type(value) is not date:
-                raise TypeError('DateMother value must be a date.')
+            DateValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -87,14 +89,12 @@ class DateMother(BaseMother[date]):
         if end_date is None:
             end_date = today
 
-        if type(start_date) is not date:
-            raise TypeError('DateMother start_date must be a date.')
+        DateValueObject(value=start_date, title=cls.__name__, parameter='start_date')
 
-        if type(end_date) is not date:
-            raise TypeError('DateMother end_date must be a date.')
+        DateValueObject(value=end_date, title=cls.__name__, parameter='end_date')
 
         if start_date > end_date:
-            raise ValueError('DateMother end_date must be older than start_date.')
+            raise ValueError(f'{cls.__name__} start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
         return cls._random().date_between(start_date=start_date, end_date=end_date)
 
@@ -122,6 +122,7 @@ class DateMother(BaseMother[date]):
             ValueError: If `end_date` is older than `start_date`.
             TypeError: If the provided `range` is not an integer.
             ValueError: If `range` is a negative integer.
+            ValueError: If no supported date exists out of the provided range.
 
         Returns:
             date: A randomly date value out of the provided range.
@@ -142,32 +143,25 @@ class DateMother(BaseMother[date]):
         if end_date is None:
             end_date = today
 
-        if type(start_date) is not date:
-            raise TypeError('DateMother start_date must be a date.')
+        DateValueObject(value=start_date, title=cls.__name__, parameter='start_date')
 
-        if type(end_date) is not date:
-            raise TypeError('DateMother end_date must be a date.')
+        DateValueObject(value=end_date, title=cls.__name__, parameter='end_date')
 
         if start_date > end_date:
-            raise ValueError('DateMother end_date must be older than start_date.')
+            raise ValueError(f'{cls.__name__} start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
-        if type(range) is not int:
-            raise TypeError('DateMother range must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=range, title=cls.__name__, parameter='range')
 
-        if range < 0:
-            raise ValueError('DateMother range must be a positive integer.')
-
-        # Widening both windows by epsilon keeps them non-empty when range is 0.
-        epsilon = timedelta(days=1)
-        return choice(  # noqa: S311
-            seq=[
-                cls._random().date_between(
-                    start_date=shift_years(value=start_date, years=-range) - epsilon,
-                    end_date=start_date - epsilon,
-                ),
-                cls._random().date_between(
-                    start_date=end_date + epsilon,
-                    end_date=shift_years(value=end_date, years=range) + epsilon,
-                ),
-            ]
+        windows = out_of_range_windows(
+            start=start_date,
+            end=end_date,
+            years=range,
+            minimum=date.min,
+            maximum=date.max,
         )
+        if not windows:
+            raise ValueError(f'{cls.__name__} start_date <<<{start_date.isoformat()}>>> and end_date <<<{end_date.isoformat()}>>> must leave a supported date out of the range.')  # noqa: E501  # fmt: skip
+
+        first, last = choice(seq=windows)  # noqa: S311
+
+        return first + timedelta(days=randint(a=0, b=(last - first).days))  # noqa: S311

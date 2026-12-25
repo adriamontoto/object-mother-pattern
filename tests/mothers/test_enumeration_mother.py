@@ -39,10 +39,8 @@ def test_enumeration_mother_init_subclass_method_invalid_type() -> None:
 def test_enumeration_mother_init_subclass_method_without_parameterization() -> None:
     with assert_raises(
         expected_exception=TypeError,
-        match=escape(
-            pattern='EnumerationMother must be parameterized, e.g. "class ColorMother(EnumerationMother[ColorEnumeration])".'  # noqa: E501
-        ),
-    ):
+        match=escape(pattern='EnumerationMother must be parameterized, e.g. "class ColorMother(EnumerationMother[ColorEnumeration])".'),  # noqa: E501
+    ):  # fmt: skip
 
         class ColorMother(EnumerationMother):  # type: ignore[type-arg]
             pass
@@ -64,11 +62,13 @@ def test_enumeration_mother_create_method_with_value() -> None:
 
 @mark.unit_testing
 def test_enumeration_mother_create_method_with_invalid_value_type() -> None:
+    value = EnumerationMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match=r'_TestEnumMother value must be an instance of <<<.*>>> type.',
-    ):
-        TestEnumMother.create(value=EnumerationMother.invalid_type())
+        match=escape(pattern=f'TestEnumMother value <<<{value}>>> must be from the enumeration <<<_TestEnum>>>. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TestEnumMother.create(value=value)
 
 
 @mark.unit_testing
@@ -95,18 +95,20 @@ def test_enumeration_mother_create_method_with_exclude_all_values() -> None:
 
     with assert_raises(
         expected_exception=ValueError,
-        match=r'_TestEnumMother cannot exclude all enumeration values.',
+        match='TestEnumMother exclude must not contain all the values of <<<_TestEnum>>>.',
     ):
         TestEnumMother.create(exclude=excluded_values)
 
 
 @mark.unit_testing
 def test_enumeration_mother_create_method_with_exclude_invalid_type() -> None:
+    excluded_value = TestEnumMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match=r'_TestEnumMother exclude values must be instances of <<<.*>>> type.',
-    ):
-        TestEnumMother.create(exclude=[TestEnumMother.invalid_type()])
+        match=escape(pattern=f'TestEnumMother exclude <<<{excluded_value}>>> must be from the enumeration <<<_TestEnum>>>. Got <<<{type(excluded_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TestEnumMother.create(exclude=[excluded_value])
 
 
 @mark.unit_testing

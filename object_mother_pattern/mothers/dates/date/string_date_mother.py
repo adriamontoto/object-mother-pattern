@@ -12,6 +12,8 @@ else:
 
 from datetime import date
 
+from value_object_pattern.usables.dates import StringDateValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives import StringMother
 
@@ -57,6 +59,7 @@ class StringDateMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If the provided `start_date` is not a date.
             TypeError: If the provided `end_date` is not a date.
             ValueError: If `end_date` is older than `start_date`.
@@ -74,8 +77,7 @@ class StringDateMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringDateMother value must be a string.')
+            StringDateValueObject(value=value, title=cls.__name__)
 
             return value
 

@@ -1,4 +1,5 @@
 from ipaddress import IPv4Address
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -21,11 +22,24 @@ def test_ipv4_address_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_ipv4_address_mother_create_method_invalid_value_type() -> None:
+    value = Ipv4AddressMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='Ipv4AddressMother value must be a string.',
+        match=escape(pattern=f'Ipv4AddressMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        Ipv4AddressMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ipv4_address_mother_create_method_invalid_value_format() -> None:
+    value = Ipv4AddressMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=rf'(?:{escape(pattern=f"Expected 4 octets in {value!r}")}|{escape(pattern=f"Ipv4AddressMother value <<<{value}>>> is not a valid IPv4 address.")})',  # noqa: E501
     ):
-        Ipv4AddressMother.create(value=Ipv4AddressMother.invalid_type())
+        Ipv4AddressMother.create(value=value)
 
 
 @mark.unit_testing

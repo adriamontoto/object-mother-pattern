@@ -12,6 +12,8 @@ else:
 
 from random import uniform
 
+from value_object_pattern.usables import BooleanValueObject, PositiveOrZeroFloatValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -60,19 +62,14 @@ class BooleanMother(BaseMother[bool]):
         ```
         """
         if value is not None:
-            if type(value) is not bool:
-                raise TypeError('BooleanMother value must be a boolean.')
+            BooleanValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(probability_true) is not float:
-            raise TypeError('BooleanMother probability_true must be a float.')
-
-        if probability_true < 0.0:
-            raise ValueError('BooleanMother probability_true must be greater than or equal to 0.0.')
+        PositiveOrZeroFloatValueObject(value=probability_true, title=cls.__name__, parameter='probability_true')
 
         if probability_true > 1.0:
-            raise ValueError('BooleanMother probability_true must be less than or equal to 1.0.')
+            raise ValueError(f'{cls.__name__} probability_true <<<{probability_true}>>> must be lower than or equal to <<<1.0>>>.')  # noqa: E501  # fmt: skip
 
         return uniform(a=0.0, b=1.0) < probability_true  # noqa: S311
 

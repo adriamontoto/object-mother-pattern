@@ -12,6 +12,8 @@ else:
 
 from random import choice, randint, sample
 
+from value_object_pattern.usables.dates import CronExpressionValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -51,6 +53,7 @@ class CronExpressionMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: A valid cron expression.
@@ -65,8 +68,7 @@ class CronExpressionMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('CronExpressionMother value must be a string.')
+            CronExpressionValueObject(value=value, title=cls.__name__)
 
             return value
 

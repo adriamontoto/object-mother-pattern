@@ -14,6 +14,8 @@ from datetime import tzinfo
 from random import choice
 from zoneinfo import ZoneInfo, available_timezones
 
+from value_object_pattern.usables.dates import TimezoneValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -56,8 +58,7 @@ class TimezoneMother(BaseMother[tzinfo]):
         ```
         """
         if value is not None:
-            if not isinstance(value, tzinfo):
-                raise TypeError('TimezoneMother value must be a tzinfo.')
+            TimezoneValueObject(value=value, title=cls.__name__)
 
             return value
 

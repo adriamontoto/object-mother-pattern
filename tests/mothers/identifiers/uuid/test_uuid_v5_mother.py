@@ -1,4 +1,5 @@
 from random import choice
+from re import escape
 from uuid import NAMESPACE_DNS, NAMESPACE_OID, NAMESPACE_URL, NAMESPACE_X500, UUID
 
 from pytest import mark, raises as assert_raises
@@ -29,11 +30,13 @@ def test_uuid5_mother_invalid_type_method() -> None:
 
 @mark.unit_testing
 def test_uuid5_mother_create_method_invalid_value_type() -> None:
+    value = UuidV5Mother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UuidV5Mother value must be a UUID.',
-    ):
-        UuidV5Mother.create(value=UuidV5Mother.invalid_type())
+        match=escape(pattern=f'UuidV5Mother value <<<{value}>>> must be a UUID. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UuidV5Mother.create(value=value)
 
 
 @mark.unit_testing
@@ -66,26 +69,32 @@ def test_uuid5_mother_create_method_namespace_and_name() -> None:
 
 @mark.unit_testing
 def test_uuid5_mother_create_method_invalid_namespace_type() -> None:
+    namespace = UuidV5Mother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UuidV5Mother namespace must be a UUID.',
-    ):
-        UuidV5Mother.create(namespace=UuidV5Mother.invalid_type())
+        match=escape(pattern=f'UuidV5Mother namespace <<<{namespace}>>> must be a UUID. Got <<<{type(namespace).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UuidV5Mother.create(namespace=namespace)
 
 
 @mark.unit_testing
 def test_uuid5_mother_create_method_invalid_name_type() -> None:
+    name = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UuidV5Mother name must be a string.',
+        match=escape(pattern=f'UuidV5Mother name <<<{name}>>> must be a string. Got <<<{type(name).__name__}>>> type.'),
     ):
-        UuidV5Mother.create(name=StringMother.invalid_type())
+        UuidV5Mother.create(name=name)
 
 
 @mark.unit_testing
 def test_uuid5_mother_create_method_invalid_uuid_version() -> None:
+    value = UuidMother.create(exclude_versions={5})
+
     with assert_raises(
-        expected_exception=TypeError,
-        match='UuidV5Mother value must be a UUID5.',
-    ):
-        UuidV5Mother.create(value=UuidMother.create(exclude_versions={5}))
+        expected_exception=ValueError,
+        match=escape(pattern=f'UuidV5Mother value <<<{value}>>> must be a UUID version 5. Got version <<<{value.version}>>>.'),  # noqa: E501
+    ):  # fmt: skip
+        UuidV5Mother.create(value=value)

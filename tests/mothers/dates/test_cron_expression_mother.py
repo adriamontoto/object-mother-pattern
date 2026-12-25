@@ -1,4 +1,4 @@
-from re import fullmatch
+from re import escape, fullmatch
 
 from pytest import mark, raises as assert_raises
 
@@ -35,11 +35,24 @@ def test_cron_expression_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_cron_expression_mother_create_method_invalid_value_type() -> None:
+    value = CronExpressionMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CronExpressionMother value must be a string.',
-    ):
-        CronExpressionMother.create(value=CronExpressionMother.invalid_type())
+        match=escape(pattern=f'CronExpressionMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CronExpressionMother.create(value=value)
+
+
+@mark.unit_testing
+def test_cron_expression_mother_create_method_invalid_value_format() -> None:
+    value = CronExpressionMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CronExpressionMother value <<<{value}>>> is not a valid cron expression with minute, hour, day of month, month, and day of week fields.'),  # noqa: E501
+    ):  # fmt: skip
+        CronExpressionMother.create(value=value)
 
 
 @mark.unit_testing

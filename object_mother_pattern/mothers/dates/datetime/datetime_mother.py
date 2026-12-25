@@ -11,11 +11,14 @@ else:
 
 
 from datetime import UTC, datetime, timedelta
-from random import choice
+from random import choice, randint
+
+from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
+from value_object_pattern.usables.dates import DatetimeValueObject
 
 from object_mother_pattern.models import BaseMother
 
-from .._calendar import shift_years
+from .._calendar import out_of_range_windows, shift_years
 
 
 class DatetimeMother(BaseMother[datetime]):
@@ -71,8 +74,7 @@ class DatetimeMother(BaseMother[datetime]):
         ```
         """
         if value is not None:
-            if type(value) is not datetime:
-                raise TypeError('DatetimeMother value must be a datetime.')
+            DatetimeValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -83,18 +85,16 @@ class DatetimeMother(BaseMother[datetime]):
         if end_datetime is None:
             end_datetime = today
 
-        if type(start_datetime) is not datetime:
-            raise TypeError('DatetimeMother start_datetime must be a datetime.')
+        DatetimeValueObject(value=start_datetime, title=cls.__name__, parameter='start_datetime')
 
-        if type(end_datetime) is not datetime:
-            raise TypeError('DatetimeMother end_datetime must be a datetime.')
+        DatetimeValueObject(value=end_datetime, title=cls.__name__, parameter='end_datetime')
 
         start_datetime = cls._force_utc(date=start_datetime)
         end_datetime = cls._force_utc(date=end_datetime)
         if start_datetime > end_datetime:
-            raise ValueError('DatetimeMother end_datetime must be older than start_datetime.')
+            raise ValueError(f'{cls.__name__} start_datetime <<<{start_datetime.isoformat()}>>> must be earlier than or equal to end_datetime <<<{end_datetime.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
-        return cls._random().date_time_between(start_date=start_datetime, end_date=end_datetime, tzinfo=UTC)
+        return cls._random_between(start=start_datetime, end=end_datetime)
 
     @classmethod
     def out_of_range(
@@ -120,6 +120,7 @@ class DatetimeMother(BaseMother[datetime]):
             ValueError: If `end_datetime` is older than `start_datetime`.
             TypeError: If the provided `range` is not an integer.
             ValueError: If `range` is a negative integer.
+            ValueError: If no supported datetime exists out of the provided range.
 
         Returns:
             datetime: A randomly datetime value out of the provided range.
@@ -140,52 +141,59 @@ class DatetimeMother(BaseMother[datetime]):
         if end_datetime is None:
             end_datetime = today
 
-        if type(start_datetime) is not datetime:
-            raise TypeError('DatetimeMother start_datetime must be a datetime.')
+        DatetimeValueObject(value=start_datetime, title=cls.__name__, parameter='start_datetime')
 
-        if type(end_datetime) is not datetime:
-            raise TypeError('DatetimeMother end_datetime must be a datetime.')
+        DatetimeValueObject(value=end_datetime, title=cls.__name__, parameter='end_datetime')
 
         start_datetime = cls._force_utc(date=start_datetime)
         end_datetime = cls._force_utc(date=end_datetime)
         if start_datetime > end_datetime:
-            raise ValueError('DatetimeMother end_datetime must be older than start_datetime.')
+            raise ValueError(f'{cls.__name__} start_datetime <<<{start_datetime.isoformat()}>>> must be earlier than or equal to end_datetime <<<{end_datetime.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
-        if type(range) is not int:
-            raise TypeError('DatetimeMother range must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=range, title=cls.__name__, parameter='range')
 
-        if range < 0:
-            raise ValueError('DatetimeMother range must be a positive integer.')
-
-        # Widening both windows by epsilon keeps them non-empty when range is 0.
-        epsilon = timedelta(days=1)
-        return choice(  # noqa: S311
-            seq=[
-                cls._random().date_time_between(
-                    start_date=shift_years(value=start_datetime, years=-range) - epsilon,
-                    end_date=start_datetime - epsilon,
-                    tzinfo=UTC,
-                ),
-                cls._random().date_time_between(
-                    start_date=end_datetime + epsilon,
-                    end_date=shift_years(value=end_datetime, years=range) + epsilon,
-                    tzinfo=UTC,
-                ),
-            ]
+        windows = out_of_range_windows(
+            start=start_datetime,
+            end=end_datetime,
+            years=range,
+            minimum=datetime.min.replace(tzinfo=UTC),
+            maximum=datetime.max.replace(tzinfo=UTC),
         )
+        if not windows:
+            raise ValueError(f'{cls.__name__} start_datetime <<<{start_datetime.isoformat()}>>> and end_datetime <<<{end_datetime.isoformat()}>>> must leave a supported datetime out of the range.')  # noqa: E501  # fmt: skip
+
+        first, last = choice(seq=windows)  # noqa: S311
+
+        return cls._random_between(start=first, end=last)
+
+    @classmethod
+    def _random_between(cls, *, start: datetime, end: datetime) -> datetime:
+        """
+        Create a random UTC datetime between `start` and `end` (both included), with microsecond precision.
+
+        Args:
+            start (datetime): First datetime of the range. Must be timezone-aware.
+            end (datetime): Last datetime of the range. Must be timezone-aware.
+
+        Returns:
+            datetime: Random datetime inside the range.
+        """
+        microseconds = (end - start) // timedelta.resolution
+
+        return start + timedelta(microseconds=randint(a=0, b=microseconds))  # noqa: S311
 
     @classmethod
     def _force_utc(cls, date: datetime) -> datetime:
         """
-        Force a datetime to be timezone-aware.
+        Convert a datetime to UTC. A datetime without a timezone is taken as UTC.
 
         Args:
-            date: The datetime to force to be timezone-aware.
+            date: The datetime to convert.
 
         Returns:
-            datetime: Timezone-aware datetime.
+            datetime: UTC datetime.
         """
         if date.tzinfo is None:
-            date = date.replace(tzinfo=UTC)
+            return date.replace(tzinfo=UTC)
 
-        return date
+        return date.astimezone(tz=UTC)

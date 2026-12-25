@@ -24,11 +24,24 @@ def test_http_status_code_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_http_status_code_mother_create_method_invalid_value_type() -> None:
+    value = HttpStatusCodeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='HttpStatusCodeMother value must be an integer.',
+        match=escape(pattern=f'HttpStatusCodeMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        HttpStatusCodeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_http_status_code_mother_create_method_invalid_value_format() -> None:
+    value = HttpStatusCodeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'HttpStatusCodeMother value <<<{value}>>> must be between 100 and 599.'),
     ):
-        HttpStatusCodeMother.create(value=HttpStatusCodeMother.invalid_type())
+        HttpStatusCodeMother.create(value=value)
 
 
 @mark.unit_testing

@@ -1,3 +1,4 @@
+from re import escape
 from uuid import UUID
 
 from pytest import mark, raises as assert_raises
@@ -36,26 +37,32 @@ def test_string_uuid8_mother_invalid_value_method() -> None:
 
 @mark.unit_testing
 def test_string_uuid8_mother_create_method_invalid_value_type() -> None:
+    value = StringUuidV8Mother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StringUuidV8Mother value must be a string.',
-    ):
-        StringUuidV8Mother.create(value=StringUuidV8Mother.invalid_type())
+        match=escape(pattern=f'StringUuidV8Mother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringUuidV8Mother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_uuid8_mother_create_method_not_uuid_value() -> None:
+    value = StringMother.create()
+
     with assert_raises(
-        expected_exception=TypeError,
-        match='StringUuidV8Mother value must be a UUID.',
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringUuidV8Mother value <<<{value}>>> is not a valid UUID.'),
     ):
-        StringUuidV8Mother.create(value=StringMother.create())
+        StringUuidV8Mother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_uuid8_mother_create_method_invalid_uuid_version() -> None:
+    value = str(UuidMother.create(exclude_versions={8}))
+
     with assert_raises(
-        expected_exception=TypeError,
-        match='UuidV8Mother value must be a UUID8.',
-    ):
-        StringUuidV8Mother.create(value=str(UuidMother.create(exclude_versions={8})))
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringUuidV8Mother value <<<{value}>>> must be a UUID version 8. Got version <<<{UUID(value).version}>>>.'),  # noqa: E501
+    ):  # fmt: skip
+        StringUuidV8Mother.create(value=value)

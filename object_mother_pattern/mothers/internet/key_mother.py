@@ -12,6 +12,8 @@ else:
 
 from random import choice, randint, sample
 
+from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -79,25 +81,16 @@ class KeyMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('KeyMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('KeyMother min_length must be an integer.')
+        PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('KeyMother max_length must be an integer.')
-
-        if min_length < 1:
-            raise ValueError('KeyMother min_length must be greater than or equal to 1.')
-
-        if max_length < 1:
-            raise ValueError('KeyMother max_length must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('KeyMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         total_length = randint(a=min_length, b=max_length)  # noqa: S311
         separator_count = cls._separator_count(total_length=total_length)
@@ -124,6 +117,10 @@ class KeyMother(BaseMother[str]):
 
         Args:
             length (int): Length of the key. Must be >= 1.
+
+        Raises:
+            TypeError: If `length` is not an integer.
+            ValueError: If `length` is less than 1.
 
         Returns:
             str: A randomly generated key value with the provided length.

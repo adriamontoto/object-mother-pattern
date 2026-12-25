@@ -83,7 +83,7 @@ The root README is the entry point. Deeper guides live in this repository and ar
   [`money`](docs/catalog/money/README.md), and [`people/text`](docs/catalog/people/README.md).
 - [`docs/testing/README.md`](docs/testing/README.md): Testing patterns for valid, invalid, boundary, and deterministic
   data.
-- [`AI Skill`](skills/README.md): Installable skill package that teaches AI agents how to use Object Mother Pattern.
+- [`AI Skill`](skills/object-mother-pattern/SKILL.md): Installable skill package that teaches AI agents how to use Object Mother Pattern.
 
 This [project's DeepWiki documentation](https://deepwiki.com/adriamontoto/object-mother-pattern) is also available for
 generated repository navigation.
@@ -339,6 +339,8 @@ class. A custom mother should validate explicit values and generate valid values
 ```python
 from random import randint
 
+from value_object_pattern.usables import PositiveIntegerValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -346,11 +348,7 @@ class PositiveIntegerMother(BaseMother[int]):
     @classmethod
     def create(cls, *, value: int | None = None) -> int:
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('PositiveIntegerMother value must be an integer.')
-
-            if value <= 0:
-                raise ValueError('PositiveIntegerMother value must be positive.')
+            PositiveIntegerValueObject(value=value, title=cls.__name__)
 
             return value
 

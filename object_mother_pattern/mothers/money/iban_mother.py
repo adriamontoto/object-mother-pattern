@@ -14,6 +14,9 @@ from random import randint
 from string import ascii_uppercase, digits
 from typing import ClassVar
 
+from value_object_pattern.usables import StringValueObject
+from value_object_pattern.usables.money import IbanValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -92,6 +95,7 @@ class IbanMother(BaseMother[str]):
 
         Raises:
             TypeError: If `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `country_code` is not a string.
             ValueError: If `country_code` is not supported.
 
@@ -99,8 +103,7 @@ class IbanMother(BaseMother[str]):
             str: Explicit or generated IBAN value.
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('IbanMother value must be a string.')
+            IbanValueObject(value=value, title=cls.__name__)
             return value
 
         code = cls._pick_country(country_code)
@@ -146,12 +149,11 @@ class IbanMother(BaseMother[str]):
             index = randint(0, len(keys) - 1)  # noqa: S311
             return keys[index]
 
-        if type(country_code) is not str:
-            raise TypeError('IbanMother country_code must be a string.')
+        StringValueObject(value=country_code, title=cls.__name__, parameter='country_code')
 
         code = country_code.upper()
         if code not in cls._COUNTRY_LENGTHS:
-            raise ValueError(f'IbanMother country_code must be one of {sorted(cls._COUNTRY_LENGTHS)}.')
+            raise ValueError(f'{cls.__name__} country_code <<<{country_code}>>> must be one of <<<{sorted(cls._COUNTRY_LENGTHS)}>>>.')  # noqa: E501  # fmt: skip
         return code
 
     @classmethod

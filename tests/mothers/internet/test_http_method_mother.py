@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.internet import HttpMethodValueObject
 
@@ -21,11 +23,24 @@ def test_http_method_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_http_method_mother_create_method_invalid_value_type() -> None:
+    value = HttpMethodMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='HttpMethodMother value must be a string.',
+        match=escape(pattern=f'HttpMethodMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        HttpMethodMother.create(value=value)
+
+
+@mark.unit_testing
+def test_http_method_mother_create_method_invalid_value_format() -> None:
+    value = HttpMethodMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'HttpMethodMother value <<<{value}>>> is not a supported HTTP method.'),
     ):
-        HttpMethodMother.create(value=HttpMethodMother.invalid_type())
+        HttpMethodMother.create(value=value)
 
 
 @mark.unit_testing

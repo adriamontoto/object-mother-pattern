@@ -10,6 +10,11 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from typing import ClassVar
+
+from value_object_pattern.usables import StringValueObject
+from value_object_pattern.usables.identifiers.world.europe.spain.plates import OrdinaryVehiclePlateValueObject
+
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .base_vehicle_plate_mother import BaseVehiclePlateMother
@@ -29,6 +34,8 @@ class OrdinaryVehiclePlateMother(BaseVehiclePlateMother):
     # >>> 1234BCD
     ```
     """
+
+    _VALUE_OBJECT: ClassVar[type[StringValueObject]] = OrdinaryVehiclePlateValueObject
 
     @classmethod
     @override

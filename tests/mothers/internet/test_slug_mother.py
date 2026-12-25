@@ -1,4 +1,4 @@
-from re import Pattern, compile as re_compile
+from re import Pattern, compile as re_compile, escape
 
 from pytest import mark, raises as assert_raises
 
@@ -26,32 +26,66 @@ def test_slug_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_slug_mother_create_method_invalid_value_type() -> None:
-    with assert_raises(TypeError, match='SlugMother value must be a string.'):
-        SlugMother.create(value=SlugMother.invalid_type())
+    value = SlugMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'SlugMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SlugMother.create(value=value)
+
+
+@mark.unit_testing
+def test_slug_mother_create_method_invalid_value_format() -> None:
+    value = SlugMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'SlugMother value <<<{value}>>> has invalid format. Only lowercase letters and digits separated by single hyphens are allowed.'),  # noqa: E501
+    ):  # fmt: skip
+        SlugMother.create(value=value)
 
 
 @mark.unit_testing
 def test_slug_mother_create_method_invalid_min_length_type() -> None:
-    with assert_raises(TypeError, match='SlugMother min_length must be an integer.'):
-        SlugMother.create(min_length=IntegerMother.invalid_type())
+    min_length = IntegerMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'SlugMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SlugMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_slug_mother_create_method_invalid_max_length_type() -> None:
-    with assert_raises(TypeError, match='SlugMother max_length must be an integer.'):
-        SlugMother.create(max_length=IntegerMother.invalid_type())
+    max_length = IntegerMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'SlugMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SlugMother.create(max_length=max_length)
 
 
 @mark.unit_testing
 def test_slug_mother_create_method_min_length_less_than_one() -> None:
-    with assert_raises(ValueError, match='SlugMother min_length must be greater than or equal to 1.'):
-        SlugMother.create(min_length=IntegerMother.negative())
+    min_length = IntegerMother.negative()
+
+    with assert_raises(
+        ValueError, match=escape(pattern=f'SlugMother min_length <<<{min_length}>>> must be a positive integer.')
+    ):
+        SlugMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_slug_mother_create_method_max_length_less_than_one() -> None:
-    with assert_raises(ValueError, match='SlugMother max_length must be greater than or equal to 1.'):
-        SlugMother.create(max_length=IntegerMother.negative())
+    max_length = IntegerMother.negative()
+
+    with assert_raises(
+        ValueError, match=escape(pattern=f'SlugMother max_length <<<{max_length}>>> must be a positive integer.')
+    ):
+        SlugMother.create(max_length=max_length)
 
 
 @mark.unit_testing
@@ -59,7 +93,10 @@ def test_slug_mother_create_method_min_length_greater_than_max_length() -> None:
     min_value = IntegerMother.create(min=1, max=31)
     max_value = IntegerMother.create(min=32, max=64)
 
-    with assert_raises(ValueError, match='SlugMother min_length must be less than or equal to max_length.'):
+    with assert_raises(
+        ValueError,
+        match=escape(pattern=f'SlugMother min_length <<<{max_value}>>> must be lower than or equal to max_length <<<{min_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         SlugMother.create(min_length=max_value, max_length=min_value)
 
 
@@ -96,5 +133,10 @@ def test_slug_mother_invalid_value_method() -> None:
 
 @mark.unit_testing
 def test_slug_mother_of_length_method_invalid_length_type() -> None:
-    with assert_raises(TypeError, match='SlugMother min_length must be an integer.'):
-        SlugMother.of_length(length=StringMother.invalid_type(remove_types=(int,)))
+    length = StringMother.invalid_type(remove_types=(int,))
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'SlugMother min_length <<<{length}>>> must be an integer. Got <<<{type(length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SlugMother.of_length(length=length)

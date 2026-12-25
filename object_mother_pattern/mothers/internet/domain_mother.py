@@ -10,14 +10,50 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from functools import lru_cache
 from random import choice, randint, sample
-from typing import assert_never
+from typing import Callable, assert_never
+
+from value_object_pattern.usables import BooleanValueObject, IntegerValueObject
+from value_object_pattern.usables.internet import DomainValueObject
 
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .utils import get_label_dict, get_tld_dict
+
+
+@lru_cache(maxsize=6)
+def _get_allowed_names(
+    *,
+    get_names: Callable[[], dict[int, tuple[str, ...]]],
+    include_hyphens: bool,
+    include_numbers: bool,
+) -> dict[int, tuple[str, ...]]:
+    """
+    Get names sorted by length, without the ones that have hyphens or numbers when they are not allowed.
+
+    Args:
+        get_names (Callable[[], dict[int, tuple[str, ...]]]): Function that returns the names sorted by length.
+        include_hyphens (bool): Whether names with hyphens are allowed.
+        include_numbers (bool): Whether names with numbers are allowed.
+
+    Returns:
+        dict[int, tuple[str, ...]]: Allowed names sorted by length, without empty lengths.
+    """
+    allowed = {
+        length: tuple(
+            name
+            for name in names
+            if (include_hyphens or '-' not in name)
+            and (include_numbers or not any(character.isdigit() for character in name))
+        )
+        for length, names in get_names().items()
+    }
+
+    return {length: names for length, names in allowed.items() if names}
 
 
 class DomainMother(BaseMother[str]):
@@ -44,7 +80,7 @@ class DomainMother(BaseMother[str]):
         max_length: int = 30,
         min_labels: int = 2,
         max_labels: int = 4,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
         include_hyphens: bool = True,
         include_numbers: bool = True,
     ) -> str:
@@ -62,11 +98,13 @@ class DomainMother(BaseMother[str]):
             min_labels (int, optional): The minimum number of labels in the domain. Must be >= 2. Defaults to 2.
             max_labels (int, optional): The maximum number of labels in the domain. Must be <= 127 and >= `min_labels`.
             Defaults to 4.
-            string_case (StringCase | None, optional): The case of the domain. Defaults to None.
+            string_case (StringCase | str | None, optional): The case of the domain. Defaults to None.
             include_hyphens (bool, optional): Whether to include hyphens in the domain. Defaults to True.
             include_numbers (bool, optional): Whether to include numbers in the domain. Defaults to True.
 
         Raises:
+            TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `min_length` is not an integer.
             TypeError: If `max_length` is not an integer.
             TypeError: If `min_labels` is not an integer.
@@ -78,10 +116,10 @@ class DomainMother(BaseMother[str]):
             ValueError: If `max_labels` is less than 2.
             ValueError: If `max_labels` is more than 127.
             ValueError: If `min_labels` is greater than `max_labels`.
-            TypeError: If `string_case` is not a StringCase.
+            TypeError: If `string_case` is not a StringCase or its string value.
             TypeError: If `include_hyphens` is not a boolean.
             TypeError: If `include_numbers` is not a boolean.
-            ValueError: If the total letters are not in the feasible range for given labels and constraints.
+            ValueError: If no domain fits the length and label constraints.
 
         Returns:
             str: A randomly generated domain value within the provided range of labels.
@@ -96,55 +134,58 @@ class DomainMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('DomainMother value must be a string.')
+            DomainValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('DomainMother min_length must be an integer.')
+        IntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('DomainMother max_length must be an integer.')
+        IntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
-        if type(min_labels) is not int:
-            raise TypeError('DomainMother min_labels must be an integer.')
+        IntegerValueObject(value=min_labels, title=cls.__name__, parameter='min_labels')
 
-        if type(max_labels) is not int:
-            raise TypeError('DomainMother max_labels must be an integer.')
+        IntegerValueObject(value=max_labels, title=cls.__name__, parameter='max_labels')
 
         if min_length < 4:
-            raise ValueError('DomainMother min_length must be at least 4.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be greater than or equal to <<<4>>>.')
 
         if max_length > 253:
-            raise ValueError('DomainMother max_length must be at most 253.')
+            raise ValueError(f'{cls.__name__} max_length <<<{max_length}>>> must be lower than or equal to <<<253>>>.')
 
         if min_length > max_length:
-            raise ValueError('DomainMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         if min_labels < 2:
-            raise ValueError('DomainMother min_labels must be at least 2.')
+            raise ValueError(f'{cls.__name__} min_labels <<<{min_labels}>>> must be greater than or equal to <<<2>>>.')
 
         if max_labels > 127:
-            raise ValueError('DomainMother max_labels must be at most 127.')
+            raise ValueError(f'{cls.__name__} max_labels <<<{max_labels}>>> must be lower than or equal to <<<127>>>.')
 
         if min_labels > max_labels:
-            raise ValueError('DomainMother min_labels must be less than or equal to max_labels.')
+            raise ValueError(f'{cls.__name__} min_labels <<<{min_labels}>>> must be lower than or equal to max_labels <<<{max_labels}>>>.')  # noqa: E501  # fmt: skip
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('DomainMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
-        if type(include_hyphens) is not bool:
-            raise TypeError('DomainMother include_hyphens must be a boolean.')
+        BooleanValueObject(value=include_hyphens, title=cls.__name__, parameter='include_hyphens')
 
-        if type(include_numbers) is not bool:
-            raise TypeError('DomainMother include_numbers must be a boolean.')
+        BooleanValueObject(value=include_numbers, title=cls.__name__, parameter='include_numbers')
 
         tld_domains = get_tld_dict()
         labels = get_label_dict()
+        if not (include_hyphens and include_numbers):
+            tld_domains = _get_allowed_names(
+                get_names=get_tld_dict,
+                include_hyphens=include_hyphens,
+                include_numbers=include_numbers,
+            )
+            labels = _get_allowed_names(
+                get_names=get_label_dict,
+                include_hyphens=include_hyphens,
+                include_numbers=include_numbers,
+            )
 
         for _ in range(1000):  # pragma: no cover
             try:
@@ -162,7 +203,7 @@ class DomainMother(BaseMother[str]):
                 continue
 
         else:
-            raise ValueError('DomainMother could not generate a domain with the given length and label constraints.')
+            raise ValueError(f'{cls.__name__} could not generate a domain with length between <<<{min_length}>>> and <<<{max_length}>>> and labels between <<<{min_labels}>>> and <<<{max_labels}>>>.')  # noqa: E501  # fmt: skip
 
         domain = cls._noisy_domain(domain=domain, include_hyphens=include_hyphens, include_numbers=include_numbers)
 
@@ -187,7 +228,12 @@ class DomainMother(BaseMother[str]):
         Create a random domain value of a specific length.
 
         Args:
-            length (int): The length of the domain.
+            length (int): The length of the domain. Must be >= 4 and <= 253.
+
+        Raises:
+            TypeError: If `length` is not an integer.
+            ValueError: If `length` is less than 4.
+            ValueError: If `length` is more than 253.
 
         Returns:
             str: A randomly generated domain value of the specified length.
@@ -225,7 +271,7 @@ class DomainMother(BaseMother[str]):
             Defaults to 4.
 
         Raises:
-            ValueError: If the total letters are not in the feasible range for given labels and constraints.
+            ValueError: If no domain fits the length and label constraints.
 
         Returns:
             tuple[int, ...]: The random domain format generated based on the constraints.
@@ -240,7 +286,7 @@ class DomainMother(BaseMother[str]):
         min_required = sum(lower_bounds)
         max_possible = sum(upper_bounds)
         if total_letters < min_required or total_letters > max_possible:
-            raise ValueError('Total letters not in the feasible range for given labels and constraints.')
+            raise ValueError(f'{cls.__name__} total_letters <<<{total_letters}>>> must be between <<<{min_required}>>> and <<<{max_possible}>>>.')  # noqa: E501  # fmt: skip
 
         partition_extras = []
         extra_total = total_letters - min_required
@@ -385,13 +431,13 @@ class DomainMother(BaseMother[str]):
             IANA TLD List: https://data.iana.org/TLD/tlds-alpha-by-domain.txt
 
         Example:
-            ```python
-            from object_mother_pattern.mothers.internet import DomainMother
+        ```python
+        from object_mother_pattern.mothers.internet import DomainMother
 
-            domain = DomainMother.rfc_create()
-            print(domain)
-            # >>> q.e-------d.r------r.e.n.p.e.o.j.s.h.e.b.o.g.j.w.o.g.k.l.u.n.c.d.r.g.o.w.y.t.n.h.e.q.r.q.c.u.c.p.v.n.u.d.y.u.b.p.e.r.s.b.g.u.o.b.g.h.h.i.y.f.r.g.g.t.w.p.q.x.i.t.f.n.s.z.k.c.j.i.o.z.p.gh
-            ```
+        domain = DomainMother.rfc_create()
+        print(domain)
+        # >>> q.e-------d.r------r.e.n.p.e.o.j.s.h.e.b.o.g.j.w.o.g.k.l.u.n.c.d.r.g.o.w.y.t.n.h.e.q.r.q.c.u.c.p.v.n.u.d.y.u.b.p.e.r.s.b.g.u.o.b.g.h.h.i.y.f.r.g.g.t.w.p.q.x.i.t.f.n.s.z.k.c.j.i.o.z.p.gh
+        ```
         """  # noqa: E501
         return cls.create(
             min_length=4,

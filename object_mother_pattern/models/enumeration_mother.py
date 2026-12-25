@@ -133,7 +133,7 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         """
         if value is not None:
             if not isinstance(value, cls._enumeration):
-                raise TypeError(f'{cls._enumeration.__name__}Mother value must be an instance of <<<{cls._enumeration.__name__}>>> type.')  # noqa: E501  # fmt: skip
+                raise TypeError(f'{cls.__name__} value <<<{value}>>> must be from the enumeration <<<{cls._enumeration.__name__}>>>. Got <<<{type(value).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
             return value
 
@@ -143,14 +143,14 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
             exclude_set = set()
             for excluded_value in exclude:
                 if not isinstance(excluded_value, cls._enumeration):
-                    raise TypeError(f'{cls._enumeration.__name__}Mother exclude values must be instances of <<<{cls._enumeration.__name__}>>> type.')  # noqa: E501  # fmt: skip
+                    raise TypeError(f'{cls.__name__} exclude <<<{excluded_value}>>> must be from the enumeration <<<{cls._enumeration.__name__}>>>. Got <<<{type(excluded_value).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
                 exclude_set.add(excluded_value)
 
             available_values = tuple(value for value in available_values if value not in exclude_set)
 
             if not available_values:
-                raise ValueError(f'{cls._enumeration.__name__}Mother cannot exclude all enumeration values.')
+                raise ValueError(f'{cls.__name__} exclude must not contain all the values of <<<{cls._enumeration.__name__}>>>.')  # noqa: E501  # fmt: skip
 
         return choice(seq=available_values)  # noqa: S311
 

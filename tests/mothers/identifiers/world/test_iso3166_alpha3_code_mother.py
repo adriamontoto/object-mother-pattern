@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world import Iso3166Alpha3CodeValueObject
 
@@ -38,11 +40,24 @@ def test_iso3166_alpha3_code_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_iso3166_alpha3_code_mother_create_method_invalid_value_type() -> None:
+    value = Iso3166Alpha3CodeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='Iso3166Alpha3CodeMother value must be a string.',
-    ):
-        Iso3166Alpha3CodeMother.create(value=Iso3166Alpha3CodeMother.invalid_type())
+        match=escape(pattern=f'Iso3166Alpha3CodeMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        Iso3166Alpha3CodeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_iso3166_alpha3_code_mother_create_method_invalid_value_format() -> None:
+    value = Iso3166Alpha3CodeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'Iso3166Alpha3CodeMother value <<<{value}>>> is not a valid ISO 3166-1 alpha-3 country code.'),  # noqa: E501
+    ):  # fmt: skip
+        Iso3166Alpha3CodeMother.create(value=value)
 
 
 @mark.unit_testing

@@ -19,16 +19,8 @@ from uuid import UUID, uuid4
 
 from faker import Faker
 from faker.providers import user_agent
-
-try:
-    from value_object_pattern import ValueObject
-    from value_object_pattern.models.collections import ListValueObject
-
-    HAS_VALUE_OBJECTS = True
-
-except ImportError:
-    HAS_VALUE_OBJECTS = False
-
+from value_object_pattern import ValueObject
+from value_object_pattern.models.collections import ListValueObject
 
 T = TypeVar('T')
 
@@ -47,6 +39,8 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
     ```python
     from random import randint
 
+    from value_object_pattern.usables import PositiveIntegerValueObject
+
     from object_mother_pattern.models import BaseMother
 
 
@@ -54,11 +48,7 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         @classmethod
         def create(cls, *, value: int | None = None) -> int:
             if value is not None:
-                if type(value) is not int:
-                    raise TypeError('PositiveIntegerMother value must be an integer.')
-
-                if value <= 0:
-                    raise ValueError('PositiveIntegerMother value must be positive.')
+                PositiveIntegerValueObject(value=value, title=cls.__name__)
 
                 return value
 
@@ -93,11 +83,11 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
                 if not isclass(object=mother_type) and get_origin(tp=mother_type) is None:
                     raise TypeError(f'BaseMother[...] <<<{mother_type}>>> must be a type. Got <<<{type(mother_type).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
-                if HAS_VALUE_OBJECTS and isclass(object=mother_type) and issubclass(mother_type, ListValueObject):
+                if isclass(object=mother_type) and issubclass(mother_type, ListValueObject):
                     # List value objects report their item type, so the wrapped primitive is recorded as list.
                     mother_type = list
 
-                elif HAS_VALUE_OBJECTS and isclass(object=mother_type) and issubclass(mother_type, ValueObject):
+                elif isclass(object=mother_type) and issubclass(mother_type, ValueObject):
                     mother_type = cls._builtin_type(mother_type=mother_type.type())
 
                 cls._type = mother_type

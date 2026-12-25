@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.internet.mobile import ImeiValueObject
 
@@ -21,11 +23,24 @@ def test_imei_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_imei_mother_create_method_invalid_value_type() -> None:
+    value = ImeiMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ImeiMother value must be a string.',
+        match=escape(pattern=f'ImeiMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ImeiMother.create(value=value)
+
+
+@mark.unit_testing
+def test_imei_mother_create_method_invalid_value_format() -> None:
+    value = ImeiMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'ImeiMother value <<<{value}>>> is not a valid International Mobile Equipment Identity.'),
     ):
-        ImeiMother.create(value=ImeiMother.invalid_type())
+        ImeiMother.create(value=value)
 
 
 @mark.unit_testing

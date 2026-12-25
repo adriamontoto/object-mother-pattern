@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import StringCase, StringMother
@@ -22,11 +24,24 @@ def test_mac_address_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_mac_address_mother_create_method_invalid_value_type() -> None:
+    value = MacAddressMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MacAddressMother value must be a string.',
+        match=escape(pattern=f'MacAddressMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MacAddressMother.create(value=value)
+
+
+@mark.unit_testing
+def test_mac_address_mother_create_method_invalid_value_format() -> None:
+    value = MacAddressMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'MacAddressMother value <<<{value}>>> is not a valid MAC address.'),
     ):
-        MacAddressMother.create(value=MacAddressMother.invalid_type())
+        MacAddressMother.create(value=value)
 
 
 @mark.unit_testing
@@ -55,11 +70,20 @@ def test_mac_address_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_mac_address_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
-        expected_exception=ValueError,
-        match='MacAddressMother string_case must be a StringCase.',
-    ):
-        MacAddressMother.create(string_case=StringMother.invalid_type())
+        expected_exception=TypeError,
+        match=escape(pattern=f'MacAddressMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MacAddressMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_mac_address_mother_create_method_string_case_string_value() -> None:
+    value = MacAddressMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing
@@ -126,11 +150,20 @@ def test_mac_address_mother_create_method_broadcast_format() -> None:
 
 @mark.unit_testing
 def test_mac_address_mother_create_method_invalid_format() -> None:
+    mac_format = StringMother.invalid_type()
+
     with assert_raises(
-        expected_exception=ValueError,
-        match='MacAddressMother mac_format must be a MacAddressFormat.',
-    ):
-        MacAddressMother.create(mac_format=StringMother.invalid_type())
+        expected_exception=TypeError,
+        match=escape(pattern=f'MacAddressMother mac_format <<<{mac_format}>>> must be from the enumeration <<<MacAddressFormat>>>. Got <<<{type(mac_format).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MacAddressMother.create(mac_format=mac_format)
+
+
+@mark.unit_testing
+def test_mac_address_mother_create_method_mac_format_string_value() -> None:
+    value = MacAddressMother.create(mac_format='broadcast')
+
+    assert value.upper() == MacAddressMother.broadcast().upper()
 
 
 @mark.unit_testing

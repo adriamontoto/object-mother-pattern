@@ -12,6 +12,8 @@ else:
 
 from datetime import time
 
+from value_object_pattern.usables.dates import StringTimeValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives import StringMother
 
@@ -54,6 +56,7 @@ class StringTimeMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If the provided `start_time` is not a time.
             TypeError: If the provided `end_time` is not a time.
             ValueError: If `start_time` or `end_time` has a timezone.
@@ -72,8 +75,7 @@ class StringTimeMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringTimeMother value must be a string.')
+            StringTimeValueObject(value=value, title=cls.__name__)
 
             return value
 

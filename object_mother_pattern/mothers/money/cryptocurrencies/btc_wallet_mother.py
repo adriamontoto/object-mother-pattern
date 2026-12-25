@@ -13,8 +13,11 @@ else:
 from random import choice, choices
 from typing import assert_never
 
+from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 from .utils import get_bip39_words
@@ -41,7 +44,7 @@ class BtcWalletMother(BaseMother[str]):
         *,
         value: str | None = None,
         word_number: int = 12,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random BTC wallet address value. If a specific wallet address value is provided via `value`, it is
@@ -51,13 +54,13 @@ class BtcWalletMother(BaseMother[str]):
         Args:
             value (str | None, optional): Specific value to return. Defaults to None.
             word_number (int, optional): The number of words of the wallet address. Must be >= 1. Defaults to 12.
-            string_case (StringCase | None, optional): The case of the wallet address. Defaults to None.
+            string_case (StringCase | str | None, optional): The case of the wallet address. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not a string.
             TypeError: If `word_number` is not an integer.
-            TypeError: If `word_number` is not greater than 0.
-            TypeError: If `string_case` is not a StringCase.
+            ValueError: If `word_number` is not greater than 0.
+            TypeError: If `string_case` is not a StringCase or its string value.
 
         Returns:
             str: A randomly generated BTC wallet address value (separated by spaces).
@@ -72,22 +75,16 @@ class BtcWalletMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('BtcWalletMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(word_number) is not int:
-            raise TypeError('BtcWalletMother word_number must be an integer.')
-
-        if word_number < 1:
-            raise ValueError('BtcWalletMother word_number must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=word_number, title=cls.__name__, parameter='word_number')
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('BtcWalletMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         wallet = ' '.join(choices(population=get_bip39_words(), k=word_number))  # noqa: S311
 

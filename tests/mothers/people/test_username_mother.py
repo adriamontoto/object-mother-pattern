@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import IntegerMother, StringMother
@@ -35,38 +37,66 @@ def test_username_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_username_mother_create_method_invalid_value_type() -> None:
-    with assert_raises(TypeError, match='UsernameMother value must be a string.'):
-        UsernameMother.create(value=UsernameMother.invalid_type())
+    value = UsernameMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'UsernameMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UsernameMother.create(value=value)
 
 
 @mark.unit_testing
 def test_username_mother_create_method_invalid_min_length_type() -> None:
-    with assert_raises(TypeError, match='UsernameMother min_length must be an integer.'):
-        UsernameMother.create(min_length=IntegerMother.invalid_type())
+    min_length = IntegerMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'UsernameMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UsernameMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_username_mother_create_method_invalid_max_length_type() -> None:
-    with assert_raises(TypeError, match='UsernameMother max_length must be an integer.'):
-        UsernameMother.create(max_length=IntegerMother.invalid_type())
+    max_length = IntegerMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'UsernameMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UsernameMother.create(max_length=max_length)
 
 
 @mark.unit_testing
 def test_username_mother_create_method_invalid_separator_type() -> None:
-    with assert_raises(TypeError, match='UsernameMother separator must be a string.'):
-        UsernameMother.create(separators=StringMother.invalid_type())
+    separators = StringMother.invalid_type()
+
+    with assert_raises(
+        TypeError,
+        match=escape(pattern=f'UsernameMother separators <<<{separators}>>> must be a string. Got <<<{type(separators).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UsernameMother.create(separators=separators)
 
 
 @mark.unit_testing
 def test_username_mother_create_method_min_length_less_than_one() -> None:
-    with assert_raises(ValueError, match='UsernameMother min_length must be greater than or equal to 1.'):
-        UsernameMother.create(min_length=IntegerMother.negative())
+    min_length = IntegerMother.negative()
+
+    with assert_raises(
+        ValueError, match=escape(pattern=f'UsernameMother min_length <<<{min_length}>>> must be a positive integer.')
+    ):
+        UsernameMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_username_mother_create_method_max_length_less_than_one() -> None:
-    with assert_raises(ValueError, match='UsernameMother max_length must be greater than or equal to 1.'):
-        UsernameMother.create(max_length=IntegerMother.negative())
+    max_length = IntegerMother.negative()
+
+    with assert_raises(
+        ValueError, match=escape(pattern=f'UsernameMother max_length <<<{max_length}>>> must be a positive integer.')
+    ):
+        UsernameMother.create(max_length=max_length)
 
 
 @mark.unit_testing
@@ -74,7 +104,10 @@ def test_username_mother_create_method_min_length_greater_than_max_length() -> N
     min_value = IntegerMother.create(min=1, max=16)
     max_value = IntegerMother.create(min=17, max=32)
 
-    with assert_raises(ValueError, match='UsernameMother min_length must be less than or equal to max_length.'):
+    with assert_raises(
+        ValueError,
+        match=escape(pattern=f'UsernameMother min_length <<<{max_value}>>> must be lower than or equal to max_length <<<{min_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         UsernameMother.create(min_length=max_value, max_length=min_value)
 
 
@@ -98,3 +131,11 @@ def test_username_mother_invalid_value_method() -> None:
 
     assert type(value) is str
     assert not value.isprintable()
+
+
+@mark.unit_testing
+def test_username_mother_create_method_empty_separators() -> None:
+    value = UsernameMother.create(min_length=60, max_length=60, separators='')
+
+    assert len(value) == 60
+    assert value.isalnum()

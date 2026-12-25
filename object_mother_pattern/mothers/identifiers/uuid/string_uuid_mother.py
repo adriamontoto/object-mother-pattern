@@ -12,6 +12,8 @@ else:
 
 from uuid import UUID
 
+from value_object_pattern.usables.identifiers import StringUuidValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives import StringMother
 
@@ -45,10 +47,12 @@ class StringUuidMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If the provided `value` is not a valid UUID string.
+            ValueError: If the provided `value` does not have a valid format.
+            TypeError: If the provided `exclude_versions` is not a set of integers.
+            ValueError: If the provided `exclude_versions` is not a subset of the supported UUID versions.
 
         Returns:
-            str: A random string universally unique identifier value (UUID1, UUID2, UUID3, UUID4, UUID5, UUID6, UUID7,
+            str: A random string universally unique identifier value (UUID1, UUID3, UUID4, UUID5, UUID6, UUID7,
             or UUID8).
 
         Example:
@@ -61,10 +65,9 @@ class StringUuidMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringUuidMother value must be a string.')
+            StringUuidValueObject(value=value, title=cls.__name__)
 
-            return str(UuidMother.create(value=UUID(value)))
+            return str(UUID(value))
 
         return str(UuidMother.create(exclude_versions=exclude_versions))
 

@@ -1,4 +1,5 @@
 from datetime import UTC, date, datetime, timedelta
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -26,29 +27,35 @@ def test_date_mother_invalid_type_method() -> None:
 
 @mark.unit_testing
 def test_date_mother_create_method_invalid_value_type() -> None:
+    value = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother value must be a date.',
+        match=escape(pattern=f'DateMother value <<<{value}>>> must be a date. Got <<<{type(value).__name__}>>> type.'),
     ):
-        DateMother.create(value=DateMother.invalid_type())
+        DateMother.create(value=value)
 
 
 @mark.unit_testing
 def test_date_mother_create_method_invalid_start_date_type() -> None:
+    start_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother start_date must be a date.',
-    ):
-        DateMother.create(start_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother start_date <<<{start_date}>>> must be a date. Got <<<{type(start_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DateMother.create(start_date=start_date)
 
 
 @mark.unit_testing
 def test_date_mother_create_method_invalid_end_date_type() -> None:
+    end_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother end_date must be a date.',
-    ):
-        DateMother.create(end_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother end_date <<<{end_date}>>> must be a date. Got <<<{type(end_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DateMother.create(end_date=end_date)
 
 
 @mark.unit_testing
@@ -58,8 +65,8 @@ def test_date_mother_create_method_start_date_greater_than_end_date() -> None:
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother end_date must be older than start_date.',
-    ):
+        match=escape(pattern=f'DateMother start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DateMother.create(start_date=start_date, end_date=end_date)
 
 
@@ -76,38 +83,46 @@ def test_date_mother_out_of_range_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_date_mother_out_of_range_method_invalid_start_date_type() -> None:
+    start_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother start_date must be a date.',
-    ):
-        DateMother.out_of_range(start_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother start_date <<<{start_date}>>> must be a date. Got <<<{type(start_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DateMother.out_of_range(start_date=start_date)
 
 
 @mark.unit_testing
 def test_date_mother_out_of_range_method_invalid_end_date_type() -> None:
+    end_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother end_date must be a date.',
-    ):
-        DateMother.out_of_range(end_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother end_date <<<{end_date}>>> must be a date. Got <<<{type(end_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DateMother.out_of_range(end_date=end_date)
 
 
 @mark.unit_testing
 def test_date_mother_out_of_range_method_invalid_range_type() -> None:
+    range_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother range must be an integer.',
-    ):
-        DateMother.out_of_range(range=IntegerMother.invalid_type())
+        match=escape(pattern=f'DateMother range <<<{range_value}>>> must be an integer. Got <<<{type(range_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DateMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
 def test_date_mother_out_of_range_method_invalid_range_value() -> None:
+    range_value = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother range must be a positive integer.',
+        match=escape(pattern=f'DateMother range <<<{range_value}>>> must be a positive or zero integer.'),
     ):
-        DateMother.out_of_range(range=IntegerMother.negative())
+        DateMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
@@ -117,8 +132,8 @@ def test_date_mother_out_of_range_method_start_date_greater_than_end_date() -> N
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother end_date must be older than start_date.',
-    ):
+        match=escape(pattern=f'DateMother start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DateMother.out_of_range(start_date=start_date, end_date=end_date)
 
 
@@ -178,3 +193,37 @@ def test_date_mother_out_of_range_method_leap_day_boundaries() -> None:
 
     assert value != leap_day
     assert date(year=1999, month=2, day=27) <= value <= date(year=2001, month=3, day=1)
+
+
+@mark.unit_testing
+def test_date_mother_out_of_range_method_maximum_end_date() -> None:
+    start_date = date(year=2000, month=1, day=1)
+
+    assert DateMother.out_of_range(start_date=start_date, end_date=date.max) < start_date
+
+
+@mark.unit_testing
+def test_date_mother_out_of_range_method_minimum_start_date() -> None:
+    end_date = date(year=2000, month=1, day=1)
+
+    assert DateMother.out_of_range(start_date=date.min, end_date=end_date) > end_date
+
+
+@mark.unit_testing
+def test_date_mother_out_of_range_method_window_is_cut_at_calendar_limits() -> None:
+    start_date = date(year=2, month=1, day=1)
+    end_date = date(year=9998, month=1, day=1)
+
+    for _ in range(50):
+        value = DateMother.out_of_range(start_date=start_date, end_date=end_date)
+
+        assert value < start_date or value > end_date
+
+
+@mark.unit_testing
+def test_date_mother_out_of_range_method_full_calendar_range() -> None:
+    with assert_raises(
+        expected_exception=ValueError,
+        match='DateMother start_date <<<0001-01-01>>> and end_date <<<9999-12-31>>> must leave a supported date out of the range.',  # noqa: E501
+    ):
+        DateMother.out_of_range(start_date=date.min, end_date=date.max)

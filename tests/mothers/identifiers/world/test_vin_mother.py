@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world import VinValueObject
 
@@ -79,11 +81,24 @@ def test_vin_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_vin_mother_create_method_invalid_value_type() -> None:
+    value = VinMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='VinMother value must be a string.',
+        match=escape(pattern=f'VinMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),
     ):
-        VinMother.create(value=VinMother.invalid_type())
+        VinMother.create(value=value)
+
+
+@mark.unit_testing
+def test_vin_mother_create_method_invalid_value_format() -> None:
+    value = VinMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'VinMother value <<<{value}>>> is not a valid Vehicle Identification Number.'),
+    ):
+        VinMother.create(value=value)
 
 
 @mark.unit_testing

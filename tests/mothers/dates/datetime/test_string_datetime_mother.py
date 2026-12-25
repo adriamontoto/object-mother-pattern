@@ -1,4 +1,5 @@
 from datetime import UTC, datetime
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -35,29 +36,46 @@ def test_string_datetime_mother_invalid_value_method() -> None:
 
 @mark.unit_testing
 def test_string_datetime_mother_create_method_invalid_value_type() -> None:
+    value = StringDatetimeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StringDatetimeMother value must be a string.',
+        match=escape(pattern=f'StringDatetimeMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_string_datetime_mother_create_method_invalid_value_format() -> None:
+    value = StringDatetimeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringDatetimeMother value <<<{value}>>> is not a valid datetime.'),
     ):
-        StringDatetimeMother.create(value=StringDatetimeMother.invalid_type())
+        StringDatetimeMother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_datetime_mother_create_method_invalid_start_datetime_type() -> None:
+    start_datetime = DatetimeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DatetimeMother start_datetime must be a datetime.',
-    ):
-        StringDatetimeMother.create(start_datetime=DatetimeMother.invalid_type())
+        match=escape(pattern=f'DatetimeMother start_datetime <<<{start_datetime}>>> must be a datetime. Got <<<{type(start_datetime).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.create(start_datetime=start_datetime)
 
 
 @mark.unit_testing
 def test_string_datetime_mother_create_method_invalid_end_datetime_type() -> None:
+    end_datetime = DatetimeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DatetimeMother end_datetime must be a datetime.',
-    ):
-        StringDatetimeMother.create(end_datetime=DatetimeMother.invalid_type())
+        match=escape(pattern=f'DatetimeMother end_datetime <<<{end_datetime}>>> must be a datetime. Got <<<{type(end_datetime).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.create(end_datetime=end_datetime)
 
 
 @mark.unit_testing
@@ -67,8 +85,8 @@ def test_string_datetime_mother_create_method_start_datetime_greater_than_end_da
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DatetimeMother end_datetime must be older than start_datetime.',
-    ):
+        match=escape(pattern=f'DatetimeMother start_datetime <<<{start_datetime.isoformat()}>>> must be earlier than or equal to end_datetime <<<{end_datetime.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         StringDatetimeMother.create(start_datetime=start_datetime, end_datetime=end_datetime)
 
 
@@ -86,38 +104,46 @@ def test_string_datetime_mother_out_of_range_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_string_datetime_mother_out_of_range_method_invalid_start_datetime_type() -> None:
+    start_datetime = DatetimeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DatetimeMother start_datetime must be a datetime.',
-    ):
-        StringDatetimeMother.out_of_range(start_datetime=DatetimeMother.invalid_type())
+        match=escape(pattern=f'DatetimeMother start_datetime <<<{start_datetime}>>> must be a datetime. Got <<<{type(start_datetime).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.out_of_range(start_datetime=start_datetime)
 
 
 @mark.unit_testing
 def test_string_datetime_mother_out_of_range_method_invalid_end_datetime_type() -> None:
+    end_datetime = DatetimeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DatetimeMother end_datetime must be a datetime.',
-    ):
-        StringDatetimeMother.out_of_range(end_datetime=DatetimeMother.invalid_type())
+        match=escape(pattern=f'DatetimeMother end_datetime <<<{end_datetime}>>> must be a datetime. Got <<<{type(end_datetime).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.out_of_range(end_datetime=end_datetime)
 
 
 @mark.unit_testing
 def test_string_datetime_mother_out_of_range_method_invalid_range_type() -> None:
+    range_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DatetimeMother range must be an integer.',
-    ):
-        StringDatetimeMother.out_of_range(range=IntegerMother.invalid_type())
+        match=escape(pattern=f'DatetimeMother range <<<{range_value}>>> must be an integer. Got <<<{type(range_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDatetimeMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
 def test_string_datetime_mother_out_of_range_method_invalid_range_value() -> None:
+    range_value = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DatetimeMother range must be a positive integer.',
+        match=escape(pattern=f'DatetimeMother range <<<{range_value}>>> must be a positive or zero integer.'),
     ):
-        StringDatetimeMother.out_of_range(range=IntegerMother.negative())
+        StringDatetimeMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
@@ -127,8 +153,8 @@ def test_string_datetime_mother_out_of_range_method_start_datetime_greater_than_
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DatetimeMother end_datetime must be older than start_datetime.',
-    ):
+        match=escape(pattern=f'DatetimeMother start_datetime <<<{start_datetime.isoformat()}>>> must be earlier than or equal to end_datetime <<<{end_datetime.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         StringDatetimeMother.out_of_range(start_datetime=start_datetime, end_datetime=end_datetime)
 
 

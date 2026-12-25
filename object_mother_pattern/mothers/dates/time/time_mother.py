@@ -13,6 +13,8 @@ else:
 from datetime import date, datetime, time, timedelta
 from random import randint
 
+from value_object_pattern.usables.dates import TimeValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -69,8 +71,7 @@ class TimeMother(BaseMother[time]):
         ```
         """
         if value is not None:
-            if type(value) is not time:
-                raise TypeError('TimeMother value must be a time.')
+            TimeValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -80,17 +81,15 @@ class TimeMother(BaseMother[time]):
         if end_time is None:
             end_time = time.max
 
-        if type(start_time) is not time:
-            raise TypeError('TimeMother start_time must be a time.')
+        TimeValueObject(value=start_time, title=cls.__name__, parameter='start_time')
 
-        if type(end_time) is not time:
-            raise TypeError('TimeMother end_time must be a time.')
+        TimeValueObject(value=end_time, title=cls.__name__, parameter='end_time')
 
         if start_time.tzinfo is not None or end_time.tzinfo is not None:
-            raise ValueError('TimeMother start_time and end_time must not have a timezone.')
+            raise ValueError(f'{cls.__name__} start_time <<<{start_time.isoformat()}>>> and end_time <<<{end_time.isoformat()}>>> must not have a timezone.')  # noqa: E501  # fmt: skip
 
         if start_time > end_time:
-            raise ValueError('TimeMother start_time must be earlier than or equal to end_time.')
+            raise ValueError(f'{cls.__name__} start_time <<<{start_time.isoformat()}>>> must be earlier than or equal to end_time <<<{end_time.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
         start = datetime.combine(date=date.min, time=start_time)
         end = datetime.combine(date=date.min, time=end_time)

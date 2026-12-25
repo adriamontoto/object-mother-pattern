@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world.europe.spain import PassportValueObject
 
@@ -22,11 +24,24 @@ def test_passport_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_passport_mother_create_method_invalid_value_type() -> None:
+    value = PassportMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PassportMother value must be a string.',
+        match=escape(pattern=f'PassportMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PassportMother.create(value=value)
+
+
+@mark.unit_testing
+def test_passport_mother_create_method_invalid_value_format() -> None:
+    value = PassportMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'PassportMother value <<<{value}>>> is not a valid Spanish passport.'),
     ):
-        PassportMother.create(value=PassportMother.invalid_type())
+        PassportMother.create(value=value)
 
 
 @mark.unit_testing
@@ -55,11 +70,20 @@ def test_passport_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_passport_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PassportMother string_case must be a StringCase.',
-    ):
-        PassportMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'PassportMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PassportMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_passport_mother_create_method_string_case_string_value() -> None:
+    value = PassportMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing

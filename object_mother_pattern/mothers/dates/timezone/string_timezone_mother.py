@@ -10,6 +10,8 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from value_object_pattern.usables.dates import StringTimezoneValueObject
+
 from object_mother_pattern.models import BaseMother
 
 from .timezone_mother import TimezoneMother
@@ -37,6 +39,10 @@ class StringTimezoneMother(BaseMother[str]):
         Args:
             value: A specific timezone name to use. If None, a random one is generated.
 
+        Raises:
+            TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
+
         Returns:
             A timezone name as a string.
 
@@ -50,8 +56,7 @@ class StringTimezoneMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringTimezoneMother value must be a string.')
+            StringTimezoneValueObject(value=value, title=cls.__name__)
 
             return value
 

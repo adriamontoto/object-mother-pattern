@@ -1,4 +1,4 @@
-from re import Pattern, compile as re_compile
+from re import Pattern, compile as re_compile, escape
 
 from pytest import mark, raises as assert_raises
 
@@ -24,11 +24,24 @@ def test_nie_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_nie_mother_create_method_invalid_value_type() -> None:
+    value = NieMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NieMother value must be a string.',
+        match=escape(pattern=f'NieMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),
     ):
-        NieMother.create(value=NieMother.invalid_type())
+        NieMother.create(value=value)
+
+
+@mark.unit_testing
+def test_nie_mother_create_method_invalid_value_format() -> None:
+    value = NieMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'NieMother value <<<{value}>>> is not a valid Spanish NIE.'),
+    ):
+        NieMother.create(value=value)
 
 
 @mark.unit_testing
@@ -54,11 +67,20 @@ def test_nie_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_nie_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NieMother string_case must be a StringCase.',
-    ):
-        NieMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'NieMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NieMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_nie_mother_create_method_string_case_string_value() -> None:
+    value = NieMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing

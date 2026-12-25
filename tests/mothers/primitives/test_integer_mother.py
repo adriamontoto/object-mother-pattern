@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import IntegerMother
@@ -20,11 +22,13 @@ def test_integer_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_integer_mother_create_method_invalid_value_type() -> None:
+    value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother value must be an integer.',
-    ):
-        IntegerMother.create(value=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.create(value=value)
 
 
 @mark.unit_testing
@@ -36,20 +40,24 @@ def test_integer_mother_create_method_same_min_max() -> None:
 
 @mark.unit_testing
 def test_integer_mother_create_method_invalid_max_type() -> None:
+    max_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother max value must be an integer.',
-    ):
-        IntegerMother.create(max=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother max <<<{max_value}>>> must be an integer. Got <<<{type(max_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.create(max=max_value)
 
 
 @mark.unit_testing
 def test_integer_mother_create_method_invalid_min_type() -> None:
+    min_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother min value must be an integer.',
-    ):
-        IntegerMother.create(min=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be an integer. Got <<<{type(min_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.create(min=min_value)
 
 
 @mark.unit_testing
@@ -59,8 +67,8 @@ def test_integer_mother_create_method_min_greater_than_max() -> None:
 
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern=f'IntegerMother min <<<{max_value}>>> must be lower than or equal to max <<<{min_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         IntegerMother.create(min=max_value, max=min_value)
 
 
@@ -74,11 +82,13 @@ def test_integer_mother_positive_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_integer_mother_positive_method_invalid_max_type() -> None:
+    max_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother max value must be an integer.',
-    ):
-        IntegerMother.positive(max=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother max <<<{max_value}>>> must be an integer. Got <<<{type(max_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.positive(max=max_value)
 
 
 @mark.unit_testing
@@ -97,7 +107,7 @@ def test_integer_mother_positive_method_max_random_value() -> None:
 def test_integer_mother_positive_method_max_not_greater_than_zero_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
+        match=escape(pattern='IntegerMother min <<<1>>> must be lower than or equal to max <<<0>>>.'),
     ):
         IntegerMother.positive(max=0)
 
@@ -108,7 +118,7 @@ def test_integer_mother_positive_method_max_not_greater_than_zero_random_value()
 
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
+        match=escape(pattern=f'IntegerMother min <<<1>>> must be lower than or equal to max <<<{max_value}>>>.'),
     ):
         IntegerMother.positive(max=max_value)
 
@@ -131,11 +141,13 @@ def test_integer_mother_positive_or_zero_method_invalid_max_type() -> None:
 
 @mark.unit_testing
 def test_integer_mother_negative_method_invalid_min_type() -> None:
+    min_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother min value must be an integer.',
-    ):
-        IntegerMother.negative(min=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be an integer. Got <<<{type(min_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.negative(min=min_value)
 
 
 @mark.unit_testing
@@ -156,7 +168,7 @@ def test_integer_mother_negative_method_min_greater_than_zero() -> None:
 
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be lower than or equal to max <<<-1>>>.'),
     ):
         IntegerMother.negative(min=min_value)
 
@@ -171,11 +183,13 @@ def test_integer_mother_negative_or_zero_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_integer_mother_negative_or_zero_method_invalid_min_type() -> None:
+    min_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother min value must be an integer.',
-    ):
-        IntegerMother.negative_or_zero(min=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be an integer. Got <<<{type(min_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.negative_or_zero(min=min_value)
 
 
 @mark.unit_testing
@@ -205,20 +219,24 @@ def test_integer_mother_even_method_value() -> None:
 
 @mark.unit_testing
 def test_integer_mother_even_method_invalid_value_type() -> None:
+    value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother value must be an integer.',
-    ):
-        IntegerMother.even(value=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.even(value=value)
 
 
 @mark.unit_testing
 def test_integer_mother_even_method_odd_value() -> None:
+    value = IntegerMother.odd()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother value must be even.',
+        match=escape(pattern=f'IntegerMother value <<<{value}>>> must be an even number.'),
     ):
-        IntegerMother.even(value=IntegerMother.odd())
+        IntegerMother.even(value=value)
 
 
 @mark.unit_testing
@@ -236,20 +254,24 @@ def test_integer_mother_odd_method_value() -> None:
 
 @mark.unit_testing
 def test_integer_mother_odd_method_invalid_value_type() -> None:
+    value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother value must be an integer.',
-    ):
-        IntegerMother.odd(value=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.odd(value=value)
 
 
 @mark.unit_testing
 def test_integer_mother_odd_method_even_value() -> None:
+    value = IntegerMother.even()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother value must be odd.',
+        match=escape(pattern=f'IntegerMother value <<<{value}>>> must be an odd number.'),
     ):
-        IntegerMother.odd(value=IntegerMother.even())
+        IntegerMother.odd(value=value)
 
 
 @mark.unit_testing
@@ -266,20 +288,24 @@ def test_integer_mother_out_of_range_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_integer_mother_out_of_range_method_invalid_min_type() -> None:
+    min_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother min value must be an integer.',
-    ):
-        IntegerMother.out_of_range(min=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be an integer. Got <<<{type(min_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.out_of_range(min=min_value)
 
 
 @mark.unit_testing
 def test_integer_mother_out_of_range_method_invalid_max_type() -> None:
+    max_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother max value must be an integer.',
-    ):
-        IntegerMother.out_of_range(max=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother max <<<{max_value}>>> must be an integer. Got <<<{type(max_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.out_of_range(max=max_value)
 
 
 @mark.unit_testing
@@ -289,36 +315,40 @@ def test_integer_mother_out_of_range_method_min_greater_than_max() -> None:
 
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern=f'IntegerMother min <<<{min_value}>>> must be lower than or equal to max <<<{max_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         IntegerMother.out_of_range(min=min_value, max=max_value)
 
 
 @mark.unit_testing
 def test_integer_mother_out_of_range_method_invalid_range_type() -> None:
+    range_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='IntegerMother range must be an integer.',
-    ):
-        IntegerMother.out_of_range(range=IntegerMother.invalid_type())
+        match=escape(pattern=f'IntegerMother range <<<{range_value}>>> must be an integer. Got <<<{type(range_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        IntegerMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
 def test_integer_mother_out_of_range_method_negative_range_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother range must be greater than 0.',
+        match=escape(pattern='IntegerMother range <<<0>>> must be a positive integer.'),
     ):
         IntegerMother.out_of_range(range=0)
 
 
 @mark.unit_testing
 def test_integer_mother_out_of_range_method_negative_random_range_value() -> None:
+    range_value = IntegerMother.negative_or_zero()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='IntegerMother range must be greater than 0.',
+        match=escape(pattern=f'IntegerMother range <<<{range_value}>>> must be a positive integer.'),
     ):
-        IntegerMother.out_of_range(range=IntegerMother.negative_or_zero())
+        IntegerMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing

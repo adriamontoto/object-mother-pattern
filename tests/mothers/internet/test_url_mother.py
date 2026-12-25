@@ -29,11 +29,24 @@ def test_url_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_url_mother_create_method_invalid_value_type() -> None:
+    value = UrlMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UrlMother value must be a string.',
+        match=escape(pattern=f'UrlMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),
     ):
-        UrlMother.create(value=UrlMother.invalid_type())
+        UrlMother.create(value=value)
+
+
+@mark.unit_testing
+def test_url_mother_create_method_invalid_value_format() -> None:
+    value = UrlMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'UrlMother value <<<{value}>>> is not a valid url.'),
+    ):
+        UrlMother.create(value=value)
 
 
 @mark.unit_testing
@@ -78,19 +91,21 @@ def test_url_mother_create_method_with_ipv6_host_type() -> None:
 
 @mark.unit_testing
 def test_url_mother_create_method_invalid_host_type_type() -> None:
+    host_type = UrlMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UrlMother host_type must be a string.',
-    ):
-        UrlMother.create(host_type=UrlMother.invalid_type())
+        match=escape(pattern=f'UrlMother host_type <<<{host_type}>>> must be a string. Got <<<{type(host_type).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UrlMother.create(host_type=host_type)
 
 
 @mark.unit_testing
 def test_url_mother_create_method_invalid_host_type_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='UrlMother host_type must be one of domain, ip, ipv4, or ipv6.',
-    ):
+        match=escape(pattern="UrlMother host_type <<<hostname>>> must be one of <<<['domain', 'ip', 'ipv4', 'ipv6']>>>."),  # noqa: E501
+    ):  # fmt: skip
         UrlMother.create(host_type='hostname')
 
 
@@ -107,19 +122,21 @@ def test_url_mother_with_scheme_method() -> None:
 
 @mark.unit_testing
 def test_url_mother_with_scheme_method_invalid_type() -> None:
+    scheme = UrlMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UrlMother scheme must be a string.',
-    ):
-        UrlMother.with_scheme(scheme=UrlMother.invalid_type())
+        match=escape(pattern=f'UrlMother scheme <<<{scheme}>>> must be a string. Got <<<{type(scheme).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UrlMother.with_scheme(scheme=scheme)
 
 
 @mark.unit_testing
 def test_url_mother_with_scheme_method_invalid_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match=escape(pattern='UrlMother scheme must start with a letter and contain only letters, digits, +, -, or .'),
-    ):
+        match=escape(pattern='UrlMother scheme <<<1http>>> must start with a letter and contain only letters, digits, +, -, or .'),  # noqa: E501
+    ):  # fmt: skip
         UrlMother.with_scheme(scheme='1http')
 
 

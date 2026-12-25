@@ -1,4 +1,5 @@
 from datetime import date
+from re import escape
 
 from pytest import mark, raises as assert_raises
 
@@ -34,29 +35,46 @@ def test_string_date_mother_invalid_value_method() -> None:
 
 @mark.unit_testing
 def test_string_date_mother_create_method_invalid_value_type() -> None:
+    value = StringDateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StringDateMother value must be a string.',
+        match=escape(pattern=f'StringDateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_string_date_mother_create_method_invalid_value_format() -> None:
+    value = StringDateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringDateMother value <<<{value}>>> is not a valid date.'),
     ):
-        StringDateMother.create(value=StringDateMother.invalid_type())
+        StringDateMother.create(value=value)
 
 
 @mark.unit_testing
 def test_string_date_mother_create_method_invalid_start_date_type() -> None:
+    start_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother start_date must be a date.',
-    ):
-        StringDateMother.create(start_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother start_date <<<{start_date}>>> must be a date. Got <<<{type(start_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.create(start_date=start_date)
 
 
 @mark.unit_testing
 def test_string_date_mother_create_method_invalid_end_date_type() -> None:
+    end_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother end_date must be a date.',
-    ):
-        StringDateMother.create(end_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother end_date <<<{end_date}>>> must be a date. Got <<<{type(end_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.create(end_date=end_date)
 
 
 @mark.unit_testing
@@ -66,8 +84,8 @@ def test_string_date_mother_create_method_start_date_greater_than_end_date() -> 
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother end_date must be older than start_date.',
-    ):
+        match=escape(pattern=f'DateMother start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         StringDateMother.create(start_date=start_date, end_date=end_date)
 
 
@@ -85,38 +103,46 @@ def test_string_date_mother_out_of_range_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_string_date_mother_out_of_range_method_invalid_start_date_type() -> None:
+    start_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother start_date must be a date.',
-    ):
-        StringDateMother.out_of_range(start_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother start_date <<<{start_date}>>> must be a date. Got <<<{type(start_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.out_of_range(start_date=start_date)
 
 
 @mark.unit_testing
 def test_string_date_mother_out_of_range_method_invalid_end_date_type() -> None:
+    end_date = DateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother end_date must be a date.',
-    ):
-        StringDateMother.out_of_range(end_date=DateMother.invalid_type())
+        match=escape(pattern=f'DateMother end_date <<<{end_date}>>> must be a date. Got <<<{type(end_date).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.out_of_range(end_date=end_date)
 
 
 @mark.unit_testing
 def test_string_date_mother_out_of_range_method_invalid_range_type() -> None:
+    range_value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DateMother range must be an integer.',
-    ):
-        StringDateMother.out_of_range(range=IntegerMother.invalid_type())
+        match=escape(pattern=f'DateMother range <<<{range_value}>>> must be an integer. Got <<<{type(range_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringDateMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
 def test_string_date_mother_out_of_range_method_invalid_range_value() -> None:
+    range_value = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother range must be a positive integer.',
+        match=escape(pattern=f'DateMother range <<<{range_value}>>> must be a positive or zero integer.'),
     ):
-        StringDateMother.out_of_range(range=IntegerMother.negative())
+        StringDateMother.out_of_range(range=range_value)
 
 
 @mark.unit_testing
@@ -126,8 +152,8 @@ def test_string_date_mother_out_of_range_method_start_date_greater_than_end_date
 
     with assert_raises(
         expected_exception=ValueError,
-        match='DateMother end_date must be older than start_date.',
-    ):
+        match=escape(pattern=f'DateMother start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         StringDateMother.out_of_range(start_date=start_date, end_date=end_date)
 
 

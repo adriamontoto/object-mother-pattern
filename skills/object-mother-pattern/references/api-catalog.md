@@ -331,15 +331,15 @@ from object_mother_pattern.mothers.identifiers.countries.spain import (
 
 ### Documents And Phone Numbers
 
-- `DniMother.create(*, value: str | None = None, string_case: StringCase | None = None) -> str`
+- `DniMother.create(*, value: str | None = None, string_case: StringCase | str | None = None) -> str`
 - `DniMother.invalid_value() -> str`
-- `NieMother.create(*, value: str | None = None, string_case: StringCase | None = None) -> str`
+- `NieMother.create(*, value: str | None = None, string_case: StringCase | str | None = None) -> str`
 - `NieMother.invalid_value() -> str`
-- `NifMother.create(*, value: str | None = None, string_case: StringCase | None = None, first_letter: str | None = None) -> str`
+- `NifMother.create(*, value: str | None = None, string_case: StringCase | str | None = None, first_letter: str | None = None) -> str`
 - `NifMother.invalid_value() -> str`
 - `NussMother.create(*, value: str | None = None) -> str`
 - `NussMother.invalid_value() -> str`
-- `PassportMother.create(*, value: str | None = None, string_case: StringCase | None = None) -> str`
+- `PassportMother.create(*, value: str | None = None, string_case: StringCase | str | None = None) -> str`
 - `PassportMother.invalid_value() -> str`
 - `PhoneNumberMother.create(*, value: str | None = None) -> str`
 - `PhoneNumberMother.mobile() -> str`
@@ -356,12 +356,12 @@ Generated phone numbers start with 6/7 (mobile) or 8/9 (landline). They may carr
 
 All specific Spanish vehicle-plate mothers support:
 
-- `create(*, value: str | None = None, string_case: StringCase | None = None) -> str`
+- `create(*, value: str | None = None, string_case: StringCase | str | None = None) -> str`
 - `invalid_value() -> str`
 
 Aggregate mother:
 
-- `VehiclePlateMother.create(*, value: str | None = None, plate_type: VehiclePlateType | str | None = None, exclude: Iterable[VehiclePlateType | str] | None = None, string_case: StringCase | None = None) -> str`
+- `VehiclePlateMother.create(*, value: str | None = None, plate_type: VehiclePlateType | str | None = None, exclude: Iterable[VehiclePlateType | str] | None = None, string_case: StringCase | str | None = None) -> str`
 - `VehiclePlateMother.invalid_value() -> str`
 
 Plates have no separators and use a random case unless `string_case` is given.
@@ -460,11 +460,11 @@ from object_mother_pattern.mothers.internet import (
 - `HostMother.ipv4_address() -> str`
 - `HostMother.ipv6_address() -> str`
 - `HostMother.invalid_value() -> str`
-- `DomainMother.create(*, value: str | None = None, min_length: int = 10, max_length: int = 30, min_labels: int = 2, max_labels: int = 4, string_case: StringCase | None = None, include_hyphens: bool = True, include_numbers: bool = True) -> str`
+- `DomainMother.create(*, value: str | None = None, min_length: int = 10, max_length: int = 30, min_labels: int = 2, max_labels: int = 4, string_case: StringCase | str | None = None, include_hyphens: bool = True, include_numbers: bool = True) -> str`
 - `DomainMother.of_length(*, length: int) -> str`
 - `DomainMother.rfc_create() -> str`
 - `DomainMother.invalid_value() -> str`
-- `EmailAddressMother.create(*, value: str | None = None, min_length: int = 8, max_length: int = 64, domain: str | None = None, string_case: StringCase | None = None) -> str`
+- `EmailAddressMother.create(*, value: str | None = None, min_length: int = 8, max_length: int = 64, domain: str | None = None, string_case: StringCase | str | None = None) -> str`
 - `EmailAddressMother.of_length(*, length: int) -> str`
 - `EmailAddressMother.rfc_create() -> str`
 - `EmailAddressMother.invalid_value() -> str`
@@ -576,7 +576,7 @@ from object_mother_pattern.mothers.internet import (
 - `Ipv4NetworkMother.invalid_value() -> str`
 - `Ipv6NetworkMother.create(*, value: str | None = None) -> str`
 - `Ipv6NetworkMother.invalid_value() -> str`
-- `MacAddressMother.create(*, value: str | None = None, mac_format: MacAddressFormat | None = None, string_case: StringCase | None = None) -> str`
+- `MacAddressMother.create(*, value: str | None = None, mac_format: MacAddressFormat | str | None = None, string_case: StringCase | str | None = None) -> str`
 - `MacAddressMother.lowercase() -> str`
 - `MacAddressMother.uppercase() -> str`
 - `MacAddressMother.mixed() -> str`
@@ -697,7 +697,7 @@ Spanish IBANs also have valid national control digits.
 
 ### Cryptocurrency
 
-- `BtcWalletMother.create(*, value: str | None = None, word_number: int = 12, string_case: StringCase | None = None) -> str`
+- `BtcWalletMother.create(*, value: str | None = None, word_number: int = 12, string_case: StringCase | str | None = None) -> str`
 - `BtcWalletMother.invalid_value() -> str`
 
 ## People And Extra Text
@@ -711,7 +711,7 @@ from object_mother_pattern.mothers.people import FullNameMother, PasswordMother,
 
 ### FullNameMother
 
-- `create(*, value: str | None = None, min_length: int = 3, max_length: int = 128, string_case: StringCase | None = None) -> str`
+- `create(*, value: str | None = None, min_length: int = 3, max_length: int = 128, string_case: StringCase | str | None = None) -> str`
 - `of_length(*, length: int) -> str`
 - `invalid_value() -> str`
 
@@ -730,7 +730,7 @@ from object_mother_pattern.mothers.people import FullNameMother, PasswordMother,
 
 ### TextMother
 
-- `create(*, value: str | None = None, min_length: int = 1, max_length: int = 1024, string_case: StringCase | None = None) -> str`
+- `create(*, value: str | None = None, min_length: int = 1, max_length: int = 1024, string_case: StringCase | str | None = None) -> str`
 - `empty() -> str`
 - `of_length(*, length: int) -> str`
 - `invalid_value() -> str`

@@ -13,8 +13,12 @@ else:
 from random import choice
 from typing import assert_never
 
+from value_object_pattern.usables import IntegerValueObject
+from value_object_pattern.usables.internet import DomainValueObject, EmailAddressValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase, StringMother
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.people import UsernameMother
 
 from .domain_mother import DomainMother
@@ -45,7 +49,7 @@ class EmailAddressMother(BaseMother[str]):
         min_length: int = 8,
         max_length: int = 64,
         domain: str | None = None,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random email address value. If a specific email address value is provided via `value`, it is returned
@@ -55,63 +59,62 @@ class EmailAddressMother(BaseMother[str]):
 
         Args:
             value (str | None, optional): Specific value to return. Defaults to None.
-            min_length (int, optional): The minimum length of the email address. Must be >= 6. Defaults to 8.
+            min_length (int, optional): The minimum length of the email address. Must be >= 7. Defaults to 8.
             max_length (int, optional): The maximum length of the email address. Must be <= 254 and >= `min_length`.
             Defaults to 64.
-            domain (str | None, optional): The domain of the email address. Defaults to None.
-            string_case (StringCase | None, optional): The case of the email address. Defaults to None.
+            domain (str | None, optional): The domain of the email address. It is used unchanged. Defaults to None.
+            string_case (StringCase | str | None, optional): The case of the email address, except for a provided
+            `domain`. Defaults to None.
 
         Raises:
+            TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `min_length` is not an integer.
             TypeError: If `max_length` is not an integer.
-            ValueError: If `min_length` is less than 6.
+            ValueError: If `min_length` is less than 7.
             ValueError: If `max_length` is more than 254.
             ValueError: If `min_length` is greater than `max_length`.
-            TypeError: If `string_case` is not a StringCase.
+            TypeError: If `string_case` is not a StringCase or its string value.
+            TypeError: If `domain` is not a string.
+            ValueError: If `domain` is not a valid domain.
+            ValueError: If `domain` does not fit between `min_length` and `max_length`.
 
         Returns:
             str: A randomly generated email address value with the provided constraints.
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('EmailAddressMother value must be a string.')
+            EmailAddressValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('EmailAddressMother min_length must be an integer.')
+        IntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('EmailAddressMother max_length must be an integer.')
+        IntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
-        if min_length < 6:
-            raise ValueError('EmailAddressMother min_length must be at least 6.')
+        if min_length < 7:
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be greater than or equal to <<<7>>>.')
 
         if max_length > 254:
-            raise ValueError('EmailAddressMother max_length must be at most 254.')
+            raise ValueError(f'{cls.__name__} max_length <<<{max_length}>>> must be lower than or equal to <<<254>>>.')
 
         if min_length > max_length:
-            raise ValueError('EmailAddressMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('EmailAddressMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         domain_provided = domain is not None
-        if domain is None:
-            domain = DomainMother.create(string_case=string_case)
-
-        if type(domain) is not str:
-            raise TypeError('EmailAddressMother domain must be a string.')
+        if domain is not None:
+            DomainValueObject(value=domain, title=cls.__name__, parameter='domain')
 
         local_part = None
         final_domain = None
 
         for _ in range(1000):
             try:
-                current_domain = domain if domain_provided else DomainMother.create()
+                current_domain = DomainMother.create() if domain is None else domain
 
                 domain_len = len(current_domain)
                 at_sign_len = 1
@@ -120,7 +123,7 @@ class EmailAddressMother(BaseMother[str]):
 
                 if min_local > max_local:
                     if domain_provided:
-                        raise ValueError(f'Domain "{current_domain}" is too long to satisfy min_length {min_length}.')
+                        raise ValueError(f'{cls.__name__} domain <<<{current_domain}>>> does not fit in an email address with length between <<<{min_length}>>> and <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
                     continue
 
@@ -138,12 +141,7 @@ class EmailAddressMother(BaseMother[str]):
             at_sign_len = 1
 
             if min_length == max_length:
-                if max_length <= 6:
-                    final_domain = 'a.b'
-                elif max_length <= 10:
-                    final_domain = 'a.co'
-                else:
-                    final_domain = 'ex.co'
+                final_domain = 'a.co' if max_length <= 10 else 'ex.co'
 
                 local_len = max_length - len(final_domain) - at_sign_len
 
@@ -172,29 +170,55 @@ class EmailAddressMother(BaseMother[str]):
                 local_len = max(1, local_len)
                 local_part = UsernameMother.create(min_length=local_len, max_length=local_len, separators='.')
 
+        local_part = cls._apply_case(value=local_part, string_case=string_case)
+        if not domain_provided:
+            final_domain = cls._apply_case(value=final_domain, string_case=string_case)
+
+        return f'{local_part}@{final_domain}'
+
+    @classmethod
+    def _apply_case(cls, *, value: str, string_case: StringCase) -> str:
+        """
+        Apply a string case to a part of the email address.
+
+        Args:
+            value (str): Part of the email address.
+            string_case (StringCase): Case to apply.
+
+        Returns:
+            str: The part with the requested case.
+        """
         match string_case:
             case StringCase.LOWERCASE:
-                local_part = local_part.lower()
+                return value.lower()
 
             case StringCase.UPPERCASE:
-                local_part = local_part.upper()
+                return value.upper()
 
             case StringCase.MIXEDCASE:
-                local_part = ''.join(choice(seq=(char.upper(), char.lower())) for char in local_part)  # noqa: S311
+                return ''.join(choice(seq=(char.upper(), char.lower())) for char in value)  # noqa: S311
 
             case _:  # pragma: no cover
                 assert_never(string_case)
-
-        return f'{local_part}@{final_domain}'
 
     @classmethod
     def _generate_local_part(cls, *, min_length: int, max_length: int) -> str:
         """
         Generate a random local part for an email address.
+
+        Args:
+            min_length (int): Minimum length of the local part.
+            max_length (int): Maximum length of the local part.
+
+        Raises:
+            ValueError: If the generated local part has more than 64 characters.
+
+        Returns:
+            str: Random local part.
         """
         local_part = UsernameMother.create(min_length=min_length, max_length=max_length, separators='.')
         if len(local_part) > 64:
-            raise ValueError('Local part length must be less than or equal to 64.')
+            raise ValueError(f'{cls.__name__} local_part <<<{local_part}>>> is too long. Maximum length is <<<64>>>. Got length <<<{len(local_part)}>>>.')  # noqa: E501  # fmt: skip
 
         return local_part
 
@@ -204,7 +228,12 @@ class EmailAddressMother(BaseMother[str]):
         Create a random email address value of a specific length.
 
         Args:
-            length (int): Required total email-address length.
+            length (int): Required total email-address length. Must be >= 7 and <= 254.
+
+        Raises:
+            TypeError: If `length` is not an integer.
+            ValueError: If `length` is less than 7.
+            ValueError: If `length` is more than 254.
 
         Returns:
             str: Generated email address with exactly `length` characters.
@@ -228,7 +257,7 @@ class EmailAddressMother(BaseMother[str]):
                 domain_len = len(domain)
                 at_sign_len = 1
                 max_local = min(254 - domain_len - at_sign_len, 64)
-                min_local = max(6 - domain_len - at_sign_len, 1)
+                min_local = max(7 - domain_len - at_sign_len, 1)
 
                 if min_local > max_local:
                     continue
@@ -240,7 +269,7 @@ class EmailAddressMother(BaseMother[str]):
             except (ValueError, KeyError):
                 continue
 
-        return cls.create(min_length=6, max_length=254, string_case=StringCase.LOWERCASE)
+        return cls.create(min_length=7, max_length=254, string_case=StringCase.LOWERCASE)
 
     @classmethod
     def invalid_value(cls) -> str:

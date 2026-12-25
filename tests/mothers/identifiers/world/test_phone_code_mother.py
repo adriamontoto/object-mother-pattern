@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world import PhoneCodeValueObject
 
@@ -38,11 +40,24 @@ def test_phone_code_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_phone_code_mother_create_method_invalid_value_type() -> None:
+    value = PhoneCodeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PhoneCodeMother value must be a string.',
+        match=escape(pattern=f'PhoneCodeMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PhoneCodeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_phone_code_mother_create_method_invalid_value_format() -> None:
+    value = PhoneCodeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'PhoneCodeMother value <<<{value}>>> is not a valid phone code.'),
     ):
-        PhoneCodeMother.create(value=PhoneCodeMother.invalid_type())
+        PhoneCodeMother.create(value=value)
 
 
 @mark.unit_testing

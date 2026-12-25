@@ -44,6 +44,7 @@ dependencies = [
     'Faker>=36.1.0',
     'uuid6>=2025.0.1; python_version < "3.14"',
     'typing-extensions>=4.4.0; python_version < "3.12"',
+    'value-object-pattern>=1.42.0',
 ]
 dynamic = ['version']
 
@@ -67,7 +68,6 @@ release = ['build>=1.2.2', 'python-semantic-release>=10.0.2']
 test = [
     'pytest>=8.0.0',
     'pytest-randomly>=3.0.0',
-    'value-object-pattern>=1.41.0',
     { include-group = 'coverage' },
 ]
 types = []

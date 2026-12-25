@@ -76,11 +76,24 @@ def test_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = VehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='VehiclePlateMother value must be a string.',
+        match=escape(pattern=f'VehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        VehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = VehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'VehiclePlateMother value <<<{value}>>> is not a valid Spanish vehicle plate.'),
     ):
-        VehiclePlateMother.create(value=VehiclePlateMother.invalid_type())
+        VehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -109,11 +122,20 @@ def test_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='VehiclePlateMother string_case must be a StringCase.',
-    ):
-        VehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'VehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        VehiclePlateMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_vehicle_plate_mother_create_method_string_case_string_value() -> None:
+    value = VehiclePlateMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing
@@ -303,7 +325,7 @@ def test_vehicle_plate_mother_create_method_exclude_all_except_one_plate_type() 
 def test_vehicle_plate_mother_create_method_exclude_all_plate_types() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='VehiclePlateMother cannot exclude all plate types.',
+        match='VehiclePlateMother exclude must not contain all the values of <<<VehiclePlateType>>>.',
     ):
         VehiclePlateMother.create(exclude=tuple(VehiclePlateType))
 
@@ -312,28 +334,28 @@ def test_vehicle_plate_mother_create_method_exclude_all_plate_types() -> None:
 def test_vehicle_plate_mother_create_method_exclude_specific_plate_type() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='VehiclePlateMother plate_type is excluded.',
+        match='VehiclePlateMother plate_type <<<ordinary>>> must not be excluded.',
     ):
         VehiclePlateMother.create(plate_type=VehiclePlateType.ORDINARY, exclude=(VehiclePlateType.ORDINARY,))
 
 
 @mark.unit_testing
 def test_vehicle_plate_mother_create_method_invalid_plate_type_type() -> None:
+    plate_type = VehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='VehiclePlateMother plate_type must be a VehiclePlateType or string.',
-    ):
-        VehiclePlateMother.create(plate_type=VehiclePlateMother.invalid_type())
+        match=escape(pattern=f'VehiclePlateMother plate_type <<<{plate_type}>>> must be a VehiclePlateType or string. Got <<<{type(plate_type).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        VehiclePlateMother.create(plate_type=plate_type)
 
 
 @mark.unit_testing
 def test_vehicle_plate_mother_create_method_invalid_plate_type_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match=escape(
-            pattern=f'VehiclePlateMother plate_type must be one of {[plate_type.value for plate_type in VehiclePlateType]}.'  # noqa: E501
-        ),
-    ):
+        match=escape(pattern=f'VehiclePlateMother plate_type <<<unknown>>> must be one of <<<{[plate_type.value for plate_type in VehiclePlateType]}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         VehiclePlateMother.create(plate_type='unknown')
 
 
@@ -376,13 +398,24 @@ def test_administrative_technician_vehicle_plate_mother_create_method_value() ->
 
 @mark.unit_testing
 def test_administrative_technician_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = AdministrativeTechnicianVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='AdministrativeTechnicianVehiclePlateMother value must be a string.',
-    ):
-        AdministrativeTechnicianVehiclePlateMother.create(
-            value=AdministrativeTechnicianVehiclePlateMother.invalid_type()
-        )
+        match=escape(pattern=f'AdministrativeTechnicianVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        AdministrativeTechnicianVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_administrative_technician_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = AdministrativeTechnicianVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'AdministrativeTechnicianVehiclePlateMother value <<<{value}>>> is not a valid Spanish administrative technician plate.'),  # noqa: E501
+    ):  # fmt: skip
+        AdministrativeTechnicianVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -411,11 +444,13 @@ def test_administrative_technician_vehicle_plate_mother_create_method_mixed_case
 
 @mark.unit_testing
 def test_administrative_technician_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='AdministrativeTechnicianVehiclePlateMother string_case must be a StringCase.',
-    ):
-        AdministrativeTechnicianVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'AdministrativeTechnicianVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        AdministrativeTechnicianVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -448,11 +483,24 @@ def test_air_force_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_air_force_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = AirForceVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='AirForceVehiclePlateMother value must be a string.',
+        match=escape(pattern=f'AirForceVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        AirForceVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_air_force_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = AirForceVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'AirForceVehiclePlateMother value <<<{value}>>> is not a valid Spanish air force plate.'),
     ):
-        AirForceVehiclePlateMother.create(value=AirForceVehiclePlateMother.invalid_type())
+        AirForceVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -481,11 +529,13 @@ def test_air_force_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_air_force_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='AirForceVehiclePlateMother string_case must be a StringCase.',
-    ):
-        AirForceVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'AirForceVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        AirForceVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -518,11 +568,24 @@ def test_army_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_army_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = ArmyVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ArmyVehiclePlateMother value must be a string.',
+        match=escape(pattern=f'ArmyVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ArmyVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_army_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = ArmyVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'ArmyVehiclePlateMother value <<<{value}>>> is not a valid Spanish army plate.'),
     ):
-        ArmyVehiclePlateMother.create(value=ArmyVehiclePlateMother.invalid_type())
+        ArmyVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -551,11 +614,13 @@ def test_army_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_army_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ArmyVehiclePlateMother string_case must be a StringCase.',
-    ):
-        ArmyVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'ArmyVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ArmyVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -588,11 +653,24 @@ def test_canarias_police_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_canarias_police_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = CanariasPoliceVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CanariasPoliceVehiclePlateMother value must be a string.',
-    ):
-        CanariasPoliceVehiclePlateMother.create(value=CanariasPoliceVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'CanariasPoliceVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CanariasPoliceVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_canarias_police_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = CanariasPoliceVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CanariasPoliceVehiclePlateMother value <<<{value}>>> is not a valid Spanish Canarias police plate.'),  # noqa: E501
+    ):  # fmt: skip
+        CanariasPoliceVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -621,11 +699,13 @@ def test_canarias_police_vehicle_plate_mother_create_method_mixed_case() -> None
 
 @mark.unit_testing
 def test_canarias_police_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CanariasPoliceVehiclePlateMother string_case must be a StringCase.',
-    ):
-        CanariasPoliceVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'CanariasPoliceVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CanariasPoliceVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -658,11 +738,24 @@ def test_catalan_police_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_catalan_police_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = CatalanPoliceVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CatalanPoliceVehiclePlateMother value must be a string.',
-    ):
-        CatalanPoliceVehiclePlateMother.create(value=CatalanPoliceVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'CatalanPoliceVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CatalanPoliceVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_catalan_police_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = CatalanPoliceVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CatalanPoliceVehiclePlateMother value <<<{value}>>> is not a valid Spanish Catalan police plate.'),  # noqa: E501
+    ):  # fmt: skip
+        CatalanPoliceVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -691,11 +784,13 @@ def test_catalan_police_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_catalan_police_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CatalanPoliceVehiclePlateMother string_case must be a StringCase.',
-    ):
-        CatalanPoliceVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'CatalanPoliceVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CatalanPoliceVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -728,11 +823,24 @@ def test_civil_guard_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_civil_guard_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = CivilGuardVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CivilGuardVehiclePlateMother value must be a string.',
-    ):
-        CivilGuardVehiclePlateMother.create(value=CivilGuardVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'CivilGuardVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CivilGuardVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_civil_guard_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = CivilGuardVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CivilGuardVehiclePlateMother value <<<{value}>>> is not a valid Spanish civil guard plate.'),  # noqa: E501
+    ):  # fmt: skip
+        CivilGuardVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -761,11 +869,13 @@ def test_civil_guard_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_civil_guard_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CivilGuardVehiclePlateMother string_case must be a StringCase.',
-    ):
-        CivilGuardVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'CivilGuardVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CivilGuardVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -798,11 +908,24 @@ def test_consular_corps_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_consular_corps_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = ConsularCorpsVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ConsularCorpsVehiclePlateMother value must be a string.',
-    ):
-        ConsularCorpsVehiclePlateMother.create(value=ConsularCorpsVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'ConsularCorpsVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ConsularCorpsVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_consular_corps_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = ConsularCorpsVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'ConsularCorpsVehiclePlateMother value <<<{value}>>> is not a valid Spanish consular corps plate.'),  # noqa: E501
+    ):  # fmt: skip
+        ConsularCorpsVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -831,11 +954,13 @@ def test_consular_corps_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_consular_corps_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ConsularCorpsVehiclePlateMother string_case must be a StringCase.',
-    ):
-        ConsularCorpsVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'ConsularCorpsVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ConsularCorpsVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -868,11 +993,24 @@ def test_diplomatic_corps_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_diplomatic_corps_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = DiplomaticCorpsVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DiplomaticCorpsVehiclePlateMother value must be a string.',
-    ):
-        DiplomaticCorpsVehiclePlateMother.create(value=DiplomaticCorpsVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'DiplomaticCorpsVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DiplomaticCorpsVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_diplomatic_corps_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = DiplomaticCorpsVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'DiplomaticCorpsVehiclePlateMother value <<<{value}>>> is not a valid Spanish diplomatic corps plate.'),  # noqa: E501
+    ):  # fmt: skip
+        DiplomaticCorpsVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -901,11 +1039,13 @@ def test_diplomatic_corps_vehicle_plate_mother_create_method_mixed_case() -> Non
 
 @mark.unit_testing
 def test_diplomatic_corps_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DiplomaticCorpsVehiclePlateMother string_case must be a StringCase.',
-    ):
-        DiplomaticCorpsVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'DiplomaticCorpsVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DiplomaticCorpsVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -938,11 +1078,24 @@ def test_especial_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_especial_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = EspecialVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='EspecialVehiclePlateMother value must be a string.',
-    ):
-        EspecialVehiclePlateMother.create(value=EspecialVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'EspecialVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        EspecialVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_especial_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = EspecialVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'EspecialVehiclePlateMother value <<<{value}>>> is not a valid Spanish especial vehicle plate.'),  # noqa: E501
+    ):  # fmt: skip
+        EspecialVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -971,11 +1124,13 @@ def test_especial_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_especial_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='EspecialVehiclePlateMother string_case must be a StringCase.',
-    ):
-        EspecialVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'EspecialVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        EspecialVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1008,11 +1163,24 @@ def test_historical_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_historical_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = HistoricalVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='HistoricalVehiclePlateMother value must be a string.',
-    ):
-        HistoricalVehiclePlateMother.create(value=HistoricalVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'HistoricalVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        HistoricalVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_historical_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = HistoricalVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'HistoricalVehiclePlateMother value <<<{value}>>> is not a valid Spanish historical vehicle plate.'),  # noqa: E501
+    ):  # fmt: skip
+        HistoricalVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1041,11 +1209,13 @@ def test_historical_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_historical_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='HistoricalVehiclePlateMother string_case must be a StringCase.',
-    ):
-        HistoricalVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'HistoricalVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        HistoricalVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1078,13 +1248,24 @@ def test_international_organization_vehicle_plate_mother_create_method_value() -
 
 @mark.unit_testing
 def test_international_organization_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = InternationalOrganizationVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='InternationalOrganizationVehiclePlateMother value must be a string.',
-    ):
-        InternationalOrganizationVehiclePlateMother.create(
-            value=InternationalOrganizationVehiclePlateMother.invalid_type()
-        )
+        match=escape(pattern=f'InternationalOrganizationVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        InternationalOrganizationVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_international_organization_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = InternationalOrganizationVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'InternationalOrganizationVehiclePlateMother value <<<{value}>>> is not a valid Spanish international organization plate.'),  # noqa: E501
+    ):  # fmt: skip
+        InternationalOrganizationVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1113,11 +1294,13 @@ def test_international_organization_vehicle_plate_mother_create_method_mixed_cas
 
 @mark.unit_testing
 def test_international_organization_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='InternationalOrganizationVehiclePlateMother string_case must be a StringCase.',
-    ):
-        InternationalOrganizationVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'InternationalOrganizationVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        InternationalOrganizationVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1150,11 +1333,24 @@ def test_ministry_development_vehicle_plate_mother_create_method_value() -> None
 
 @mark.unit_testing
 def test_ministry_development_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = MinistryDevelopmentVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MinistryDevelopmentVehiclePlateMother value must be a string.',
-    ):
-        MinistryDevelopmentVehiclePlateMother.create(value=MinistryDevelopmentVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'MinistryDevelopmentVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryDevelopmentVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ministry_development_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = MinistryDevelopmentVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'MinistryDevelopmentVehiclePlateMother value <<<{value}>>> is not a valid Spanish ministry of development plate.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryDevelopmentVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1183,11 +1379,13 @@ def test_ministry_development_vehicle_plate_mother_create_method_mixed_case() ->
 
 @mark.unit_testing
 def test_ministry_development_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MinistryDevelopmentVehiclePlateMother string_case must be a StringCase.',
-    ):
-        MinistryDevelopmentVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'MinistryDevelopmentVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryDevelopmentVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1220,11 +1418,24 @@ def test_ministry_environment_vehicle_plate_mother_create_method_value() -> None
 
 @mark.unit_testing
 def test_ministry_environment_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = MinistryEnvironmentVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MinistryEnvironmentVehiclePlateMother value must be a string.',
-    ):
-        MinistryEnvironmentVehiclePlateMother.create(value=MinistryEnvironmentVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'MinistryEnvironmentVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryEnvironmentVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ministry_environment_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = MinistryEnvironmentVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'MinistryEnvironmentVehiclePlateMother value <<<{value}>>> is not a valid Spanish ministry of environment plate.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryEnvironmentVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1253,11 +1464,13 @@ def test_ministry_environment_vehicle_plate_mother_create_method_mixed_case() ->
 
 @mark.unit_testing
 def test_ministry_environment_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MinistryEnvironmentVehiclePlateMother string_case must be a StringCase.',
-    ):
-        MinistryEnvironmentVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'MinistryEnvironmentVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MinistryEnvironmentVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1290,11 +1503,24 @@ def test_national_police_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_national_police_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = NationalPoliceVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NationalPoliceVehiclePlateMother value must be a string.',
-    ):
-        NationalPoliceVehiclePlateMother.create(value=NationalPoliceVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'NationalPoliceVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NationalPoliceVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_national_police_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = NationalPoliceVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'NationalPoliceVehiclePlateMother value <<<{value}>>> is not a valid Spanish national police plate.'),  # noqa: E501
+    ):  # fmt: skip
+        NationalPoliceVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1323,11 +1549,13 @@ def test_national_police_vehicle_plate_mother_create_method_mixed_case() -> None
 
 @mark.unit_testing
 def test_national_police_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NationalPoliceVehiclePlateMother string_case must be a StringCase.',
-    ):
-        NationalPoliceVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'NationalPoliceVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NationalPoliceVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1360,11 +1588,24 @@ def test_navy_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_navy_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = NavyVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NavyVehiclePlateMother value must be a string.',
+        match=escape(pattern=f'NavyVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NavyVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_navy_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = NavyVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'NavyVehiclePlateMother value <<<{value}>>> is not a valid Spanish navy plate.'),
     ):
-        NavyVehiclePlateMother.create(value=NavyVehiclePlateMother.invalid_type())
+        NavyVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1393,11 +1634,13 @@ def test_navy_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_navy_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NavyVehiclePlateMother string_case must be a StringCase.',
-    ):
-        NavyVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'NavyVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NavyVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1430,11 +1673,24 @@ def test_ordinary_truck_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_ordinary_truck_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = OrdinaryTruckVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='OrdinaryTruckVehiclePlateMother value must be a string.',
-    ):
-        OrdinaryTruckVehiclePlateMother.create(value=OrdinaryTruckVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'OrdinaryTruckVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        OrdinaryTruckVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ordinary_truck_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = OrdinaryTruckVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'OrdinaryTruckVehiclePlateMother value <<<{value}>>> is not a valid Spanish ordinary truck plate.'),  # noqa: E501
+    ):  # fmt: skip
+        OrdinaryTruckVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1463,11 +1719,13 @@ def test_ordinary_truck_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_ordinary_truck_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='OrdinaryTruckVehiclePlateMother string_case must be a StringCase.',
-    ):
-        OrdinaryTruckVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'OrdinaryTruckVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        OrdinaryTruckVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1500,11 +1758,24 @@ def test_ordinary_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_ordinary_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = OrdinaryVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='OrdinaryVehiclePlateMother value must be a string.',
+        match=escape(pattern=f'OrdinaryVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        OrdinaryVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_ordinary_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = OrdinaryVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'OrdinaryVehiclePlateMother value <<<{value}>>> is not a valid Spanish ordinary plate.'),
     ):
-        OrdinaryVehiclePlateMother.create(value=OrdinaryVehiclePlateMother.invalid_type())
+        OrdinaryVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1533,11 +1804,20 @@ def test_ordinary_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_ordinary_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='OrdinaryVehiclePlateMother string_case must be a StringCase.',
-    ):
-        OrdinaryVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'OrdinaryVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        OrdinaryVehiclePlateMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_ordinary_vehicle_plate_mother_create_method_string_case_string_value() -> None:
+    value = OrdinaryVehiclePlateMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing
@@ -1570,11 +1850,24 @@ def test_provincial_system_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_provincial_system_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = ProvincialSystemVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ProvincialSystemVehiclePlateMother value must be a string.',
-    ):
-        ProvincialSystemVehiclePlateMother.create(value=ProvincialSystemVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'ProvincialSystemVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ProvincialSystemVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_provincial_system_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = ProvincialSystemVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'ProvincialSystemVehiclePlateMother value <<<{value}>>> is not a valid Spanish provincial system plate.'),  # noqa: E501
+    ):  # fmt: skip
+        ProvincialSystemVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1603,11 +1896,13 @@ def test_provincial_system_vehicle_plate_mother_create_method_mixed_case() -> No
 
 @mark.unit_testing
 def test_provincial_system_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='ProvincialSystemVehiclePlateMother string_case must be a StringCase.',
-    ):
-        ProvincialSystemVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'ProvincialSystemVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        ProvincialSystemVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1645,11 +1940,24 @@ def test_state_motor_pool_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_state_motor_pool_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = StateMotorPoolVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StateMotorPoolVehiclePlateMother value must be a string.',
-    ):
-        StateMotorPoolVehiclePlateMother.create(value=StateMotorPoolVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'StateMotorPoolVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StateMotorPoolVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_state_motor_pool_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = StateMotorPoolVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'StateMotorPoolVehiclePlateMother value <<<{value}>>> is not a valid Spanish state motor pool plate.'),  # noqa: E501
+    ):  # fmt: skip
+        StateMotorPoolVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1678,11 +1986,13 @@ def test_state_motor_pool_vehicle_plate_mother_create_method_mixed_case() -> Non
 
 @mark.unit_testing
 def test_state_motor_pool_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StateMotorPoolVehiclePlateMother string_case must be a StringCase.',
-    ):
-        StateMotorPoolVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'StateMotorPoolVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StateMotorPoolVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1715,13 +2025,24 @@ def test_temporal_company_not_registered_vehicle_plate_mother_create_method_valu
 
 @mark.unit_testing
 def test_temporal_company_not_registered_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = TemporalCompanyNotRegisteredVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalCompanyNotRegisteredVehiclePlateMother value must be a string.',
+        match=escape(pattern=f'TemporalCompanyNotRegisteredVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalCompanyNotRegisteredVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_temporal_company_not_registered_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = TemporalCompanyNotRegisteredVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=rf'(?:TemporalcompanyNotRegisteredVehiclePlateValueObject|TemporalCompanyNotRegisteredVehiclePlateMother) value <<<{escape(pattern=value)}>>> is not a valid Spanish temporal company not registered plate\.',  # noqa: E501
     ):
-        TemporalCompanyNotRegisteredVehiclePlateMother.create(
-            value=TemporalCompanyNotRegisteredVehiclePlateMother.invalid_type()
-        )
+        TemporalCompanyNotRegisteredVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1750,11 +2071,13 @@ def test_temporal_company_not_registered_vehicle_plate_mother_create_method_mixe
 
 @mark.unit_testing
 def test_temporal_company_not_registered_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalCompanyNotRegisteredVehiclePlateMother string_case must be a StringCase.',
-    ):
-        TemporalCompanyNotRegisteredVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'TemporalCompanyNotRegisteredVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalCompanyNotRegisteredVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1787,13 +2110,24 @@ def test_temporal_company_registered_vehicle_plate_mother_create_method_value() 
 
 @mark.unit_testing
 def test_temporal_company_registered_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = TemporalCompanyRegisteredVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalCompanyRegisteredVehiclePlateMother value must be a string.',
-    ):
-        TemporalCompanyRegisteredVehiclePlateMother.create(
-            value=TemporalCompanyRegisteredVehiclePlateMother.invalid_type()
-        )
+        match=escape(pattern=f'TemporalCompanyRegisteredVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalCompanyRegisteredVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_temporal_company_registered_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = TemporalCompanyRegisteredVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'TemporalCompanyRegisteredVehiclePlateMother value <<<{value}>>> is not a valid Spanish temporal company registered plate.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalCompanyRegisteredVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1822,11 +2156,13 @@ def test_temporal_company_registered_vehicle_plate_mother_create_method_mixed_ca
 
 @mark.unit_testing
 def test_temporal_company_registered_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalCompanyRegisteredVehiclePlateMother string_case must be a StringCase.',
-    ):
-        TemporalCompanyRegisteredVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'TemporalCompanyRegisteredVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalCompanyRegisteredVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1859,13 +2195,24 @@ def test_temporal_private_individual_vehicle_plate_mother_create_method_value() 
 
 @mark.unit_testing
 def test_temporal_private_individual_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = TemporalPrivateIndividualVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalPrivateIndividualVehiclePlateMother value must be a string.',
-    ):
-        TemporalPrivateIndividualVehiclePlateMother.create(
-            value=TemporalPrivateIndividualVehiclePlateMother.invalid_type()
-        )
+        match=escape(pattern=f'TemporalPrivateIndividualVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalPrivateIndividualVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_temporal_private_individual_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = TemporalPrivateIndividualVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'TemporalPrivateIndividualVehiclePlateMother value <<<{value}>>> is not a valid Spanish temporal private individual plate.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalPrivateIndividualVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1894,11 +2241,13 @@ def test_temporal_private_individual_vehicle_plate_mother_create_method_mixed_ca
 
 @mark.unit_testing
 def test_temporal_private_individual_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TemporalPrivateIndividualVehiclePlateMother string_case must be a StringCase.',
-    ):
-        TemporalPrivateIndividualVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'TemporalPrivateIndividualVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TemporalPrivateIndividualVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing
@@ -1931,11 +2280,24 @@ def test_two_wheels_vehicle_plate_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_two_wheels_vehicle_plate_mother_create_method_invalid_value_type() -> None:
+    value = TwoWheelsVehiclePlateMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TwoWheelsVehiclePlateMother value must be a string.',
-    ):
-        TwoWheelsVehiclePlateMother.create(value=TwoWheelsVehiclePlateMother.invalid_type())
+        match=escape(pattern=f'TwoWheelsVehiclePlateMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TwoWheelsVehiclePlateMother.create(value=value)
+
+
+@mark.unit_testing
+def test_two_wheels_vehicle_plate_mother_create_method_invalid_value_format() -> None:
+    value = TwoWheelsVehiclePlateMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'TwoWheelsVehiclePlateMother value <<<{value}>>> is not a valid Spanish two-wheeled vehicle plate.'),  # noqa: E501
+    ):  # fmt: skip
+        TwoWheelsVehiclePlateMother.create(value=value)
 
 
 @mark.unit_testing
@@ -1964,11 +2326,13 @@ def test_two_wheels_vehicle_plate_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_two_wheels_vehicle_plate_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TwoWheelsVehiclePlateMother string_case must be a StringCase.',
-    ):
-        TwoWheelsVehiclePlateMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'TwoWheelsVehiclePlateMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TwoWheelsVehiclePlateMother.create(string_case=string_case)
 
 
 @mark.unit_testing

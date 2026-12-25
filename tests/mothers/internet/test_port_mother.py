@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers.internet import PortMother
@@ -21,11 +23,24 @@ def test_port_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_port_mother_create_method_invalid_value_type() -> None:
+    value = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PortMother value must be a integer.',
+        match=escape(pattern=f'PortMother value <<<{value}>>> must be an integer. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PortMother.create(value=value)
+
+
+@mark.unit_testing
+def test_port_mother_create_method_invalid_value_format() -> None:
+    value = PortMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'PortMother value <<<{value}>>> must be between 0 and 65535.'),
     ):
-        PortMother.create(value=IntegerMother.invalid_type())
+        PortMother.create(value=value)
 
 
 @mark.unit_testing

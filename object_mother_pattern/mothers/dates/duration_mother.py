@@ -13,6 +13,8 @@ else:
 from datetime import timedelta
 from random import randint
 
+from value_object_pattern.usables.dates import DurationValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -67,19 +69,16 @@ class DurationMother(BaseMother[timedelta]):
         ```
         """
         if value is not None:
-            if type(value) is not timedelta:
-                raise TypeError('DurationMother value must be a timedelta.')
+            DurationValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min) is not timedelta:
-            raise TypeError('DurationMother min value must be a timedelta.')
+        DurationValueObject(value=min, title=cls.__name__, parameter='min')
 
-        if type(max) is not timedelta:
-            raise TypeError('DurationMother max value must be a timedelta.')
+        DurationValueObject(value=max, title=cls.__name__, parameter='max')
 
         if min > max:
-            raise ValueError('DurationMother min value must be less than or equal to max value.')
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 
         return min + timedelta(microseconds=randint(a=0, b=(max - min) // timedelta.resolution))  # noqa: S311
 

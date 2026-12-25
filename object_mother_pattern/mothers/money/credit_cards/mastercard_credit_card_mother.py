@@ -12,6 +12,8 @@ else:
 
 from random import choice
 
+from value_object_pattern.usables.money.credit_cards import MastercardCreditCardValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -40,13 +42,13 @@ class MastercardCreditCardMother(BaseMother[str]):
 
         Raises:
             TypeError: If `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: Explicit or generated Mastercard-like card number.
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('MastercardCreditCardMother value must be a string.')
+            MastercardCreditCardValueObject(value=value, title=cls.__name__)
             return value
 
         prefix = choice(seq=cls._PREFIXES)  # noqa: S311

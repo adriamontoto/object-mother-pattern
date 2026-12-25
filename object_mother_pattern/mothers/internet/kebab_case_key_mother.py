@@ -10,6 +10,9 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from value_object_pattern.usables import PositiveIntegerValueObject
+from value_object_pattern.usables.internet import KebabCaseKeyValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -44,6 +47,7 @@ class KebabCaseKeyMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `min_length` is not an integer.
             TypeError: If `max_length` is not an integer.
             ValueError: If `min_length` is less than 1.
@@ -63,25 +67,16 @@ class KebabCaseKeyMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('KebabCaseKeyMother value must be a string.')
+            KebabCaseKeyValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('KebabCaseKeyMother min_length must be an integer.')
+        PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('KebabCaseKeyMother max_length must be an integer.')
-
-        if min_length < 1:
-            raise ValueError('KebabCaseKeyMother min_length must be greater than or equal to 1.')
-
-        if max_length < 1:
-            raise ValueError('KebabCaseKeyMother max_length must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('KebabCaseKeyMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         return KeyMother.kebab_case(min_length=min_length, max_length=max_length)
 
@@ -92,6 +87,10 @@ class KebabCaseKeyMother(BaseMother[str]):
 
         Args:
             length (int): Length of the key. Must be >= 1.
+
+        Raises:
+            TypeError: If `length` is not an integer.
+            ValueError: If `length` is less than 1.
 
         Returns:
             str: A random kebab-case dotted key value with the provided length.

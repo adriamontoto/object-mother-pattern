@@ -12,6 +12,9 @@ else:
 
 from random import randint
 
+from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
+from value_object_pattern.usables.internet import SemanticVersionValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -61,6 +64,7 @@ class SemanticVersionMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `major`, `minor` or `patch` is not an integer.
             ValueError: If `major`, `minor` or `patch` is less than 0.
             ValueError: If `major`, `minor` or `patch` is greater than 255.
@@ -78,8 +82,7 @@ class SemanticVersionMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('SemanticVersionMother value must be a string.')
+            SemanticVersionValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -109,14 +112,10 @@ class SemanticVersionMother(BaseMother[str]):
         if number is None:
             return randint(a=0, b=cls._MAX_NUMBER)  # noqa: S311
 
-        if type(number) is not int:
-            raise TypeError(f'SemanticVersionMother {name} must be an integer.')
-
-        if number < 0:
-            raise ValueError(f'SemanticVersionMother {name} must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=number, title=cls.__name__, parameter=name)
 
         if number > cls._MAX_NUMBER:
-            raise ValueError(f'SemanticVersionMother {name} must be less than or equal to {cls._MAX_NUMBER}.')
+            raise ValueError(f'{cls.__name__} {name} <<<{number}>>> must be lower than or equal to <<<{cls._MAX_NUMBER}>>>.')  # noqa: E501  # fmt: skip
 
         return number
 

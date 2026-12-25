@@ -1,4 +1,4 @@
-from re import Pattern, compile as re_compile
+from re import Pattern, compile as re_compile, escape
 
 from pytest import mark, raises as assert_raises
 
@@ -24,11 +24,24 @@ def test_dni_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_dni_mother_create_method_invalid_value_type() -> None:
+    value = DniMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DniMother value must be a string.',
+        match=escape(pattern=f'DniMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),
     ):
-        DniMother.create(value=DniMother.invalid_type())
+        DniMother.create(value=value)
+
+
+@mark.unit_testing
+def test_dni_mother_create_method_invalid_value_format() -> None:
+    value = DniMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'DniMother value <<<{value}>>> is not a valid Spanish DNI.'),
+    ):
+        DniMother.create(value=value)
 
 
 @mark.unit_testing
@@ -54,11 +67,20 @@ def test_dni_mother_create_method_mixed_case() -> None:
 
 @mark.unit_testing
 def test_dni_mother_create_method_invalid_case() -> None:
+    string_case = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DniMother string_case must be a StringCase.',
-    ):
-        DniMother.create(string_case=StringMother.invalid_type())
+        match=escape(pattern=f'DniMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DniMother.create(string_case=string_case)
+
+
+@mark.unit_testing
+def test_dni_mother_create_method_string_case_string_value() -> None:
+    value = DniMother.create(string_case='uppercase')
+
+    assert value == value.upper()
 
 
 @mark.unit_testing

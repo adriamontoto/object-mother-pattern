@@ -12,6 +12,8 @@ else:
 
 from uuid import UUID
 
+from value_object_pattern.usables.identifiers import StringUuidV5ValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives import StringMother
 
@@ -46,8 +48,8 @@ class StringUuidV5Mother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If the provided `value` is not a valid UUID string.
-            TypeError: If the provided `value` is not a UUID5.
+            ValueError: If the provided `value` is not a valid UUID string.
+            ValueError: If the provided `value` is not a UUID5.
             TypeError: If the provided `namespace` is not a UUID.
             TypeError: If the provided `name` is not a string.
 
@@ -64,16 +66,9 @@ class StringUuidV5Mother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringUuidV5Mother value must be a string.')
+            StringUuidV5ValueObject(value=value, title=cls.__name__)
 
-            try:
-                UUID(value)
-
-            except Exception as exception:
-                raise TypeError('StringUuidV5Mother value must be a UUID.') from exception
-
-            return str(UuidV5Mother.create(value=UUID(value)))
+            return str(UUID(value))
 
         return str(UuidV5Mother.create(namespace=namespace, name=name))
 

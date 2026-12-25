@@ -12,6 +12,8 @@ else:
 
 from random import choice, randint
 
+from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -75,34 +77,24 @@ class UsernameMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('UsernameMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('UsernameMother min_length must be an integer.')
+        PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('UsernameMother max_length must be an integer.')
+        PositiveIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
-        if type(separators) is not str:
-            raise TypeError('UsernameMother separator must be a string.')
-
-        if min_length < 1:
-            raise ValueError('UsernameMother min_length must be greater than or equal to 1.')
-
-        if max_length < 1:
-            raise ValueError('UsernameMother max_length must be greater than or equal to 1.')
+        StringValueObject(value=separators, title=cls.__name__, parameter='separators')
 
         if min_length > max_length:
-            raise ValueError('UsernameMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 
         username = cls._random().user_name()
         while len(username) < length:
-            separator = choice(seq=separators)  # noqa: S311  # pragma: no cover
+            separator = choice(seq=separators) if separators else ''  # noqa: S311  # pragma: no cover
             username += separator + cls._random().user_name()  # pragma: no cover
 
         username = username[:length]

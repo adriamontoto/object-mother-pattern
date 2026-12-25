@@ -13,8 +13,11 @@ else:
 from random import choice, randint
 from typing import assert_never
 
+from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -40,7 +43,7 @@ class FullNameMother(BaseMother[str]):
         value: str | None = None,
         min_length: int = 3,
         max_length: int = 128,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random string full name value. If a specific string full name value is provided via `value`, it is
@@ -52,7 +55,8 @@ class FullNameMother(BaseMother[str]):
             min_length (int, optional): Minimum length of the full name. Must be >= 1. Defaults to 3.
             max_length (int, optional): Maximum length of the full name. Must be >= 1 and >= `min_length`. Defaults to
             128.
-            string_case (StringCase | None, optional): The case of the full name. Defaults to None (randomly chosen).
+            string_case (StringCase | str | None, optional): The case of the full name. Defaults to None (randomly
+            chosen).
 
         Raises:
             TypeError: If the provided `value` is not a string.
@@ -61,7 +65,7 @@ class FullNameMother(BaseMother[str]):
             ValueError: If `min_length` is not greater than 0.
             ValueError: If `max_length` is not greater than 0.
             ValueError: If `min_length` is greater than `max_length`.
-            TypeError: If `string_case` is not a StringCase.
+            TypeError: If `string_case` is not a StringCase or its string value.
 
         Returns:
             str: A randomly generated full name value in the provided range.
@@ -76,31 +80,21 @@ class FullNameMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('FullNameMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('FullNameMother min_length must be an integer.')
+        PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('FullNameMother max_length must be an integer.')
-
-        if min_length < 1:
-            raise ValueError('FullNameMother min_length must be greater than or equal to 1.')
-
-        if max_length < 1:
-            raise ValueError('FullNameMother max_length must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('FullNameMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('FullNameMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 

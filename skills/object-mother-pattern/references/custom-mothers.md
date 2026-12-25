@@ -15,6 +15,8 @@ Subclass `BaseMother[T]` and implement `create()` as a class method. The normal 
 ```python
 from random import randint
 
+from value_object_pattern.usables import PositiveIntegerValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -22,11 +24,7 @@ class PositiveIntegerMother(BaseMother[int]):
     @classmethod
     def create(cls, *, value: int | None = None) -> int:
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('PositiveIntegerMother value must be an integer.')
-
-            if value <= 0:
-                raise ValueError('PositiveIntegerMother value must be positive.')
+            PositiveIntegerValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -55,12 +53,19 @@ Add `invalid_value()` when consumers often need a wrong value with the correct P
 
 ## Validation
 
-Use existing validators or local validation primitives when nearby code does so. In this repository, many domain mothers
-delegate explicit values to `value_object_pattern` validators. Preserve local error-message style:
+Validate arguments with `value_object_pattern` value objects. Pass `title` and `parameter` so the error names the mother
+and the argument:
 
 ```python
-raise TypeError('StringMother value must be a string.')
-raise ValueError('StringMother min_length must be less than or equal to max_length.')
+PhoneNumberValueObject(value=value, title=cls.__name__)
+PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
+```
+
+Return the original `value`, not the value object's `.value`, because some value objects normalize it. Write a manual
+check only when no value object fits, such as a comparison between two arguments. Include the received values:
+
+```python
+raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 ```
 
 Do not silently coerce explicit values. If `create(value=...)` receives an invalid type or shape, raise an exception.

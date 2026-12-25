@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.internet import SemanticVersionValueObject
 
@@ -48,18 +50,20 @@ def test_semantic_version_mother_create_method_major() -> None:
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_invalid_major_type() -> None:
+    major = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='SemanticVersionMother major must be an integer.',
-    ):
-        SemanticVersionMother.create(major=IntegerMother.invalid_type())
+        match=escape(pattern=f'SemanticVersionMother major <<<{major}>>> must be an integer. Got <<<{type(major).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SemanticVersionMother.create(major=major)
 
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_major_less_than_minimum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother major must be greater than or equal to 0.',
+        match=escape(pattern='SemanticVersionMother major <<<-1>>> must be a positive or zero integer.'),
     ):
         SemanticVersionMother.create(major=-1)
 
@@ -68,7 +72,7 @@ def test_semantic_version_mother_create_method_major_less_than_minimum() -> None
 def test_semantic_version_mother_create_method_major_greater_than_maximum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother major must be less than or equal to 255.',
+        match=escape(pattern='SemanticVersionMother major <<<256>>> must be lower than or equal to <<<255>>>.'),
     ):
         SemanticVersionMother.create(major=256)
 
@@ -83,18 +87,20 @@ def test_semantic_version_mother_create_method_minor() -> None:
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_invalid_minor_type() -> None:
+    minor = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='SemanticVersionMother minor must be an integer.',
-    ):
-        SemanticVersionMother.create(minor=IntegerMother.invalid_type())
+        match=escape(pattern=f'SemanticVersionMother minor <<<{minor}>>> must be an integer. Got <<<{type(minor).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SemanticVersionMother.create(minor=minor)
 
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_minor_less_than_minimum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother minor must be greater than or equal to 0.',
+        match=escape(pattern='SemanticVersionMother minor <<<-1>>> must be a positive or zero integer.'),
     ):
         SemanticVersionMother.create(minor=-1)
 
@@ -103,7 +109,7 @@ def test_semantic_version_mother_create_method_minor_less_than_minimum() -> None
 def test_semantic_version_mother_create_method_minor_greater_than_maximum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother minor must be less than or equal to 255.',
+        match=escape(pattern='SemanticVersionMother minor <<<256>>> must be lower than or equal to <<<255>>>.'),
     ):
         SemanticVersionMother.create(minor=256)
 
@@ -118,18 +124,20 @@ def test_semantic_version_mother_create_method_patch() -> None:
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_invalid_patch_type() -> None:
+    patch = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='SemanticVersionMother patch must be an integer.',
-    ):
-        SemanticVersionMother.create(patch=IntegerMother.invalid_type())
+        match=escape(pattern=f'SemanticVersionMother patch <<<{patch}>>> must be an integer. Got <<<{type(patch).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SemanticVersionMother.create(patch=patch)
 
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_patch_less_than_minimum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother patch must be greater than or equal to 0.',
+        match=escape(pattern='SemanticVersionMother patch <<<-1>>> must be a positive or zero integer.'),
     ):
         SemanticVersionMother.create(patch=-1)
 
@@ -138,7 +146,7 @@ def test_semantic_version_mother_create_method_patch_less_than_minimum() -> None
 def test_semantic_version_mother_create_method_patch_greater_than_maximum() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='SemanticVersionMother patch must be less than or equal to 255.',
+        match=escape(pattern='SemanticVersionMother patch <<<256>>> must be lower than or equal to <<<255>>>.'),
     ):
         SemanticVersionMother.create(patch=256)
 
@@ -152,11 +160,24 @@ def test_semantic_version_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_semantic_version_mother_create_method_invalid_value_type() -> None:
+    value = SemanticVersionMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='SemanticVersionMother value must be a string.',
-    ):
-        SemanticVersionMother.create(value=SemanticVersionMother.invalid_type())
+        match=escape(pattern=f'SemanticVersionMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        SemanticVersionMother.create(value=value)
+
+
+@mark.unit_testing
+def test_semantic_version_mother_create_method_invalid_value_format() -> None:
+    value = SemanticVersionMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'SemanticVersionMother value <<<{value}>>> must use major.minor.patch format with non-negative ASCII integers and no leading zeros.'),  # noqa: E501
+    ):  # fmt: skip
+        SemanticVersionMother.create(value=value)
 
 
 @mark.unit_testing

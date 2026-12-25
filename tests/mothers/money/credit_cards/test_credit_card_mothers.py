@@ -117,7 +117,7 @@ def test_credit_card_mother_mother_for_brand_method_no_match() -> None:
 def test_credit_card_mother_create_method_exclude_all_brands() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='CreditCardMother cannot exclude all brands.',
+        match='CreditCardMother exclude must not contain all the values of <<<CreditCardBrand>>>.',
     ):
         CreditCardMother.create(exclude=tuple(CreditCardBrand))
 
@@ -126,26 +126,28 @@ def test_credit_card_mother_create_method_exclude_all_brands() -> None:
 def test_credit_card_mother_create_method_exclude_specific_brand() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='CreditCardMother brand is excluded.',
+        match='CreditCardMother brand <<<visa>>> must not be excluded.',
     ):
         CreditCardMother.create(brand=CreditCardBrand.VISA, exclude=(CreditCardBrand.VISA,))
 
 
 @mark.unit_testing
 def test_credit_card_mother_create_method_invalid_brand_type() -> None:
+    brand = CreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CreditCardMother brand must be a CreditCardBrand or string.',
-    ):
-        CreditCardMother.create(brand=CreditCardMother.invalid_type())
+        match=escape(pattern=f'CreditCardMother brand <<<{brand}>>> must be a CreditCardBrand or string. Got <<<{type(brand).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CreditCardMother.create(brand=brand)
 
 
 @mark.unit_testing
 def test_credit_card_mother_create_method_invalid_brand_value() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match=escape(pattern=f'CreditCardMother brand must be one of {[brand.value for brand in CreditCardBrand]}.'),
-    ):
+        match=escape(pattern=f'CreditCardMother brand <<<unknown>>> must be one of <<<{[brand.value for brand in CreditCardBrand]}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         CreditCardMother.create(brand='unknown')
 
 
@@ -157,11 +159,13 @@ def test_credit_card_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_credit_card_mother_create_method_invalid_value_type() -> None:
+    value = CreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CreditCardMother value must be a string.',
-    ):
-        CreditCardMother.create(value=CreditCardMother.invalid_type())
+        match=escape(pattern=f'CreditCardMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CreditCardMother.create(value=value)
 
 
 @mark.unit_testing
@@ -194,38 +198,79 @@ def test_visa_credit_card_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_amex_credit_card_mother_create_method_invalid_value_type() -> None:
+    value = AmexCreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='AmexCreditCardMother value must be a string.',
-    ):
-        AmexCreditCardMother.create(value=AmexCreditCardMother.invalid_type())
+        match=escape(pattern=f'AmexCreditCardMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        AmexCreditCardMother.create(value=value)
+
+
+@mark.unit_testing
+def test_amex_credit_card_mother_create_method_invalid_value_format() -> None:
+    value = AmexCreditCardMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'AmexCreditCardMother value <<<{value}>>> is not a valid American Express credit card number.'),  # noqa: E501
+    ):  # fmt: skip
+        AmexCreditCardMother.create(value=value)
 
 
 @mark.unit_testing
 def test_discover_credit_card_mother_create_method_invalid_value_type() -> None:
+    value = DiscoverCreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DiscoverCreditCardMother value must be a string.',
-    ):
-        DiscoverCreditCardMother.create(value=DiscoverCreditCardMother.invalid_type())
+        match=escape(pattern=f'DiscoverCreditCardMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DiscoverCreditCardMother.create(value=value)
 
 
 @mark.unit_testing
 def test_mastercard_credit_card_mother_create_method_invalid_value_type() -> None:
+    value = MastercardCreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MastercardCreditCardMother value must be a string.',
-    ):
-        MastercardCreditCardMother.create(value=MastercardCreditCardMother.invalid_type())
+        match=escape(pattern=f'MastercardCreditCardMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MastercardCreditCardMother.create(value=value)
+
+
+@mark.unit_testing
+def test_mastercard_credit_card_mother_create_method_invalid_value_format() -> None:
+    value = MastercardCreditCardMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'MastercardCreditCardMother value <<<{value}>>> is not a valid Mastercard credit card number.'),  # noqa: E501
+    ):  # fmt: skip
+        MastercardCreditCardMother.create(value=value)
 
 
 @mark.unit_testing
 def test_visa_credit_card_mother_create_method_invalid_value_type() -> None:
+    value = VisaCreditCardMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='VisaCreditCardMother value must be a string.',
+        match=escape(pattern=f'VisaCreditCardMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        VisaCreditCardMother.create(value=value)
+
+
+@mark.unit_testing
+def test_visa_credit_card_mother_create_method_invalid_value_format() -> None:
+    value = VisaCreditCardMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'VisaCreditCardMother value <<<{value}>>> is not a valid Visa credit card number.'),
     ):
-        VisaCreditCardMother.create(value=VisaCreditCardMother.invalid_type())
+        VisaCreditCardMother.create(value=value)
 
 
 @mark.unit_testing

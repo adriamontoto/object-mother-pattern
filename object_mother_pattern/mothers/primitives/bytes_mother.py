@@ -12,6 +12,8 @@ else:
 
 from random import randbytes, randint
 
+from value_object_pattern.usables import BytesValueObject, PositiveIntegerValueObject, PositiveOrZeroIntegerValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -63,25 +65,16 @@ class BytesMother(BaseMother[bytes]):
         ```
         """
         if value is not None:
-            if type(value) is not bytes:
-                raise TypeError('BytesMother value must be bytes.')
+            BytesValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('BytesMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('BytesMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('BytesMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('BytesMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('BytesMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
         return randbytes(n=length)  # noqa: S311
@@ -129,10 +122,6 @@ class BytesMother(BaseMother[bytes]):
         # >>> b'\xbeyh\x88d\xd2\xe5\xb6\xa5\x89'
         ```
         """
-        if type(length) is not int:
-            raise TypeError('BytesMother length must be an integer.')
-
-        if length < 1:
-            raise ValueError('BytesMother length must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=length, title=cls.__name__, parameter='length')
 
         return cls.create(min_length=length, max_length=length)

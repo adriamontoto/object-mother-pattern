@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.identifiers.world.europe.spain import NussValueObject
 
@@ -21,11 +23,24 @@ def test_nuss_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_nuss_mother_create_method_invalid_value_type() -> None:
+    value = NussMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='NussMother value must be a string.',
+        match=escape(pattern=f'NussMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        NussMother.create(value=value)
+
+
+@mark.unit_testing
+def test_nuss_mother_create_method_invalid_value_format() -> None:
+    value = NussMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'NussMother value <<<{value}>>> is not a valid Spanish Social Security Number.'),
     ):
-        NussMother.create(value=NussMother.invalid_type())
+        NussMother.create(value=value)
 
 
 @mark.unit_testing

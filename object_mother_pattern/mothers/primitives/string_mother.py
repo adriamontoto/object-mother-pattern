@@ -13,6 +13,13 @@ else:
 from base64 import b16encode, b32encode, b64encode
 from random import choice, randint, sample
 
+from value_object_pattern.usables import (
+    IntegerValueObject,
+    NotEmptyStringValueObject,
+    PositiveOrZeroIntegerValueObject,
+    StringValueObject,
+)
+
 from object_mother_pattern.models import BaseMother
 
 from .bytes_mother import BytesMother
@@ -89,31 +96,18 @@ class StringMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('StringMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('StringMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('StringMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('StringMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('StringMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('StringMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
-        if type(characters) is not str:
-            raise TypeError('StringMother characters must be a string.')
-
-        if not characters:
-            raise ValueError('StringMother characters must not be empty.')
+        NotEmptyStringValueObject(value=characters, title=cls.__name__, parameter='characters')
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
         return ''.join(choice(seq=characters) for _ in range(length))  # noqa: S311
@@ -378,25 +372,17 @@ class StringMother(BaseMother[str]):
         Returns:
             str: Random uppercase hexadecimal string with a length between `min_length` and `max_length`.
         """
-        if type(min_length) is not int:
-            raise TypeError('StringMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('StringMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('StringMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('StringMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('StringMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         minimum_blocks = (min_length + 1) // 2
         maximum_blocks = max_length // 2
         if minimum_blocks > maximum_blocks:
-            raise ValueError('StringMother Base16 length range must include a multiple of 2.')
+            raise ValueError(f'{cls.__name__} Base16 length range <<<{min_length}-{max_length}>>> must include a multiple of 2.')  # noqa: E501  # fmt: skip
 
         blocks = randint(a=minimum_blocks, b=maximum_blocks)  # noqa: S311
         if blocks == 0:
@@ -427,25 +413,17 @@ class StringMother(BaseMother[str]):
         Returns:
             str: Random padded Base32 string with a length between `min_length` and `max_length`.
         """
-        if type(min_length) is not int:
-            raise TypeError('StringMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('StringMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('StringMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('StringMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('StringMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         minimum_blocks = (min_length + 7) // 8
         maximum_blocks = max_length // 8
         if minimum_blocks > maximum_blocks:
-            raise ValueError('StringMother Base32 length range must include a multiple of 8.')
+            raise ValueError(f'{cls.__name__} Base32 length range <<<{min_length}-{max_length}>>> must include a multiple of 8.')  # noqa: E501  # fmt: skip
 
         blocks = randint(a=minimum_blocks, b=maximum_blocks)  # noqa: S311
         if blocks == 0:
@@ -466,6 +444,13 @@ class StringMother(BaseMother[str]):
             min_length (int, optional): Minimum length. Must be >= 0. Defaults to 1.
             max_length (int, optional): Maximum length. Must be >= 0 and >= `min_length`. Defaults to 128.
 
+        Raises:
+            TypeError: If `min_length` is not an integer.
+            TypeError: If `max_length` is not an integer.
+            ValueError: If `min_length` is less than 0.
+            ValueError: If `max_length` is less than 0.
+            ValueError: If `min_length` is greater than `max_length`.
+
         Returns:
             str: Random Base36 string using digits and uppercase ASCII letters.
         """
@@ -480,6 +465,13 @@ class StringMother(BaseMother[str]):
             min_length (int, optional): Minimum length. Must be >= 0. Defaults to 1.
             max_length (int, optional): Maximum length. Must be >= 0 and >= `min_length`. Defaults to 128.
 
+        Raises:
+            TypeError: If `min_length` is not an integer.
+            TypeError: If `max_length` is not an integer.
+            ValueError: If `min_length` is less than 0.
+            ValueError: If `max_length` is less than 0.
+            ValueError: If `min_length` is greater than `max_length`.
+
         Returns:
             str: Random Base56 string without `0`, `1`, `I`, `O`, `l`, or `o`.
         """
@@ -493,6 +485,13 @@ class StringMother(BaseMother[str]):
         Args:
             min_length (int, optional): Minimum length. Must be >= 0. Defaults to 1.
             max_length (int, optional): Maximum length. Must be >= 0 and >= `min_length`. Defaults to 128.
+
+        Raises:
+            TypeError: If `min_length` is not an integer.
+            TypeError: If `max_length` is not an integer.
+            ValueError: If `min_length` is less than 0.
+            ValueError: If `max_length` is less than 0.
+            ValueError: If `min_length` is greater than `max_length`.
 
         Returns:
             str: Random Base58 string using the Bitcoin alphabet.
@@ -528,25 +527,17 @@ class StringMother(BaseMother[str]):
         # >>> ZXhhbXBsZQ==
         ```
         """
-        if type(min_length) is not int:
-            raise TypeError('StringMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('StringMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('StringMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('StringMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('StringMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         minimum_blocks = (min_length + 3) // 4
         maximum_blocks = max_length // 4
         if minimum_blocks > maximum_blocks:
-            raise ValueError('StringMother Base64 length range must include a multiple of 4.')
+            raise ValueError(f'{cls.__name__} Base64 length range <<<{min_length}-{max_length}>>> must include a multiple of 4.')  # noqa: E501  # fmt: skip
 
         blocks = randint(a=minimum_blocks, b=maximum_blocks)  # noqa: S311
         if blocks == 0:
@@ -974,20 +965,18 @@ class StringMother(BaseMother[str]):
         # >>>   TfkrYRxUFT
         ```
         """
-        if type(min_length) is not int:
-            raise TypeError('StringMother min_length must be an integer.')
+        IntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('StringMother max_length must be an integer.')
+        IntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length < 2:
-            raise ValueError('StringMother min_length must be greater than or equal to 2.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be greater than or equal to <<<2>>>.')
 
         if max_length < 2:
-            raise ValueError('StringMother max_length must be greater than or equal to 2.')
+            raise ValueError(f'{cls.__name__} max_length <<<{max_length}>>> must be greater than or equal to <<<2>>>.')
 
         if min_length > max_length:
-            raise ValueError('StringMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         total_length = randint(a=min_length, b=max_length)  # noqa: S311
         total_spaces = randint(a=1, b=total_length - 1)  # noqa: S311
@@ -1014,11 +1003,7 @@ class StringMother(BaseMother[str]):
         Returns:
             str: Invalid string.
         """
-        if type(length) is not int:
-            raise TypeError('StringMother length must be an integer.')
-
-        if length < 0:
-            raise ValueError('StringMother length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=length, title=cls.__name__, parameter='length')
 
         non_printable_chars = ''.join(chr(i) for i in range(0, 8))
 

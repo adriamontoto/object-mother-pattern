@@ -14,9 +14,18 @@ from collections.abc import Callable
 from random import randint
 from typing import Any, TypeVar, cast
 
+from value_object_pattern.models.collections import ListValueObject
+from value_object_pattern.usables import PositiveOrZeroIntegerValueObject
+
 from .base_mother import BaseMother
 
 T = TypeVar('T')
+
+
+class _ListValueObject(ListValueObject[Any]):
+    """
+    Ensure the provided value is a list.
+    """
 
 
 class ListMother(BaseMother[list[T]]):
@@ -83,28 +92,19 @@ class ListMother(BaseMother[list[T]]):
         ```
         """
         if value is not None:
-            if type(value) is not list:
-                raise TypeError('ListMother value must be a list.')
+            _ListValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('ListMother min_length must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('ListMother max_length must be an integer.')
-
-        if min_length < 0:
-            raise ValueError('ListMother min_length must be greater than or equal to 0.')
-
-        if max_length < 0:
-            raise ValueError('ListMother max_length must be greater than or equal to 0.')
+        PositiveOrZeroIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('ListMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         if item_mother is not None and not callable(item_mother):
-            raise TypeError('ListMother item_mother must be callable.')
+            raise TypeError(f'{cls.__name__} item_mother <<<{item_mother}>>> must be callable. Got <<<{type(item_mother).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
         if item_mother is None:

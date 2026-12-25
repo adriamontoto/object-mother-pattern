@@ -13,8 +13,11 @@ else:
 from random import choice, randint
 from typing import assert_never
 
+from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -49,7 +52,7 @@ class TextMother(BaseMother[str]):
         value: str | None = None,
         min_length: int = 1,
         max_length: int = 1024,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random text. If a specific text value is provided via `value`, it is returned after
@@ -60,7 +63,7 @@ class TextMother(BaseMother[str]):
             value (str | None, optional): Text value. Defaults to None.
             min_length (int, optional): Minimum length of the text. Must be >= 1. Defaults to 1.
             max_length (int, optional): Maximum length of the text. Must be >= 1 and >= `min_length`. Defaults to 1024.
-            string_case (StringCase | None, optional): The case of the text. Defaults to None.
+            string_case (StringCase | str | None, optional): The case of the text. Defaults to None.
 
         Raises:
             TypeError: If `value` is not a string.
@@ -69,7 +72,7 @@ class TextMother(BaseMother[str]):
             ValueError: If `min_length` is less than 1.
             ValueError: If `max_length` is less than 1.
             ValueError: If `min_length` is greater than `max_length`.
-            TypeError: If `string_case` is not a StringCase.
+            TypeError: If `string_case` is not a StringCase or its string value.
 
         Returns:
             str: Random text value of length between `min_length` and `max_length` (inclusive).
@@ -93,31 +96,21 @@ class TextMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('TextMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min_length) is not int:
-            raise TypeError('TextMother min_length must be an integer.')
+        PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
-        if type(max_length) is not int:
-            raise TypeError('TextMother max_length must be an integer.')
-
-        if min_length < 1:
-            raise ValueError('TextMother min_length must be greater than or equal to 1.')
-
-        if max_length < 1:
-            raise ValueError('TextMother max_length must be greater than or equal to 1.')
+        PositiveIntegerValueObject(value=max_length, title=cls.__name__, parameter='max_length')
 
         if min_length > max_length:
-            raise ValueError('TextMother min_length must be less than or equal to max_length.')
+            raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('TextMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 

@@ -93,6 +93,8 @@ New mothers should subclass `BaseMother[T]` and follow the local convention:
 ```python
 from random import randint
 
+from value_object_pattern.usables import PositiveIntegerValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -100,11 +102,7 @@ class PositiveIntegerMother(BaseMother[int]):
     @classmethod
     def create(cls, *, value: int | None = None) -> int:
         if value is not None:
-            if type(value) is not int:
-                raise TypeError('PositiveIntegerMother value must be an integer.')
-
-            if value <= 0:
-                raise ValueError('PositiveIntegerMother value must be positive.')
+            PositiveIntegerValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -112,6 +110,28 @@ class PositiveIntegerMother(BaseMother[int]):
 ```
 
 Custom mothers should validate explicit values the same way they validate generated values.
+
+The mothers validate with [`value-object-pattern`](https://github.com/adriamontoto/value-object-pattern) value objects.
+Errors name the mother, the argument, and the received value:
+
+```text
+TypeError: IntegerMother min <<<a>>> must be an integer. Got <<<str>>> type.
+ValueError: PhoneNumberMother value <<<hello>>> is not a valid Spanish phone number.
+```
+
+## Errors
+
+| Error | When it is raised |
+| --- | --- |
+| `TypeError` | An argument has the wrong Python type. |
+| `TypeError` | An option such as `string_case` or `mac_format` is not a member of its enum or the string value of one. |
+| `ValueError` | An explicit `value` has the right type but not a valid format. |
+| `ValueError` | An argument is outside its limits, such as `min_length=-1` or `min=5` with `max=1`. |
+| `ValueError` | `brand`, `plate_type`, `country_code`, `host_type` or `exclude_versions` is not a supported option. |
+| `ValueError` | `exclude` leaves no option, or no valid value fits the arguments. |
+
+`CreditCardMother` and `DiscoverCreditCardMother` check only that an explicit `value` is a string. The `Raises` section of
+each method lists its errors.
 
 ## Usage Checklist
 

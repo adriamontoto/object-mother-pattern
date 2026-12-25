@@ -13,8 +13,11 @@ else:
 from random import choice, randint
 from typing import ClassVar, assert_never
 
+from value_object_pattern.usables.identifiers.world.europe.spain import NieValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -41,18 +44,20 @@ class NieMother(BaseMother[str]):
 
     @classmethod
     @override
-    def create(cls, *, value: str | None = None, string_case: StringCase | None = None) -> str:
+    def create(cls, *, value: str | None = None, string_case: StringCase | str | None = None) -> str:
         """
         Create a random valid Spanish NIE. If a specific NIE value is provided via `value`,
         it is returned after validation. Otherwise, a random valid NIE is generated.
 
         Args:
             value (str | None, optional): Specific NIE value to return. Defaults to None.
-            string_case (StringCase | None, optional): The case of the NIE letters. Defaults to None (random case).
+            string_case (StringCase | str | None, optional): The case of the NIE letters. Defaults to None (random
+            case).
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If the provided `string_case` is not a StringCase.
+            ValueError: If the provided `value` does not have a valid format.
+            TypeError: If the provided `string_case` is not a StringCase or its string value.
 
         Returns:
             str: A valid Spanish NIE.
@@ -67,16 +72,14 @@ class NieMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('NieMother value must be a string.')
+            NieValueObject(value=value, title=cls.__name__)
 
             return value
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('NieMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         prefix = choice(seq=tuple(cls._NIE_PREFIXES.keys()))  # noqa: S311
         prefix_num = cls._NIE_PREFIXES[prefix]

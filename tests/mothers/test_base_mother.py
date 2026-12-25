@@ -7,53 +7,13 @@ else:
 
 from datetime import date
 from enum import IntEnum, StrEnum
-from importlib import util as importlib_util
-from pathlib import Path
 from re import escape
-from types import ModuleType
-from typing import Final, Mapping, Sequence
 
 from pytest import mark, raises as assert_raises
 from value_object_pattern import EnumerationValueObject, ValueObject
 from value_object_pattern.models.collections import ListValueObject
 
 from object_mother_pattern.models import BaseMother, DictMother, ListMother
-
-PROJECT_ROOT: Final[Path] = Path(__file__).resolve().parents[2]
-BASE_MOTHER_PATH: Final[Path] = PROJECT_ROOT / 'object_mother_pattern' / 'models' / 'base_mother.py'
-
-
-def _load_base_mother(module_name: str, *, block_value_object: bool = False) -> ModuleType:
-    import builtins
-    import sys
-
-    sys.modules.pop(module_name, None)
-
-    original_import = builtins.__import__
-
-    def fake_import(
-        name: str,
-        globals: Mapping[str, object] | None = None,  # noqa: A002
-        locals: Mapping[str, object] | None = None,  # noqa: A002
-        fromlist: Sequence[str] | None = None,
-        level: int = 0,
-    ) -> ModuleType:
-        if block_value_object and name == 'value_object_pattern':
-            raise ImportError
-        return original_import(name, globals, locals, fromlist, level)
-
-    builtins.__import__ = fake_import
-    try:
-        spec = importlib_util.spec_from_file_location(module_name, BASE_MOTHER_PATH)
-        assert spec is not None and spec.loader is not None
-
-        module = importlib_util.module_from_spec(spec)
-        sys.modules[module_name] = module
-        spec.loader.exec_module(module)
-
-        return module
-    finally:
-        builtins.__import__ = original_import
 
 
 class ColorEnumeration(StrEnum):
@@ -123,10 +83,7 @@ class NamesMother(BaseMother[Names]):
 def test_base_mother_init_method_abstract_class() -> None:
     with assert_raises(
         expected_exception=TypeError,
-        match=(
-            r"(?:Can't instantiate abstract class BaseMother with abstract method create"
-            r"|Can't instantiate abstract class BaseMother without an implementation for abstract method 'create')"
-        ),
+        match=r"(?:Can't instantiate abstract class BaseMother with abstract method create|Can't instantiate abstract class BaseMother without an implementation for abstract method 'create')",  # noqa: E501
     ):
         BaseMother()  # type: ignore[abstract]
 
@@ -156,35 +113,16 @@ def test_base_mother_init_subclass_method_without_parameterization() -> None:
 
 
 @mark.unit_testing
-def test_base_mother_init_subclass_method_without_value_object_dependency() -> None:
-    module = _load_base_mother('base_mother_no_vo', block_value_object=True)
-
-    assert module.HAS_VALUE_OBJECTS is False
-
-    value = module.BaseMother.invalid_type(remove_types=(list, set, tuple, dict))
-
-    with assert_raises(
-        expected_exception=TypeError,
-        match=r'BaseMother\[.*\] <<<.*>>> must be a type. Got <<<.*>>> type.',
-    ):
-
-        class BooleanMother(module.BaseMother[value]):  # type: ignore[name-defined, misc]
-            pass
-
-
-@mark.unit_testing
-def test_base_mother_init_subclass_method_with_value_object_dependency() -> None:
-    module = _load_base_mother('base_mother_with_vo')
-
+def test_base_mother_init_subclass_method_value_object() -> None:
     class IntegerValueObject(ValueObject[int]):
         pass
 
-    class IntegerValueObjectMother(module.BaseMother[IntegerValueObject]):  # type: ignore[name-defined, misc]
+    class IntegerValueObjectMother(BaseMother[IntegerValueObject]):
         @classmethod
+        @override
         def create(cls, *, value: int | None = None) -> IntegerValueObject:
             return IntegerValueObject(value=value if value is not None else 7)
 
-    assert module.HAS_VALUE_OBJECTS is True
     assert IntegerValueObjectMother._type is int
     result = IntegerValueObjectMother.create()
     assert isinstance(result, IntegerValueObject)

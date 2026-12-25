@@ -16,7 +16,6 @@ Use this page as the documentation hub:
 | [Money Catalog](catalog/money/README.md) | IBAN, credit-card, and cryptocurrency mothers. |
 | [People And Text Catalog](catalog/people/README.md) | Names, usernames, passwords, and text snippets. |
 | [Testing Guide](testing/README.md) | Patterns for valid values, invalid types, boundaries, and deterministic assertions. |
-| [Data Safety](data-safety/README.md) | Security and correctness boundaries for generated test data. |
 
 ## Public Import Shapes
 

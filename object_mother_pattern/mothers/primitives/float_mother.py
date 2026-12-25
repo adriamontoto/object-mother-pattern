@@ -10,8 +10,12 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice, randint, uniform
+from fractions import Fraction
+from math import ceil, floor
+from random import choice, randint
 from typing import Any, Iterable
+
+from value_object_pattern.usables import NumberValueObject, PositiveNumberValueObject, PositiveOrZeroIntegerValueObject
 
 from object_mother_pattern.models import BaseMother
 
@@ -29,6 +33,8 @@ class FloatMother(BaseMother[float]):
     # >>> 0.83396
     ```
     """
+
+    _MAX_DECIMALS: int = 10
 
     @classmethod
     @override
@@ -61,6 +67,7 @@ class FloatMother(BaseMother[float]):
             TypeError: If `decimals` is not an integer.
             ValueError: If `decimals` is less than 0.
             ValueError: If `decimals` is greater than 10.
+            ValueError: If no value with `decimals` decimal places exists in the range.
 
         Returns:
             float: A randomly float rounded value to the specified number of decimal places.
@@ -75,36 +82,88 @@ class FloatMother(BaseMother[float]):
         ```
         """
         if value is not None:
-            if type(value) is not int and type(value) is not float:
-                raise TypeError('FloatMother value must be an integer or a float.')
+            NumberValueObject(value=value, title=cls.__name__)
 
             return value
 
-        if type(min) is not int and type(min) is not float:
-            raise TypeError('FloatMother min value must be an integer or a float.')
+        NumberValueObject(value=min, title=cls.__name__, parameter='min')
 
-        if type(max) is not int and type(max) is not float:
-            raise TypeError('FloatMother max value must be an integer or a float.')
+        NumberValueObject(value=max, title=cls.__name__, parameter='max')
 
         if min > max:
-            raise ValueError('FloatMother min value must be less than or equal to max value.')
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 
+        cls._ensure_decimals(decimals=decimals)
+
+        return cls._between(min=Fraction(str(min)), max=Fraction(str(max)), decimals=decimals)
+
+    @classmethod
+    def _ensure_decimals(cls, *, decimals: int | None) -> None:
+        """
+        Validate the requested number of decimal places.
+
+        Args:
+            decimals (int | None): Number of decimal places, or None for a random number.
+
+        Raises:
+            TypeError: If `decimals` is not an integer.
+            ValueError: If `decimals` is less than 0.
+            ValueError: If `decimals` is greater than 10.
+        """
         if decimals is None:
-            decimals = randint(a=0, b=10)  # noqa: S311
+            return
 
-        if type(decimals) is not int:
-            raise TypeError('FloatMother decimals value must be an integer.')
+        PositiveOrZeroIntegerValueObject(value=decimals, title=cls.__name__, parameter='decimals')
 
-        if decimals < 0:
-            raise ValueError('FloatMother decimals value must be greater than or equal to 0.')
+        if decimals > cls._MAX_DECIMALS:
+            raise ValueError(f'{cls.__name__} decimals <<<{decimals}>>> must be lower than or equal to <<<{cls._MAX_DECIMALS}>>>.')  # noqa: E501  # fmt: skip
 
-        if decimals > 10:
-            raise ValueError('FloatMother decimals value must be less than or equal to 10.')
+    @classmethod
+    def _between(
+        cls,
+        *,
+        min: Fraction,
+        max: Fraction,
+        decimals: int | None,
+        exclude_min: bool = False,
+        exclude_max: bool = False,
+    ) -> float:
+        """
+        Create a random float between `min` and `max` that has at most `decimals` decimal places.
 
-        if min == max:
-            return round(number=min, ndigits=decimals)
+        The value is chosen among the multiples of `10 ** -decimals` inside the range, so rounding never moves it out of
+        the range. If `decimals` is None, a random number of decimal places that fits the range is used. If none fits,
+        the included limit of the range is returned.
 
-        return round(number=uniform(a=min, b=max), ndigits=decimals)  # noqa: S311
+        Args:
+            min (Fraction): Lower limit of the range.
+            max (Fraction): Upper limit of the range.
+            decimals (int | None): Number of decimal places, or None for a random number.
+            exclude_min (bool, optional): Whether `min` itself is excluded. Defaults to False.
+            exclude_max (bool, optional): Whether `max` itself is excluded. Defaults to False.
+
+        Raises:
+            ValueError: If no value with `decimals` decimal places exists in the range.
+
+        Returns:
+            float: Random float inside the range.
+        """
+        ranges: list[tuple[int, int, int]] = []
+        for places in range(cls._MAX_DECIMALS + 1) if decimals is None else (decimals,):
+            scale = 10**places
+            first = floor(min * scale) + 1 if exclude_min else ceil(min * scale)
+            last = ceil(max * scale) - 1 if exclude_max else floor(max * scale)
+            if first <= last:
+                ranges.append((first, last, scale))
+
+        if ranges:
+            first, last, scale = choice(seq=ranges)  # noqa: S311
+            return randint(a=first, b=last) / scale  # noqa: S311
+
+        if decimals is not None:
+            raise ValueError(f'{cls.__name__} decimals <<<{decimals}>>> must allow a value between <<<{float(min)}>>> and <<<{float(max)}>>>.')  # noqa: E501  # fmt: skip
+
+        return float(max if exclude_min else min)
 
     @override
     @classmethod
@@ -138,29 +197,16 @@ class FloatMother(BaseMother[float]):
             TypeError: If `decimals` is not an integer.
             ValueError: If `decimals` is less than 0.
             ValueError: If `decimals` is greater than 10.
+            ValueError: If no value with `decimals` decimal places exists in the range.
             ValueError: If `max` is not greater than 0.
 
         Returns:
             float: A randomly generated positive float value.
         """
-        if type(max) is not int and type(max) is not float:
-            raise TypeError('FloatMother max value must be an integer or a float.')
+        PositiveNumberValueObject(value=max, title=cls.__name__, parameter='max')
+        cls._ensure_decimals(decimals=decimals)
 
-        decimals_value = randint(a=0, b=10) if decimals is None else decimals  # noqa: S311
-        if type(decimals_value) is not int:
-            raise TypeError('FloatMother decimals value must be an integer.')
-
-        if decimals_value < 0:
-            raise ValueError('FloatMother decimals value must be greater than or equal to 0.')
-
-        if decimals_value > 10:
-            raise ValueError('FloatMother decimals value must be less than or equal to 10.')
-
-        minimum_positive = 10 ** (-decimals_value) if decimals_value > 0 else 1
-        if minimum_positive > max:
-            minimum_positive = max
-
-        return float(cls.create(min=minimum_positive, max=max, decimals=decimals_value))
+        return cls._between(min=Fraction(0), max=Fraction(str(max)), decimals=decimals, exclude_min=True)
 
     @classmethod
     def positive_or_zero(cls, *, max: int | float = 1.0, decimals: int | None = None) -> float:
@@ -177,12 +223,13 @@ class FloatMother(BaseMother[float]):
             TypeError: If `decimals` is not an integer.
             ValueError: If `decimals` is less than 0.
             ValueError: If `decimals` is greater than 10.
+            ValueError: If no value with `decimals` decimal places exists in the range.
             ValueError: If `max` is less than 0.
 
         Returns:
             float: A randomly generated positive float value.
         """
-        return float(cls.create(min=0.0, max=max, decimals=decimals))
+        return cls.create(min=0.0, max=max, decimals=decimals)
 
     @classmethod
     def negative(cls, *, min: int | float = -1.0, decimals: int | None = None) -> float:
@@ -199,29 +246,20 @@ class FloatMother(BaseMother[float]):
             TypeError: If `decimals` is not an integer.
             ValueError: If `decimals` is less than 0.
             ValueError: If `decimals` is greater than 10.
+            ValueError: If no value with `decimals` decimal places exists in the range.
             ValueError: If `min` is greater than or equal to 0.
 
         Returns:
             float: A randomly generated negative float value.
         """
-        if type(min) is not int and type(min) is not float:
-            raise TypeError('FloatMother min value must be an integer or a float.')
+        NumberValueObject(value=min, title=cls.__name__, parameter='min')
 
-        decimals_value = randint(a=0, b=10) if decimals is None else decimals  # noqa: S311
-        if type(decimals_value) is not int:
-            raise TypeError('FloatMother decimals value must be an integer.')
+        if min >= 0:
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than zero.')
 
-        if decimals_value < 0:
-            raise ValueError('FloatMother decimals value must be greater than or equal to 0.')
+        cls._ensure_decimals(decimals=decimals)
 
-        if decimals_value > 10:
-            raise ValueError('FloatMother decimals value must be less than or equal to 10.')
-
-        maximum_negative = -(10 ** (-decimals_value)) if decimals_value > 0 else -1
-        if maximum_negative < min:
-            maximum_negative = min
-
-        return float(cls.create(min=min, max=maximum_negative, decimals=decimals_value))
+        return cls._between(min=Fraction(str(min)), max=Fraction(0), decimals=decimals, exclude_max=True)
 
     @classmethod
     def negative_or_zero(cls, *, min: int | float = -1.0, decimals: int | None = None) -> float:
@@ -238,12 +276,13 @@ class FloatMother(BaseMother[float]):
             TypeError: If `decimals` is not an integer.
             ValueError: If `decimals` is less than 0.
             ValueError: If `decimals` is greater than 10.
+            ValueError: If no value with `decimals` decimal places exists in the range.
             ValueError: If `min` is greater than 0.
 
         Returns:
             float: A randomly generated negative float value.
         """
-        return float(cls.create(min=min, max=0.0, decimals=decimals))
+        return cls.create(min=min, max=0.0, decimals=decimals)
 
     @classmethod
     def out_of_range(  # noqa: C901
@@ -278,40 +317,23 @@ class FloatMother(BaseMother[float]):
         Returns:
             float: A randomly generated float value out of the provided range.
         """
-        if type(min) is not int and type(min) is not float:
-            raise TypeError('FloatMother min value must be an integer or a float.')
+        NumberValueObject(value=min, title=cls.__name__, parameter='min')
 
-        if type(max) is not int and type(max) is not float:
-            raise TypeError('FloatMother max value must be an integer or a float.')
+        NumberValueObject(value=max, title=cls.__name__, parameter='max')
 
         if min > max:
-            raise ValueError('FloatMother min value must be less than or equal to max value.')
+            raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')
 
-        if type(range) is not int and type(range) is not float:
-            raise TypeError('FloatMother range must be an integer or a float.')
+        PositiveNumberValueObject(value=range, title=cls.__name__, parameter='range')
 
-        if range <= 0:
-            raise ValueError('FloatMother range must be greater than 0.')
+        cls._ensure_decimals(decimals=decimals)
 
-        decimals_value = randint(a=0, b=10) if decimals is None else decimals  # noqa: S311
-        if type(decimals_value) is not int:
-            raise TypeError('FloatMother decimals value must be an integer.')
+        lower_limit, upper_limit, offset = Fraction(str(min)), Fraction(str(max)), Fraction(str(range))
+        if decimals is not None and offset < Fraction(1, 10**decimals):
+            # A smaller offset could leave no value with the requested decimal places.
+            offset = Fraction(1, 10**decimals)
 
-        if decimals_value < 0:
-            raise ValueError('FloatMother decimals value must be greater than or equal to 0.')
+        if choice(seq=(True, False)):  # noqa: S311
+            return cls._between(min=lower_limit - offset, max=lower_limit, decimals=decimals, exclude_max=True)
 
-        if decimals_value > 10:
-            raise ValueError('FloatMother decimals value must be less than or equal to 10.')
-
-        step = 10 ** (-decimals_value) if decimals_value > 0 else 1.0
-        lower_bounds = sorted((min - range, min - step))
-        upper_bounds = sorted((max + step, max + range))
-
-        candidate = choice(  # noqa: S311
-            seq=(
-                uniform(a=lower_bounds[0], b=lower_bounds[1]),  # noqa: S311
-                uniform(a=upper_bounds[0], b=upper_bounds[1]),  # noqa: S311
-            )
-        )
-
-        return float(round(number=candidate, ndigits=decimals_value))
+        return cls._between(min=upper_limit, max=upper_limit + offset, decimals=decimals, exclude_min=True)

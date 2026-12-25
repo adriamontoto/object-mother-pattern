@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import MonkeyPatch, mark, raises as assert_raises
 
 from object_mother_pattern.mothers import IntegerMother
@@ -42,65 +44,86 @@ def test_user_agent_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_invalid_value_type() -> None:
+    value = UserAgentMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UserAgentMother value must be a string.',
-    ):
-        UserAgentMother.create(value=UserAgentMother.invalid_type())
+        match=escape(pattern=f'UserAgentMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UserAgentMother.create(value=value)
+
+
+@mark.unit_testing
+def test_user_agent_mother_create_method_invalid_value_format() -> None:
+    value = UserAgentMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'UserAgentMother value <<<{value}>>> contains invalid characters. Only printable characters are allowed.'),  # noqa: E501
+    ):  # fmt: skip
+        UserAgentMother.create(value=value)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_invalid_min_length_type() -> None:
+    min_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UserAgentMother min_length must be an integer.',
-    ):
-        UserAgentMother.create(min_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'UserAgentMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UserAgentMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_invalid_max_length_type() -> None:
+    max_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='UserAgentMother max_length must be an integer.',
-    ):
-        UserAgentMother.create(max_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'UserAgentMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        UserAgentMother.create(max_length=max_length)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_min_length_too_small() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='UserAgentMother min_length must be greater than or equal to 1.',
+        match=escape(pattern='UserAgentMother min_length <<<0>>> must be a positive integer.'),
     ):
         UserAgentMother.create(min_length=0)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_min_length_too_small_random() -> None:
+    min_length = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='UserAgentMother min_length must be greater than or equal to 1.',
+        match=escape(pattern=f'UserAgentMother min_length <<<{min_length}>>> must be a positive integer.'),
     ):
-        UserAgentMother.create(min_length=IntegerMother.negative())
+        UserAgentMother.create(min_length=min_length)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_max_length_too_small() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='UserAgentMother max_length must be greater than or equal to 1.',
+        match=escape(pattern='UserAgentMother max_length <<<0>>> must be a positive integer.'),
     ):
         UserAgentMother.create(max_length=0)
 
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_max_length_too_small_random() -> None:
+    max_length = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='UserAgentMother max_length must be greater than or equal to 1.',
+        match=escape(pattern=f'UserAgentMother max_length <<<{max_length}>>> must be a positive integer.'),
     ):
-        UserAgentMother.create(max_length=IntegerMother.negative())
+        UserAgentMother.create(max_length=max_length)
 
 
 @mark.unit_testing
@@ -110,8 +133,8 @@ def test_user_agent_mother_create_method_min_length_greater_than_max_length() ->
 
     with assert_raises(
         expected_exception=ValueError,
-        match='UserAgentMother min_length must be less than or equal to max_length.',
-    ):
+        match=escape(pattern=f'UserAgentMother min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         UserAgentMother.create(min_length=min_length, max_length=max_length)
 
 

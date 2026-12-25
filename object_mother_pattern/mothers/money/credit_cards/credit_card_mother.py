@@ -13,6 +13,8 @@ else:
 from random import choice
 from typing import Iterable, assert_never
 
+from value_object_pattern.usables import StringValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -52,10 +54,19 @@ class CreditCardMother(BaseMother[str]):
             value: Optional concrete number to return.
             brand: Target network (enum or string); if omitted, a random brand is chosen.
             exclude: Brands to skip when picking randomly.
+
+        Raises:
+            TypeError: If the provided `value` is not a string.
+            TypeError: If `brand` or an item of `exclude` is not a CreditCardBrand or string.
+            ValueError: If `brand` or an item of `exclude` is not a supported brand.
+            ValueError: If `brand` is also in `exclude`.
+            ValueError: If `exclude` contains all the brands.
+
+        Returns:
+            str: A credit card number.
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('CreditCardMother value must be a string.')
+            StringValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -66,7 +77,7 @@ class CreditCardMother(BaseMother[str]):
         else:
             brand_to_use = cls._coerce_brand(brand)
             if brand_to_use not in available:
-                raise ValueError('CreditCardMother brand is excluded.')
+                raise ValueError(f'{cls.__name__} brand <<<{brand_to_use.value}>>> must not be excluded.')
 
         return cls._mother_for_brand(brand_to_use).create()
 
@@ -82,6 +93,20 @@ class CreditCardMother(BaseMother[str]):
 
     @classmethod
     def _filtered_brands(cls, exclude: Iterable[CreditCardBrand | str] | None) -> tuple[CreditCardBrand, ...]:
+        """
+        Get the brands that are not excluded.
+
+        Args:
+            exclude: Brands to exclude.
+
+        Raises:
+            TypeError: If an item of `exclude` is not a CreditCardBrand or string.
+            ValueError: If an item of `exclude` is not a supported brand.
+            ValueError: If `exclude` contains all the brands.
+
+        Returns:
+            tuple[CreditCardBrand, ...]: The remaining brands.
+        """
         brands = tuple(CreditCardBrand)
         if exclude is None:
             return brands
@@ -89,26 +114,48 @@ class CreditCardMother(BaseMother[str]):
         excluded: set[CreditCardBrand] = {cls._coerce_brand(item) for item in exclude}
         remaining = tuple(brand for brand in brands if brand not in excluded)
         if not remaining:
-            raise ValueError('CreditCardMother cannot exclude all brands.')
+            raise ValueError(f'{cls.__name__} exclude must not contain all the values of <<<CreditCardBrand>>>.')
 
         return remaining
 
     @staticmethod
     def _coerce_brand(value: CreditCardBrand | str) -> CreditCardBrand:
+        """
+        Convert a brand or its string value to a CreditCardBrand.
+
+        Args:
+            value: Brand to convert.
+
+        Raises:
+            TypeError: If `value` is not a CreditCardBrand or string.
+            ValueError: If `value` is not a supported brand.
+
+        Returns:
+            CreditCardBrand: The brand.
+        """
         if isinstance(value, CreditCardBrand):
             return value
 
         if type(value) is not str:
-            raise TypeError('CreditCardMother brand must be a CreditCardBrand or string.')
+            raise TypeError(f'CreditCardMother brand <<<{value}>>> must be a CreditCardBrand or string. Got <<<{type(value).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
         try:
             return CreditCardBrand(value.lower())
 
         except ValueError as exc:
-            raise ValueError(f'CreditCardMother brand must be one of {[b.value for b in CreditCardBrand]}.') from exc
+            raise ValueError(f'CreditCardMother brand <<<{value}>>> must be one of <<<{[b.value for b in CreditCardBrand]}>>>.') from exc  # noqa: E501  # fmt: skip
 
     @staticmethod
     def _mother_for_brand(brand: CreditCardBrand) -> type[BaseMother[str]]:
+        """
+        Get the mother that generates the brand.
+
+        Args:
+            brand: Brand to generate.
+
+        Returns:
+            type[BaseMother[str]]: The mother of the brand.
+        """
         match brand:
             case CreditCardBrand.VISA:
                 return VisaCreditCardMother

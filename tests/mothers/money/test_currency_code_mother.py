@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.money import CurrencyCodeValueObject
 
@@ -37,11 +39,24 @@ def test_currency_code_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_currency_code_mother_create_method_invalid_value_type() -> None:
+    value = CurrencyCodeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='CurrencyCodeMother value must be a string.',
+        match=escape(pattern=f'CurrencyCodeMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        CurrencyCodeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_currency_code_mother_create_method_invalid_value_format() -> None:
+    value = CurrencyCodeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'CurrencyCodeMother value <<<{value}>>> is not a current ISO 4217 currency code.'),
     ):
-        CurrencyCodeMother.create(value=CurrencyCodeMother.invalid_type())
+        CurrencyCodeMother.create(value=value)
 
 
 @mark.unit_testing

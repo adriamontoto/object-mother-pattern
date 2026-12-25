@@ -13,8 +13,12 @@ else:
 from random import choice
 from typing import ClassVar, assert_never
 
+from value_object_pattern.usables import StringValueObject
+from value_object_pattern.usables.identifiers.world.europe.spain import NifValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -59,7 +63,7 @@ class NifMother(BaseMother[str]):
         cls,
         *,
         value: str | None = None,
-        string_case: StringCase | None = None,
+        string_case: StringCase | str | None = None,
         first_letter: str | None = None,
     ) -> str:
         """
@@ -67,12 +71,13 @@ class NifMother(BaseMother[str]):
 
         Args:
             value (str | None, optional): Specific NIF value to return. Defaults to None.
-            string_case (StringCase | None, optional): Case of NIF letters. Defaults to None.
+            string_case (StringCase | str | None, optional): Case of NIF letters. Defaults to None.
             first_letter (str | None, optional): Entity type first letter to use. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            TypeError: If `string_case` is not a StringCase.
+            ValueError: If the provided `value` does not have a valid format.
+            TypeError: If `string_case` is not a StringCase or its string value.
             TypeError: If `first_letter` is not a string.
             ValueError: If `first_letter` is not a valid NIF first letter.
 
@@ -89,8 +94,7 @@ class NifMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('NifMother value must be a string.')
+            NifValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -102,15 +106,15 @@ class NifMother(BaseMother[str]):
         return cls._render_case(value=nif, string_case=string_case)
 
     @classmethod
-    def _string_case(cls, *, string_case: StringCase | None) -> StringCase:
+    def _string_case(cls, *, string_case: StringCase | str | None) -> StringCase:
         """
         Resolve and validate the requested NIF string case.
 
         Args:
-            string_case (StringCase | None): Requested string case.
+            string_case (StringCase | str | None): Requested string case.
 
         Raises:
-            TypeError: If `string_case` is not a StringCase.
+            TypeError: If `string_case` is not a StringCase or its string value.
 
         Returns:
             StringCase: Resolved string case.
@@ -118,8 +122,7 @@ class NifMother(BaseMother[str]):
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise TypeError('NifMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         return string_case
 
@@ -141,12 +144,11 @@ class NifMother(BaseMother[str]):
         if first_letter is None:
             first_letter = choice(seq=cls._FIRST_LETTERS)  # noqa: S311
 
-        if type(first_letter) is not str:
-            raise TypeError('NifMother first_letter must be a string.')
+        StringValueObject(value=first_letter, title=cls.__name__, parameter='first_letter')
 
         first_letter = first_letter.upper()
         if first_letter not in cls._FIRST_LETTERS:
-            raise ValueError('NifMother first_letter must be a valid Spanish company NIF first letter.')
+            raise ValueError(f'{cls.__name__} first_letter <<<{first_letter}>>> is not a valid Spanish company NIF first letter.')  # noqa: E501  # fmt: skip
 
         return first_letter
 

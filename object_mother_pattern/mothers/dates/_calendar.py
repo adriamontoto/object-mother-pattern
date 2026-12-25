@@ -28,3 +28,49 @@ def shift_years(*, value: _DateType, years: int) -> _DateType:  # noqa: UP047 - 
     """
     year = value.year + years
     return value.replace(year=year, day=min(value.day, monthrange(year, value.month)[1])) + timedelta(0)
+
+
+def out_of_range_windows(  # noqa: UP047 - Python 3.11 compatibility
+    *,
+    start: _DateType,
+    end: _DateType,
+    years: int,
+    minimum: _DateType,
+    maximum: _DateType,
+) -> list[tuple[_DateType, _DateType]]:
+    """
+    Get the windows of dates or datetimes before `start` and after `end`.
+
+    Each window begins one day away from its limit, so it is not empty when `years` is 0. A window is cut at the
+    supported calendar limits, and it is left out when it has no room.
+
+    Args:
+        start: Beginning of the range to avoid.
+        end: End of the range to avoid.
+        years: Number of calendar years that each window covers.
+        minimum: Earliest supported value.
+        maximum: Latest supported value.
+
+    Returns:
+        list[tuple[date | datetime, date | datetime]]: First and last value of each window.
+    """
+    day = timedelta(days=1)
+    windows: list[tuple[_DateType, _DateType]] = []
+
+    if start - minimum >= day:
+        try:
+            first = shift_years(value=start, years=-years) - day
+        except (OverflowError, ValueError):
+            first = minimum
+
+        windows.append((first, start - day))
+
+    if maximum - end >= day:
+        try:
+            last = shift_years(value=end, years=years) + day
+        except (OverflowError, ValueError):
+            last = maximum
+
+        windows.append((end + day, last))
+
+    return windows

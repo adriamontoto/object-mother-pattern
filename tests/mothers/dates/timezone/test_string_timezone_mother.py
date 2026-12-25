@@ -1,3 +1,4 @@
+from re import escape
 from zoneinfo import available_timezones
 
 from pytest import mark, raises as assert_raises
@@ -27,8 +28,21 @@ def test_string_timezone_mother_invalid_type_method() -> None:
 
 @mark.unit_testing
 def test_string_timezone_mother_create_method_invalid_value_type() -> None:
+    value = StringTimezoneMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='StringTimezoneMother value must be a string.',
+        match=escape(pattern=f'StringTimezoneMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        StringTimezoneMother.create(value=value)
+
+
+@mark.unit_testing
+def test_string_timezone_mother_create_method_invalid_value_format() -> None:
+    value = 'invalid'
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'StringTimezoneMother value <<<{value}>>> must be a timezone.'),
     ):
-        StringTimezoneMother.create(value=StringTimezoneMother.invalid_type())
+        StringTimezoneMother.create(value=value)

@@ -1078,6 +1078,7 @@ dependencies = [
     { name = "faker" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
     { name = "uuid6", marker = "python_full_version < '3.14'" },
+    { name = "value-object-pattern" },
 ]
 
 [package.dev-dependencies]
@@ -1091,7 +1092,6 @@ all = [
     { name = "python-semantic-release" },
     { name = "ruff" },
     { name = "smokeshow" },
-    { name = "value-object-pattern" },
 ]
 coverage = [
     { name = "coverage", extra = ["toml"] },
@@ -1110,7 +1110,6 @@ lint = [
     { name = "pytest-randomly" },
     { name = "ruff" },
     { name = "smokeshow" },
-    { name = "value-object-pattern" },
 ]
 release = [
     { name = "build" },
@@ -1121,7 +1120,6 @@ test = [
     { name = "pytest" },
     { name = "pytest-randomly" },
     { name = "smokeshow" },
-    { name = "value-object-pattern" },
 ]
 
 [package.metadata]
@@ -1129,6 +1127,7 @@ requires-dist = [
     { name = "faker", specifier = ">=36.1.0" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'", specifier = ">=4.4.0" },
     { name = "uuid6", marker = "python_full_version < '3.14'", specifier = ">=2025.0.1" },
+    { name = "value-object-pattern", specifier = ">=1.42.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1142,7 +1141,6 @@ all = [
     { name = "python-semantic-release", specifier = ">=10.0.2" },
     { name = "ruff", specifier = ">=0.11.10" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
 coverage = [
     { name = "coverage", extras = ["toml"], specifier = ">=7.0.0" },
@@ -1157,7 +1155,6 @@ lint = [
     { name = "pytest-randomly", specifier = ">=3.0.0" },
     { name = "ruff", specifier = ">=0.11.10" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
 release = [
     { name = "build", specifier = ">=1.2.2" },
@@ -1168,7 +1165,6 @@ test = [
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "pytest-randomly", specifier = ">=3.0.0" },
     { name = "smokeshow", specifier = ">=0.5.0" },
-    { name = "value-object-pattern", specifier = ">=1.41.0" },
 ]
 types = []
 
@@ -1763,14 +1759,14 @@ wheels = [
 
 [[package]]
 name = "value-object-pattern"
-version = "1.41.0"
+version = "1.42.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3e/c5/e8d3bb271d6f1da510628ed272ba6351026adeddd44f599411e7b30d9854/value_object_pattern-1.41.0.tar.gz", hash = "sha256:574db2305e55626c6b888d8eda50b2f835a7de2e8491d0a5e309b300be3a12a2", size = 135522, upload-time = "2026-11-07T17:06:36.243Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/83/d5/c8661b654de083ac698710578ac31a01a666cd1c4788fccceeca6191e936/value_object_pattern-1.42.0.tar.gz", hash = "sha256:4fdc6b266824573f066777aa829b4e72eecd13f607fd98fb0b546a3aed054d53", size = 164198, upload-time = "2026-12-25T09:34:30.756Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/93/d68c20b125ecd92b509f3303b93925480127c1847c30c044bf75ac365f4a/value_object_pattern-1.41.0-py3-none-any.whl", hash = "sha256:681834fcc97ca211c1cdfe7c89db7c1ceb6c6dbabcfa2e60ab0fdeb5dbfc0ee2", size = 270366, upload-time = "2026-11-07T17:06:34.651Z" },
+    { url = "https://files.pythonhosted.org/packages/47/9d/d34c46312a5739ef665bc567341d6569a277ce3e9c2a9507789fa9bc8144/value_object_pattern-1.42.0-py3-none-any.whl", hash = "sha256:71ff01704ae6e6f7e5ee99fc5dd92d0c38ccfd1196ed2f10041df085bf151b2e", size = 313999, upload-time = "2026-12-25T09:34:29.38Z" },
 ]
 
 [[package]]

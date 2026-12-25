@@ -13,6 +13,9 @@ else:
 from random import choice
 from uuid import UUID
 
+from value_object_pattern.models.collections import SetValueObject
+from value_object_pattern.usables.identifiers import UuidValueObject
+
 from object_mother_pattern.models import BaseMother
 
 from .uuid_v1_mother import UuidV1Mother
@@ -24,6 +27,12 @@ from .uuid_v7_mother import UuidV7Mother
 from .uuid_v8_mother import UuidV8Mother
 
 
+class _ExcludeVersionsValueObject(SetValueObject[int]):
+    """
+    Ensure the provided value is a set of integers.
+    """
+
+
 class UuidMother(BaseMother[UUID]):
     """
     Generate UUID values across supported UUID versions.
@@ -33,7 +42,7 @@ class UuidMother(BaseMother[UUID]):
 
     Example:
     ```python
-    from object_mother_pattern import UuidMother
+    from object_mother_pattern.mothers.identifiers import UuidMother
 
     uuid = UuidMother.create()
     print(uuid)
@@ -54,7 +63,7 @@ class UuidMother(BaseMother[UUID]):
 
         Raises:
             TypeError: If the provided `value` is not a UUID.
-            TypeError: If the provided `exclude_versions` is not a set.
+            TypeError: If the provided `exclude_versions` is not a set of integers.
             ValueError: If the provided `exclude_versions` is not a subset of {1, 3, 4, 5, 6, 7, 8}.
 
         Returns:
@@ -70,20 +79,18 @@ class UuidMother(BaseMother[UUID]):
         ```
         """
         if value is not None:
-            if not isinstance(value, UUID):
-                raise TypeError('UuidMother value must be a UUID.')
+            UuidValueObject(value=value, title=cls.__name__)
 
             return value
 
         if exclude_versions is None:
             exclude_versions = set()
 
-        if type(exclude_versions) is not set:
-            raise TypeError('UuidMother exclude_versions must be a set.')
+        _ExcludeVersionsValueObject(value=exclude_versions, title=cls.__name__, parameter='exclude_versions')
 
         all_versions = {1, 3, 4, 5, 6, 7, 8}
         if not exclude_versions.issubset(all_versions):
-            raise ValueError(f'UuidMother exclude_versions must be a subset of {all_versions}.')
+            raise ValueError(f'{cls.__name__} exclude_versions <<<{exclude_versions}>>> must be a subset of <<<{all_versions}>>>.')  # noqa: E501  # fmt: skip
 
         uuid_generators = {
             1: UuidV1Mother.create,

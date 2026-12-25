@@ -12,6 +12,8 @@ else:
 
 from uuid import UUID, uuid4
 
+from value_object_pattern.usables.identifiers import UuidV4ValueObject
+
 from object_mother_pattern.models import BaseMother
 
 
@@ -41,7 +43,7 @@ class UuidV4Mother(BaseMother[UUID]):
 
         Raises:
             TypeError: If the provided `value` is not a UUID.
-            TypeError: If the provided `value` is not a UUID4.
+            ValueError: If the provided `value` is not a UUID4.
 
         Returns:
             UUID: A random UUID4 (random) value.
@@ -56,11 +58,7 @@ class UuidV4Mother(BaseMother[UUID]):
         ```
         """
         if value is not None:
-            if not isinstance(value, UUID):
-                raise TypeError('UuidV4Mother value must be a UUID.')
-
-            if value.version != 4:
-                raise TypeError('UuidV4Mother value must be a UUID4.')
+            UuidV4ValueObject(value=value, title=cls.__name__)
 
             return value
 

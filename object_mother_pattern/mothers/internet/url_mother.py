@@ -14,6 +14,9 @@ from random import choice
 from re import Pattern, compile as re_compile
 from typing import Final
 
+from value_object_pattern.usables import StringValueObject
+from value_object_pattern.usables.internet import UrlValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringMother
 
@@ -40,6 +43,7 @@ class UrlMother(BaseMother[str]):
     ```
     """
 
+    _HOST_TYPES: Final[tuple[str, ...]] = ('domain', 'ip', 'ipv4', 'ipv6')
     _SCHEME_REGEX: Final[Pattern[str]] = re_compile(pattern=r'^[a-zA-Z][a-zA-Z0-9+\-.]+$')
     _SCHEMES: Final[tuple[str, ...]] = ('http', 'https', 'ftp', 'sftp', 'git+ssh', 'webdav', 's3')
 
@@ -59,6 +63,7 @@ class UrlMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
             TypeError: If `host_type` is not a string.
             ValueError: If `host_type` is not one of `domain`, `ip`, `ipv4`, or `ipv6`.
 
@@ -75,8 +80,7 @@ class UrlMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('UrlMother value must be a string.')
+            UrlValueObject(value=value, title=cls.__name__)
 
             return value
 
@@ -110,14 +114,13 @@ class UrlMother(BaseMother[str]):
         # >>> s3://bucket.example/files/index?version=v1&format=json#metadata
         ```
         """
-        if type(scheme) is not str:
-            raise TypeError('UrlMother scheme must be a string.')
+        StringValueObject(value=scheme, title=cls.__name__, parameter='scheme')
 
         if cls._SCHEME_REGEX.fullmatch(string=scheme) is None:
-            raise ValueError('UrlMother scheme must start with a letter and contain only letters, digits, +, -, or .')
+            raise ValueError(f'{cls.__name__} scheme <<<{scheme}>>> must start with a letter and contain only letters, digits, +, -, or .')  # noqa: E501  # fmt: skip
 
-        if host_type is not None and type(host_type) is not str:
-            raise TypeError('UrlMother host_type must be a string.')
+        if host_type is not None:
+            StringValueObject(value=host_type, title=cls.__name__, parameter='host_type')
 
         if host_type is None:
             host = choice(  # noqa: S311
@@ -141,7 +144,7 @@ class UrlMother(BaseMother[str]):
             host = Ipv6AddressMother.create()
 
         else:
-            raise ValueError('UrlMother host_type must be one of domain, ip, ipv4, or ipv6.')
+            raise ValueError(f'{cls.__name__} host_type <<<{host_type}>>> must be one of <<<{list(cls._HOST_TYPES)}>>>.')  # noqa: E501  # fmt: skip
 
         if ':' in host:
             host = f'[{host}]'

@@ -12,6 +12,8 @@ else:
 
 from random import choice
 
+from value_object_pattern.usables.internet import AwsCloudRegionValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
@@ -47,6 +49,7 @@ class AwsCloudRegionMother(BaseMother[str]):
 
         Raises:
             TypeError: If the provided `value` is not a string.
+            ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: A randomly AWS cloud region value.
@@ -61,8 +64,7 @@ class AwsCloudRegionMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('AwsCloudRegionMother value must be a string.')
+            AwsCloudRegionValueObject(value=value, title=cls.__name__)
 
             return value
 

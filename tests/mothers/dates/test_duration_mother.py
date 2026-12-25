@@ -1,4 +1,5 @@
 from datetime import timedelta
+from re import escape
 
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.dates import (
@@ -47,8 +48,8 @@ def test_duration_mother_positive_method_boundary() -> None:
 def test_duration_mother_positive_method_invalid_max() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DurationMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern='DurationMother min <<<0:00:00.000001>>> must be lower than or equal to max <<<0:00:00>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DurationMother.positive(max=timedelta(0))
 
 
@@ -68,8 +69,8 @@ def test_duration_mother_positive_or_zero_method_boundary() -> None:
 def test_duration_mother_positive_or_zero_method_invalid_max() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DurationMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern='DurationMother min <<<0:00:00>>> must be lower than or equal to max <<<-1 day, 23:59:59.999999>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DurationMother.positive_or_zero(max=-timedelta.resolution)
 
 
@@ -89,8 +90,8 @@ def test_duration_mother_negative_method_boundary() -> None:
 def test_duration_mother_negative_method_invalid_min() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DurationMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern='DurationMother min <<<0:00:00>>> must be lower than or equal to max <<<-1 day, 23:59:59.999999>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DurationMother.negative(min=timedelta(0))
 
 
@@ -110,36 +111,43 @@ def test_duration_mother_negative_or_zero_method_boundary() -> None:
 def test_duration_mother_negative_or_zero_method_invalid_min() -> None:
     with assert_raises(
         expected_exception=ValueError,
-        match='DurationMother min value must be less than or equal to max value.',
-    ):
+        match=escape(pattern='DurationMother min <<<0:00:00.000001>>> must be lower than or equal to max <<<0:00:00>>>.'),  # noqa: E501
+    ):  # fmt: skip
         DurationMother.negative_or_zero(min=timedelta.resolution)
 
 
 @mark.unit_testing
 def test_duration_mother_create_method_invalid_min_type() -> None:
+    min_value = DurationMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DurationMother min value must be a timedelta.',
-    ):
-        DurationMother.create(min=DurationMother.invalid_type())
+        match=escape(pattern=f'DurationMother min <<<{min_value}>>> must be a timedelta. Got <<<{type(min_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DurationMother.create(min=min_value)
 
 
 @mark.unit_testing
 def test_duration_mother_create_method_invalid_max_type() -> None:
+    max_value = DurationMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DurationMother max value must be a timedelta.',
-    ):
-        DurationMother.create(max=DurationMother.invalid_type())
+        match=escape(pattern=f'DurationMother max <<<{max_value}>>> must be a timedelta. Got <<<{type(max_value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DurationMother.create(max=max_value)
 
 
 @mark.unit_testing
 def test_duration_mother_create_method_min_greater_than_max() -> None:
+    min_value = timedelta(days=2)
+    max_value = timedelta(days=1)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='DurationMother min value must be less than or equal to max value.',
-    ):
-        DurationMother.create(min=timedelta(days=2), max=timedelta(days=1))
+        match=escape(pattern=f'DurationMother min <<<{min_value}>>> must be lower than or equal to max <<<{max_value}>>>.'),  # noqa: E501
+    ):  # fmt: skip
+        DurationMother.create(min=min_value, max=max_value)
 
 
 @mark.unit_testing
@@ -151,8 +159,10 @@ def test_duration_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_duration_mother_create_method_invalid_value_type() -> None:
+    value = DurationMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='DurationMother value must be a timedelta.',
-    ):
-        DurationMother.create(value=DurationMother.invalid_type())
+        match=escape(pattern=f'DurationMother value <<<{value}>>> must be a timedelta. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        DurationMother.create(value=value)

@@ -14,8 +14,12 @@ from enum import StrEnum, unique
 from random import choice
 from typing import assert_never
 
+from value_object_pattern import EnumerationValueObject
+from value_object_pattern.usables.internet import MacAddressValueObject
+
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
+from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -35,6 +39,12 @@ class MacAddressFormat(StrEnum):
     SPACE = 'space'
     NULL = 'null'
     BROADCAST = 'broadcast'
+
+
+class _MacAddressFormatValueObject(EnumerationValueObject[MacAddressFormat]):
+    """
+    Ensure the provided value is a `MacAddressFormat` or the string value of one.
+    """
 
 
 class MacAddressMother(BaseMother[str]):
@@ -64,8 +74,8 @@ class MacAddressMother(BaseMother[str]):
         cls,
         *,
         value: str | None = None,
-        mac_format: MacAddressFormat | None = None,
-        string_case: StringCase | None = None,
+        mac_format: MacAddressFormat | str | None = None,
+        string_case: StringCase | str | None = None,
     ) -> str:
         """
         Create a random MAC address value with a random format and random case (lowercase, uppercase, mixed). If a
@@ -73,13 +83,15 @@ class MacAddressMother(BaseMother[str]):
 
         Args:
             value (str | None, optional): A specific MAC address value to return. Defaults to None.
-            mac_format (MacAddressFormat | None, optional): A specific MAC address format to use. Defaults to None.
-            string_case (StringCase | None, optional): A specific MAC address case to use. Defaults to None.
+            mac_format (MacAddressFormat | str | None, optional): A specific MAC address format to use. Defaults to
+            None.
+            string_case (StringCase | str | None, optional): A specific MAC address case to use. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not a string.
-            ValueError: If the provided `mac_format` is not a valid MAC address format.
-            ValueError: If the provided `string_case` is not a valid StringCase.
+            ValueError: If the provided `value` does not have a valid format.
+            TypeError: If the provided `mac_format` is not a MacAddressFormat or its string value.
+            TypeError: If the provided `string_case` is not a StringCase or its string value.
 
         Returns:
             str: A randomly generated MAC address value.
@@ -94,22 +106,19 @@ class MacAddressMother(BaseMother[str]):
         ```
         """
         if value is not None:
-            if type(value) is not str:
-                raise TypeError('MacAddressMother value must be a string.')
+            MacAddressValueObject(value=value, title=cls.__name__)
 
             return value
 
         if mac_format is None:
             mac_format = MacAddressFormat(value=choice(seq=tuple(MacAddressFormat)))  # noqa: S311
 
-        if type(mac_format) is not MacAddressFormat:
-            raise ValueError('MacAddressMother mac_format must be a MacAddressFormat.')
+        mac_format = _MacAddressFormatValueObject(value=mac_format, title=cls.__name__, parameter='mac_format').value
 
         if string_case is None:
             string_case = StringCase(value=choice(seq=tuple(StringCase)))  # noqa: S311
 
-        if type(string_case) is not StringCase:
-            raise ValueError('MacAddressMother string_case must be a StringCase.')
+        string_case = StringCaseValueObject(value=string_case, title=cls.__name__, parameter='string_case').value
 
         match mac_format:
             case MacAddressFormat.RAW:

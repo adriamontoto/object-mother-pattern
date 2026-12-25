@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 
 from object_mother_pattern.mothers import BooleanMother, IntegerMother, StringMother
@@ -25,11 +27,13 @@ def test_password_mother_create_method_with_value() -> None:
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_value_type() -> None:
+    value = PasswordMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother value must be a string.',
-    ):
-        PasswordMother.create(value=PasswordMother.invalid_type())
+        match=escape(pattern=f'PasswordMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(value=value)
 
 
 @mark.unit_testing
@@ -61,8 +65,8 @@ def test_password_mother_create_method_sample_size_greater_than_sequence_length(
 
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother sample_size must be less than or equal to the length of the sequence.',
-    ):
+        match=escape(pattern=f'PasswordMother sample_size <<<{lowercase_count}>>> must be lower than or equal to the sequence length <<<{len(ALPHABET_LOWERCASE_BASIC)}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         PasswordMother.create(
             lowercase_count=lowercase_count,
             lowercase_alphabet=ALPHABET_LOWERCASE_BASIC,
@@ -94,146 +98,178 @@ def test_password_mother_create_method_sample_size_greater_than_sequence_length_
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_lowercase_count_type() -> None:
+    lowercase_count = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother lowercase_count value must be an integer.',
-    ):
-        PasswordMother.create(lowercase_count=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother lowercase_count <<<{lowercase_count}>>> must be an integer. Got <<<{type(lowercase_count).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(lowercase_count=lowercase_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_uppercase_count_type() -> None:
+    uppercase_count = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother uppercase_count value must be an integer.',
-    ):
-        PasswordMother.create(uppercase_count=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother uppercase_count <<<{uppercase_count}>>> must be an integer. Got <<<{type(uppercase_count).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(uppercase_count=uppercase_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_digits_count_type() -> None:
+    digits_count = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother digits_count value must be an integer.',
-    ):
-        PasswordMother.create(digits_count=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother digits_count <<<{digits_count}>>> must be an integer. Got <<<{type(digits_count).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(digits_count=digits_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_special_characters_count_type() -> None:
+    special_characters_count = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother special_characters_count value must be an integer.',
-    ):
-        PasswordMother.create(special_characters_count=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother special_characters_count <<<{special_characters_count}>>> must be an integer. Got <<<{type(special_characters_count).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(special_characters_count=special_characters_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_super_special_characters_count_type() -> None:
+    super_special_characters_count = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother super_special_characters_count value must be an integer.',
-    ):
-        PasswordMother.create(super_special_characters_count=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother super_special_characters_count <<<{super_special_characters_count}>>> must be an integer. Got <<<{type(super_special_characters_count).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(super_special_characters_count=super_special_characters_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_lowercase_alphabet_type() -> None:
+    lowercase_alphabet = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother lowercase_alphabet value must be a string.',
-    ):
-        PasswordMother.create(lowercase_alphabet=StringMother.invalid_type())
+        match=escape(pattern=f'PasswordMother lowercase_alphabet <<<{lowercase_alphabet}>>> must be a string. Got <<<{type(lowercase_alphabet).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(lowercase_alphabet=lowercase_alphabet)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_uppercase_alphabet_type() -> None:
+    uppercase_alphabet = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother uppercase_alphabet value must be a string.',
-    ):
-        PasswordMother.create(uppercase_alphabet=StringMother.invalid_type())
+        match=escape(pattern=f'PasswordMother uppercase_alphabet <<<{uppercase_alphabet}>>> must be a string. Got <<<{type(uppercase_alphabet).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(uppercase_alphabet=uppercase_alphabet)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_digits_alphabet_type() -> None:
+    digits_alphabet = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother digits_alphabet value must be a string.',
-    ):
-        PasswordMother.create(digits_alphabet=StringMother.invalid_type())
+        match=escape(pattern=f'PasswordMother digits_alphabet <<<{digits_alphabet}>>> must be a string. Got <<<{type(digits_alphabet).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(digits_alphabet=digits_alphabet)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_special_characters_alphabet_type() -> None:
+    special_characters_alphabet = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother special_characters_alphabet value must be a string.',
-    ):
-        PasswordMother.create(special_characters_alphabet=StringMother.invalid_type())
+        match=escape(pattern=f'PasswordMother special_characters_alphabet <<<{special_characters_alphabet}>>> must be a string. Got <<<{type(special_characters_alphabet).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(special_characters_alphabet=special_characters_alphabet)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_super_special_characters_alphabet_type() -> None:
+    super_special_characters_alphabet = StringMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother super_special_characters_alphabet value must be a string.',
-    ):
-        PasswordMother.create(super_special_characters_alphabet=StringMother.invalid_type())
+        match=escape(pattern=f'PasswordMother super_special_characters_alphabet <<<{super_special_characters_alphabet}>>> must be a string. Got <<<{type(super_special_characters_alphabet).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(super_special_characters_alphabet=super_special_characters_alphabet)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_invalid_exclude_duplicates_type() -> None:
+    exclude_duplicates = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother exclude_duplicates value must be a boolean.',
-    ):
-        PasswordMother.create(exclude_duplicates=BooleanMother.invalid_type())
+        match=escape(pattern=f'PasswordMother exclude_duplicates <<<{exclude_duplicates}>>> must be a boolean. Got <<<{type(exclude_duplicates).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(exclude_duplicates=exclude_duplicates)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_negative_lowercase_count() -> None:
+    lowercase_count = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother lowercase_count value must be greater than or equal to 0.',
-    ):
-        PasswordMother.create(lowercase_count=IntegerMother.negative())
+        match=escape(pattern=f'PasswordMother lowercase_count <<<{lowercase_count}>>> must be a positive or zero integer.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(lowercase_count=lowercase_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_negative_uppercase_count() -> None:
+    uppercase_count = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother uppercase_count value must be greater than or equal to 0.',
-    ):
-        PasswordMother.create(uppercase_count=IntegerMother.negative())
+        match=escape(pattern=f'PasswordMother uppercase_count <<<{uppercase_count}>>> must be a positive or zero integer.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(uppercase_count=uppercase_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_negative_digits_count() -> None:
+    digits_count = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother digits_count value must be greater than or equal to 0.',
+        match=escape(pattern=f'PasswordMother digits_count <<<{digits_count}>>> must be a positive or zero integer.'),
     ):
-        PasswordMother.create(digits_count=IntegerMother.negative())
+        PasswordMother.create(digits_count=digits_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_negative_special_characters_count() -> None:
+    special_characters_count = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother special_characters_count value must be greater than or equal to 0.',
-    ):
-        PasswordMother.create(special_characters_count=IntegerMother.negative())
+        match=escape(pattern=f'PasswordMother special_characters_count <<<{special_characters_count}>>> must be a positive or zero integer.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(special_characters_count=special_characters_count)
 
 
 @mark.unit_testing
 def test_password_mother_create_method_negative_super_special_characters_count() -> None:
+    super_special_characters_count = IntegerMother.negative()
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother super_special_characters_count value must be greater than or equal to 0.',
-    ):
-        PasswordMother.create(super_special_characters_count=IntegerMother.negative())
+        match=escape(pattern=f'PasswordMother super_special_characters_count <<<{super_special_characters_count}>>> must be a positive or zero integer.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.create(super_special_characters_count=super_special_characters_count)
 
 
 @mark.unit_testing
@@ -259,38 +295,46 @@ def test_password_mother_random_length_method_exclude_super_special() -> None:
 
 @mark.unit_testing
 def test_password_mother_random_length_method_invalid_min_length_type() -> None:
+    min_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother min_length value must be an integer.',
-    ):
-        PasswordMother.random_length(min_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.random_length(min_length=min_length)
 
 
 @mark.unit_testing
 def test_password_mother_random_length_method_invalid_max_length_type() -> None:
+    max_length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother max_length value must be an integer.',
-    ):
-        PasswordMother.random_length(max_length=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.random_length(max_length=max_length)
 
 
 @mark.unit_testing
 def test_password_mother_random_length_method_min_length_less_than_or_equal_to_zero() -> None:
+    min_length = IntegerMother.create(max=0)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother min_length value must be greater than 0.',
+        match=escape(pattern=f'PasswordMother min_length <<<{min_length}>>> must be a positive integer.'),
     ):
-        PasswordMother.random_length(min_length=IntegerMother.create(max=0))
+        PasswordMother.random_length(min_length=min_length)
 
 
 @mark.unit_testing
 def test_password_mother_random_length_method_max_length_less_than_or_equal_to_zero() -> None:
+    max_length = IntegerMother.create(max=0)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother max_length value must be greater than 0.',
+        match=escape(pattern=f'PasswordMother max_length <<<{max_length}>>> must be a positive integer.'),
     ):
-        PasswordMother.random_length(max_length=IntegerMother.create(max=0))
+        PasswordMother.random_length(max_length=max_length)
 
 
 @mark.unit_testing
@@ -300,27 +344,31 @@ def test_password_mother_random_length_method_min_length_greater_than_max_length
 
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother min_length value must be less than or equal to max_length.',
-    ):
+        match=escape(pattern=f'PasswordMother min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.'),  # noqa: E501
+    ):  # fmt: skip
         PasswordMother.random_length(min_length=min_length, max_length=max_length)
 
 
 @mark.unit_testing
 def test_password_mother_random_length_method_invalid_exclude_duplicates_type() -> None:
+    exclude_duplicates = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother exclude_duplicates value must be a boolean.',
-    ):
-        PasswordMother.random_length(exclude_duplicates=BooleanMother.invalid_type())
+        match=escape(pattern=f'PasswordMother exclude_duplicates <<<{exclude_duplicates}>>> must be a boolean. Got <<<{type(exclude_duplicates).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.random_length(exclude_duplicates=exclude_duplicates)
 
 
 @mark.unit_testing
 def test_password_mother_random_length_method_invalid_exclude_super_special_type() -> None:
+    exclude_super_special = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother exclude_super_special value must be a boolean.',
-    ):
-        PasswordMother.random_length(exclude_super_special=BooleanMother.invalid_type())
+        match=escape(pattern=f'PasswordMother exclude_super_special <<<{exclude_super_special}>>> must be a boolean. Got <<<{type(exclude_super_special).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.random_length(exclude_super_special=exclude_super_special)
 
 
 @mark.unit_testing
@@ -334,38 +382,46 @@ def test_password_mother_of_length_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_password_mother_of_length_method_invalid_length_type() -> None:
+    length = IntegerMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother length value must be an integer.',
-    ):
-        PasswordMother.of_length(length=IntegerMother.invalid_type())
+        match=escape(pattern=f'PasswordMother length <<<{length}>>> must be an integer. Got <<<{type(length).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.of_length(length=length)
 
 
 @mark.unit_testing
 def test_password_mother_of_length_method_invalid_exclude_super_special_type() -> None:
+    exclude_super_special = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother exclude_super_special value must be a boolean.',
-    ):
-        PasswordMother.of_length(length=IntegerMother.positive(), exclude_super_special=BooleanMother.invalid_type())
+        match=escape(pattern=f'PasswordMother exclude_super_special <<<{exclude_super_special}>>> must be a boolean. Got <<<{type(exclude_super_special).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.of_length(length=IntegerMother.positive(), exclude_super_special=exclude_super_special)
 
 
 @mark.unit_testing
 def test_password_mother_of_length_method_invalid_exclude_duplicates_type() -> None:
+    exclude_duplicates = BooleanMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='PasswordMother exclude_duplicates value must be a boolean.',
-    ):
-        PasswordMother.of_length(length=IntegerMother.positive(), exclude_duplicates=BooleanMother.invalid_type())
+        match=escape(pattern=f'PasswordMother exclude_duplicates <<<{exclude_duplicates}>>> must be a boolean. Got <<<{type(exclude_duplicates).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        PasswordMother.of_length(length=IntegerMother.positive(), exclude_duplicates=exclude_duplicates)
 
 
 @mark.unit_testing
 def test_password_mother_of_length_method_length_less_than_or_equal_to_zero() -> None:
+    length = IntegerMother.create(max=0)
+
     with assert_raises(
         expected_exception=ValueError,
-        match='PasswordMother length value must be greater than 0.',
+        match=escape(pattern=f'PasswordMother length <<<{length}>>> must be a positive integer.'),
     ):
-        PasswordMother.of_length(length=IntegerMother.create(max=0))
+        PasswordMother.of_length(length=length)
 
 
 @mark.unit_testing

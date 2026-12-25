@@ -1,3 +1,5 @@
+from re import escape
+
 from pytest import mark, raises as assert_raises
 from value_object_pattern.usables.internet import MediaTypeValueObject
 
@@ -37,11 +39,24 @@ def test_media_type_mother_create_method_value() -> None:
 
 @mark.unit_testing
 def test_media_type_mother_create_method_invalid_value_type() -> None:
+    value = MediaTypeMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='MediaTypeMother value must be a string.',
+        match=escape(pattern=f'MediaTypeMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        MediaTypeMother.create(value=value)
+
+
+@mark.unit_testing
+def test_media_type_mother_create_method_invalid_value_format() -> None:
+    value = MediaTypeMother.invalid_value()
+
+    with assert_raises(
+        expected_exception=ValueError,
+        match=escape(pattern=f'MediaTypeMother value <<<{value}>>> is not a valid HTTP media type.'),
     ):
-        MediaTypeMother.create(value=MediaTypeMother.invalid_type())
+        MediaTypeMother.create(value=value)
 
 
 @mark.unit_testing

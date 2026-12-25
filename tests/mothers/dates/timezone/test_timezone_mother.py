@@ -1,4 +1,5 @@
 from datetime import tzinfo
+from re import escape
 from zoneinfo import ZoneInfo, available_timezones
 
 from pytest import mark, raises as assert_raises
@@ -28,8 +29,10 @@ def test_timezone_mother_invalid_type_method() -> None:
 
 @mark.unit_testing
 def test_timezone_mother_create_method_invalid_value_type() -> None:
+    value = TimezoneMother.invalid_type()
+
     with assert_raises(
         expected_exception=TypeError,
-        match='TimezoneMother value must be a tzinfo.',
-    ):
-        TimezoneMother.create(value=TimezoneMother.invalid_type())
+        match=escape(pattern=f'TimezoneMother value <<<{value}>>> must be a timezone. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
+    ):  # fmt: skip
+        TimezoneMother.create(value=value)

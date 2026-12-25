@@ -11,7 +11,7 @@ else:
 
 
 from random import choice
-from typing import Iterable
+from typing import Iterable, assert_never
 
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
@@ -56,6 +56,7 @@ class CreditCardMother(BaseMother[str]):
         if value is not None:
             if type(value) is not str:
                 raise TypeError('CreditCardMother value must be a string.')
+
             return value
 
         available = cls._filtered_brands(exclude)
@@ -89,17 +90,20 @@ class CreditCardMother(BaseMother[str]):
         remaining = tuple(brand for brand in brands if brand not in excluded)
         if not remaining:
             raise ValueError('CreditCardMother cannot exclude all brands.')
+
         return remaining
 
     @staticmethod
     def _coerce_brand(value: CreditCardBrand | str) -> CreditCardBrand:
         if isinstance(value, CreditCardBrand):
             return value
+
         if type(value) is not str:
             raise TypeError('CreditCardMother brand must be a CreditCardBrand or string.')
 
         try:
             return CreditCardBrand(value.lower())
+
         except ValueError as exc:
             raise ValueError(f'CreditCardMother brand must be one of {[b.value for b in CreditCardBrand]}.') from exc
 
@@ -108,10 +112,15 @@ class CreditCardMother(BaseMother[str]):
         match brand:
             case CreditCardBrand.VISA:
                 return VisaCreditCardMother
+
             case CreditCardBrand.MASTERCARD:
                 return MastercardCreditCardMother
+
             case CreditCardBrand.AMEX:
                 return AmexCreditCardMother
+
             case CreditCardBrand.DISCOVER:
                 return DiscoverCreditCardMother
-        # pragma: no cover
+
+            case _:
+                assert_never(brand)

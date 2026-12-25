@@ -131,6 +131,15 @@ class VehiclePlateMother(BaseMother[str]):
 
         Returns:
             str: Invalid Spanish vehicle plate string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.countries.spain import VehiclePlateMother
+
+        value = VehiclePlateMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 

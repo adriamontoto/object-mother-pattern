@@ -176,6 +176,15 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             Any: Invalid type.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        value = FloatMother.invalid_type(remove_types=(str,))
+        print(type(value) in (int, float, str))
+        # >>> False
+        ```
         """
         remove_types = set() if remove_types is None else set(remove_types)
         remove_types.add(int)
@@ -202,6 +211,15 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             float: A randomly generated positive float value.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        number = FloatMother.positive(max=10.0, decimals=2)
+        print(number)
+        # >>> 0.4
+        ```
         """
         PositiveNumberValueObject(value=max, title=cls.__name__, parameter='max')
         cls._ensure_decimals(decimals=decimals)
@@ -228,13 +246,22 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             float: A randomly generated positive float value.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        number = FloatMother.positive_or_zero(max=10.0, decimals=2)
+        print(number)
+        # >>> 0.02
+        ```
         """
         return cls.create(min=0.0, max=max, decimals=decimals)
 
     @classmethod
     def negative(cls, *, min: int | float = -1.0, decimals: int | None = None) -> float:
         """
-        Create a random negative float with a lower bound of `min`, from `min` to -`step` (both included).
+        Create a random negative float with a lower bound of `min`, greater than or equal to `min` and less than 0.
 
         Args:
             min (int | float, optional): Lower bound for the negative float. Must be < 0. Defaults to -1.0.
@@ -251,6 +278,15 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             float: A randomly generated negative float value.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        number = FloatMother.negative(min=-10.0, decimals=2)
+        print(number)
+        # >>> -1.55
+        ```
         """
         NumberValueObject(value=min, title=cls.__name__, parameter='min')
 
@@ -267,7 +303,7 @@ class FloatMother(BaseMother[float]):
         Create a random negative float (including 0) with a lower bound of `min`, from `min` to 0 (both included).
 
         Args:
-            min (int | float, optional): Lower bound for the negative float. Must be < 0. Defaults to -1.0.
+            min (int | float, optional): Lower bound for the negative float. Must be <= 0. Defaults to -1.0.
             decimals (int | None, optional): Number of decimal places for the float. Must be >= 0 and <= 10. Defaults
             to None, which will generate a random number of decimals between 0 and 10.
 
@@ -281,6 +317,15 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             float: A randomly generated negative float value.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        number = FloatMother.negative_or_zero(min=-10.0, decimals=2)
+        print(number)
+        # >>> -2.94
+        ```
         """
         return cls.create(min=min, max=0.0, decimals=decimals)
 
@@ -316,6 +361,15 @@ class FloatMother(BaseMother[float]):
 
         Returns:
             float: A randomly generated float value out of the provided range.
+
+        Example:
+        ```python
+        from object_mother_pattern import FloatMother
+
+        number = FloatMother.out_of_range(min=0.0, max=10.0, decimals=2)
+        print(number)
+        # >>> -0.21
+        ```
         """
         NumberValueObject(value=min, title=cls.__name__, parameter='min')
 

@@ -125,5 +125,14 @@ class UserAgentMother(BaseMother[str]):
 
         Returns:
             str: Invalid user agent string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import UserAgentMother
+
+        value = UserAgentMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

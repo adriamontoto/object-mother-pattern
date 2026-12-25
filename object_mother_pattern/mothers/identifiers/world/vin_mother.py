@@ -95,6 +95,15 @@ class VinMother(BaseMother[str]):
 
         Returns:
             str: Invalid Vehicle Identification Number string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import VinMother
+
+        value = VinMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 

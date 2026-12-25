@@ -40,7 +40,7 @@ class HttpHttpsUrlMother(BaseMother[str]):
         """
         Create a random HTTP or HTTPS URL value.
 
-        If a specific HTTP or HTTPS URL value is provided via `value`, it is returned after type validation. Otherwise,
+        If a specific HTTP or HTTPS URL value is provided via `value`, it is returned after validation. Otherwise,
         a random URL with either the `http` or `https` scheme is generated.
 
         Args:
@@ -80,5 +80,14 @@ class HttpHttpsUrlMother(BaseMother[str]):
 
         Returns:
             str: Invalid HTTP or HTTPS URL string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import HttpHttpsUrlMother
+
+        value = HttpHttpsUrlMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -273,5 +273,14 @@ class KeyMother(BaseMother[str]):
 
         Returns:
             str: Invalid key string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import KeyMother
+
+        value = KeyMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

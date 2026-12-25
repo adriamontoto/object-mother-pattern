@@ -184,5 +184,14 @@ class SlugMother(BaseMother[str]):
 
         Returns:
             str: Invalid slug string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import SlugMother
+
+        value = SlugMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -95,5 +95,14 @@ class PassportMother(BaseMother[str]):
 
         Returns:
             str: Invalid Spanish passport string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.countries.spain import PassportMother
+
+        value = PassportMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

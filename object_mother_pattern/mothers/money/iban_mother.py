@@ -27,8 +27,17 @@ class IbanMother(BaseMother[str]):
 
     Generated values use one of the supported country lengths and compute the IBAN check digits with the mod-97
     algorithm. Spanish values also carry valid national control digits. Passing `value` returns the explicit value after
-    type validation, which is useful when a test needs a stable fixture. Passing `country_code` restricts generated
+    validation, which is useful when a test needs a stable fixture. Passing `country_code` restricts generated
     values to that country.
+
+    Example:
+    ```python
+    from object_mother_pattern import IbanMother
+
+    iban = IbanMother.create(country_code='ES')
+    print(iban)
+    # >>> ES4409536358191043623485
+    ```
     """
 
     _COUNTRY_LENGTHS: ClassVar[dict[str, int]] = {
@@ -90,17 +99,27 @@ class IbanMother(BaseMother[str]):
         Create a random IBAN or return the provided value.
 
         Args:
-            value (str | None): Explicit IBAN value to validate and return.
-            country_code (str | None): Optional supported country code for generated IBANs.
+            value (str | None, optional): Specific IBAN value to return. Defaults to None.
+            country_code (str | None, optional): Supported country code of the generated IBAN. Defaults to None (random
+            country).
 
         Raises:
-            TypeError: If `value` is not a string.
+            TypeError: If the provided `value` is not a string.
             ValueError: If the provided `value` does not have a valid format.
             TypeError: If `country_code` is not a string.
             ValueError: If `country_code` is not supported.
 
         Returns:
             str: Explicit or generated IBAN value.
+
+        Example:
+        ```python
+        from object_mother_pattern import IbanMother
+
+        iban = IbanMother.create(country_code='ES')
+        print(iban)
+        # >>> ES2200904753290187778028
+        ```
         """
         if value is not None:
             IbanValueObject(value=value, title=cls.__name__)
@@ -126,6 +145,15 @@ class IbanMother(BaseMother[str]):
 
         Returns:
             str: Invalid IBAN-shaped value.
+
+        Example:
+        ```python
+        from object_mother_pattern import IbanMother
+
+        value = IbanMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 

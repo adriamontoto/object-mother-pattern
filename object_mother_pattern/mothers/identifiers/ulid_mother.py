@@ -84,6 +84,15 @@ class UlidMother(BaseMother[str]):
 
         Returns:
             str: Invalid ULID string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers import UlidMother
+
+        value = UlidMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 

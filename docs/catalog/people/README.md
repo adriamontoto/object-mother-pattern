@@ -18,6 +18,14 @@ from object_mother_pattern.mothers.people import FullNameMother, PasswordMother,
 | `PasswordMother` | Password-shaped strings for validation tests. |
 | `TextMother` | Longer text snippets. |
 
+## Helpers
+
+| Mother | Helpers |
+| --- | --- |
+| `FullNameMother`, `UsernameMother` | `create()`, `of_length()`, `invalid_value()` |
+| `PasswordMother` | `create()`, `random_length()`, `of_length()`, `invalid_value()` |
+| `TextMother` | `create()`, `empty()`, `of_length()`, `invalid_value()` |
+
 ## Guidance
 
 - Generated names and usernames are fixtures, not identities.

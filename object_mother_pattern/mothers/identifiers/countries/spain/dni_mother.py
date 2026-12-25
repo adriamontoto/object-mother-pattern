@@ -104,5 +104,14 @@ class DniMother(BaseMother[str]):
 
         Returns:
             str: Invalid DNI string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.countries.spain import DniMother
+
+        value = DniMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

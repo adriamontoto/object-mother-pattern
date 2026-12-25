@@ -1,10 +1,8 @@
 # API Catalog
 
-This catalog reflects the current repository API. If working in another project, check the installed
-`object-mother-pattern` version before using newer mothers.
+This catalog reflects the current repository API. If working in another project, check the installed `object-mother-pattern` version before using newer mothers.
 
-Most concrete mothers inherit `BaseMother.invalid_type(*, remove_types: Iterable[type[Any]] | None = None) -> Any`.
-The method tables below list category-specific public helpers and constructors.
+Most concrete mothers inherit `BaseMother.invalid_type(*, remove_types: Iterable[type[Any]] | None = None) -> Any`. The method tables below list category-specific public helpers and constructors.
 
 ## Top-Level Imports
 
@@ -153,9 +151,7 @@ from object_mother_pattern.mothers.dates import (
 
 ### DateMother
 
-Date and datetime ranges use calendar-year offsets. Leap days clamp to February 28 in a non-leap target year;
-datetime boundaries are normalized to UTC. Use explicit bounds when exact dates matter.
-Faker 36.1 or newer is required so older Faker releases cannot reintroduce `python-dateutil` transitively.
+Date and datetime ranges use calendar-year offsets. Leap days clamp to February 28 in a non-leap target year; datetime boundaries are normalized to UTC. Use explicit bounds when exact dates matter. Faker 36.1 or newer is required so older Faker releases cannot reintroduce `python-dateutil` transitively.
 
 - `create(*, value: date | None = None, start_date: date | None = None, end_date: date | None = None) -> date`
 - `out_of_range(*, start_date: date | None = None, end_date: date | None = None, range: int = 100) -> date`
@@ -366,8 +362,7 @@ Aggregate mother:
 
 Plates have no separators and use a random case unless `string_case` is given.
 
-`VehiclePlateType` is the supported plate-type enum. Use the specific mothers when the plate type matters; otherwise use
-`VehiclePlateMother`.
+`VehiclePlateType` is the supported plate-type enum. Use the specific mothers when the plate type matters; otherwise use `VehiclePlateMother`.
 
 Specific plate-family mothers:
 
@@ -692,8 +687,7 @@ Spanish IBANs also have valid national control digits.
 - `DiscoverCreditCardMother.create(*, value: str | None = None) -> str`
 - `DiscoverCreditCardMother.invalid_value() -> str`
 
-`CreditCardBrand` is the supported-brand enum. Use brand-specific mothers when the brand matters; otherwise use
-`CreditCardMother`.
+`CreditCardBrand` is the supported-brand enum. Use brand-specific mothers when the brand matters; otherwise use `CreditCardMother`.
 
 ### Cryptocurrency
 

@@ -122,5 +122,14 @@ class MediaTypeMother(BaseMother[str]):
 
         Returns:
             str: Invalid media type string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import MediaTypeMother
+
+        value = MediaTypeMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

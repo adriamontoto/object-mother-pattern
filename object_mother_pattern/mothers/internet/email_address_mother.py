@@ -81,6 +81,15 @@ class EmailAddressMother(BaseMother[str]):
 
         Returns:
             str: A randomly generated email address value with the provided constraints.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import EmailAddressMother
+
+        email = EmailAddressMother.create()
+        print(email)
+        # >>> TAPIAERICA.TRACIEENGLISH.MODONNELL@VALI9ITY.DEMOCRAT
+        ```
         """
         if value is not None:
             EmailAddressValueObject(value=value, title=cls.__name__)
@@ -237,6 +246,15 @@ class EmailAddressMother(BaseMother[str]):
 
         Returns:
             str: Generated email address with exactly `length` characters.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import EmailAddressMother
+
+        email = EmailAddressMother.of_length(length=20)
+        print(email)
+        # >>> LBE@C--2ST1-A.C.S.BW
+        ```
         """
         return cls.create(min_length=length, max_length=length)
 
@@ -249,6 +267,15 @@ class EmailAddressMother(BaseMother[str]):
 
         Returns:
             str: RFC-length-compatible email address value.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import EmailAddressMother
+
+        email = EmailAddressMother.rfc_create()
+        print(email)
+        # >>> ann56.ricehectorb@u.eden.sir.kpmg
+        ```
         """
         for _ in range(1000):
             try:
@@ -278,5 +305,14 @@ class EmailAddressMother(BaseMother[str]):
 
         Returns:
             str: Invalid email-address value.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import EmailAddressMother
+
+        value = EmailAddressMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

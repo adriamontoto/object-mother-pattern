@@ -1392,5 +1392,14 @@ class HttpStatusCodeMother(BaseMother[int]):
 
         Returns:
             int: An integer outside the inclusive `100` through `599` HTTP status code range.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import HttpStatusCodeMother
+
+        value = HttpStatusCodeMother.invalid_value()
+        print(value)
+        # >>> 621
+        ```
         """
         return IntegerMother.out_of_range(min=cls._MIN_STATUS_CODE, max=cls._MAX_STATUS_CODE)

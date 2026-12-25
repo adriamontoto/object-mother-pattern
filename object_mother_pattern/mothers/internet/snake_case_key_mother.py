@@ -113,5 +113,14 @@ class SnakeCaseKeyMother(BaseMother[str]):
 
         Returns:
             str: Invalid snake_case dotted key string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import SnakeCaseKeyMother
+
+        value = SnakeCaseKeyMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -1,7 +1,6 @@
 # Object Mother Pattern Documentation
 
-Object Mother Pattern provides reusable, typed generators for test data. The package is organized around small mother
-classes that can either validate an explicit value or generate a value that satisfies a domain-specific shape.
+Object Mother Pattern provides reusable, typed generators for test data. The package is organized around small mother classes that can either validate an explicit value or generate a value that satisfies a domain-specific shape.
 
 Use this page as the documentation hub:
 
@@ -10,10 +9,10 @@ Use this page as the documentation hub:
 | [Usage Guide](usage/README.md) | Imports, the `create(value=...)` convention, collection mothers, and custom mothers. |
 | [Catalog](catalog/README.md) | Feature map by mother category. |
 | [Primitive Catalog](catalog/primitives/README.md) | Scalar value generators and invalid primitive helpers. |
-| [Date Catalog](catalog/dates/README.md) | Date, datetime, timezone, range, and out-of-range mothers. |
-| [Identifier Catalog](catalog/identifiers/README.md) | UUID, world, Spanish, and vehicle-plate mothers. |
-| [Internet Catalog](catalog/internet/README.md) | URL, host, address, key, slug, and network mothers. |
-| [Money Catalog](catalog/money/README.md) | IBAN, credit-card, and cryptocurrency mothers. |
+| [Date Catalog](catalog/dates/README.md) | Date, datetime, time, duration, cron expression, and timezone mothers. |
+| [Identifier Catalog](catalog/identifiers/README.md) | UUID, ULID, world, Spanish, and vehicle-plate mothers. |
+| [Internet Catalog](catalog/internet/README.md) | URL, host, address, network, HTTP, key, slug, and metadata mothers. |
+| [Money Catalog](catalog/money/README.md) | IBAN, currency-code, credit-card, and cryptocurrency mothers. |
 | [People And Text Catalog](catalog/people/README.md) | Names, usernames, passwords, and text snippets. |
 | [Testing Guide](testing/README.md) | Patterns for valid values, invalid types, boundaries, and deterministic assertions. |
 
@@ -43,8 +42,7 @@ known_value = SomeMother.create(value=existing_value)
 wrong_type = SomeMother.invalid_type()
 ```
 
-`create(value=...)` validates and returns a provided value. Calling `create()` without `value` generates a random valid
-value. `invalid_type()` is intended for negative-path tests.
+`create(value=...)` validates and returns a provided value. Calling `create()` without `value` generates a random valid value. `invalid_type()` is intended for negative-path tests.
 
 ## Recommended Use
 

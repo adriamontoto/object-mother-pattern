@@ -168,5 +168,14 @@ class Ipv4AddressMother(BaseMother[str]):
 
         Returns:
             str: Invalid IPv4 address string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import Ipv4AddressMother
+
+        value = Ipv4AddressMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

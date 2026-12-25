@@ -46,23 +46,20 @@ Prefer a small expressive helper over repeated literals across tests.
 
 ## Invalid Helpers
 
-`BaseMother.invalid_type()` is inherited by subclasses and returns a value that is not the target type. If a mother accepts
-multiple related types, override it to exclude all accepted types.
+`BaseMother.invalid_type()` is inherited by subclasses and returns a value that is not the target type. If a mother accepts multiple related types, override it to exclude all accepted types.
 
 Add `invalid_value()` when consumers often need a wrong value with the correct Python type.
 
 ## Validation
 
-Validate arguments with `value_object_pattern` value objects. Pass `title` and `parameter` so the error names the mother
-and the argument:
+Validate arguments with `value_object_pattern` value objects. Pass `title` and `parameter` so the error names the mother and the argument:
 
 ```python
 PhoneNumberValueObject(value=value, title=cls.__name__)
 PositiveIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 ```
 
-Return the original `value`, not the value object's `.value`, because some value objects normalize it. Write a manual
-check only when no value object fits, such as a comparison between two arguments. Include the received values:
+Return the original `value`, not the value object's `.value`, because some value objects normalize it. Write a manual check only when no value object fits, such as a comparison between two arguments. Include the received values:
 
 ```python
 raise ValueError(f'{cls.__name__} min <<<{min}>>> must be lower than or equal to max <<<{max}>>>.')

@@ -188,7 +188,7 @@ class DatetimeMother(BaseMother[datetime]):
         Convert a datetime to UTC. A datetime without a timezone is taken as UTC.
 
         Args:
-            date: The datetime to convert.
+            date (datetime): The datetime to convert.
 
         Returns:
             datetime: UTC datetime.

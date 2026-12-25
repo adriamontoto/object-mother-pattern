@@ -154,5 +154,14 @@ class FullNameMother(BaseMother[str]):
 
         Returns:
             str: Invalid string full name string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.people import FullNameMother
+
+        value = FullNameMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

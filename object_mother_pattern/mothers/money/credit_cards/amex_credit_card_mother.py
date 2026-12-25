@@ -25,7 +25,16 @@ class AmexCreditCardMother(BaseMother[str]):
     Generate American Express-like card numbers for tests.
 
     Generated values use American Express prefixes and lengths, then compute a Luhn-valid number. Passing `value`
-    returns the explicit value after type validation for deterministic tests.
+    returns the explicit value after validation for deterministic tests.
+
+    Example:
+    ```python
+    from object_mother_pattern import AmexCreditCardMother
+
+    card = AmexCreditCardMother.create()
+    print(card)
+    # >>> 349666421419530
+    ```
     """
 
     _PREFIXES: tuple[str, ...] = ('34', '37')
@@ -38,14 +47,23 @@ class AmexCreditCardMother(BaseMother[str]):
         Create a random American Express card number or return the provided value.
 
         Args:
-            value (str | None): Explicit card number to validate and return.
+            value (str | None, optional): Specific card number to return. Defaults to None.
 
         Raises:
-            TypeError: If `value` is not a string.
+            TypeError: If the provided `value` is not a string.
             ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: Explicit or generated American Express-like card number.
+
+        Example:
+        ```python
+        from object_mother_pattern import AmexCreditCardMother
+
+        card = AmexCreditCardMother.create()
+        print(card)
+        # >>> 345512897519177
+        ```
         """
         if value is not None:
             AmexCreditCardValueObject(value=value, title=cls.__name__)
@@ -61,5 +79,14 @@ class AmexCreditCardMother(BaseMother[str]):
 
         Returns:
             str: Invalid card-number value.
+
+        Example:
+        ```python
+        from object_mother_pattern import AmexCreditCardMother
+
+        value = AmexCreditCardMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

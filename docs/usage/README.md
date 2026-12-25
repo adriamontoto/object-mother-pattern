@@ -1,8 +1,6 @@
 # Usage Guide
 
-Object Mother Pattern helps tests express data intent without repeating setup boilerplate. Mothers are regular Python
-classes with class methods, so they work naturally in pytest fixtures, factories, parameterized tests, and object mother
-helpers in downstream projects.
+Object Mother Pattern helps tests express data intent without repeating setup boilerplate. Mothers are regular Python classes with class methods, so they work naturally in pytest fixtures, factories, parameterized tests, and object mother helpers in downstream projects.
 
 ## Generate Valid Values
 
@@ -38,8 +36,7 @@ with raises(TypeError):
     IntegerMother.create(value=IntegerMother.invalid_type())
 ```
 
-Use `invalid_type()` for type-validation branches. Use domain helpers such as `out_of_range()` for value-validation
-branches.
+Use `invalid_type()` for type-validation branches. Use domain helpers such as `out_of_range()` for value-validation branches.
 
 ## Compose Lists And Dictionaries
 
@@ -111,8 +108,7 @@ class PositiveIntegerMother(BaseMother[int]):
 
 Custom mothers should validate explicit values the same way they validate generated values.
 
-The mothers validate with [`value-object-pattern`](https://github.com/adriamontoto/value-object-pattern) value objects.
-Errors name the mother, the argument, and the received value:
+The mothers validate with [`value-object-pattern`](https://github.com/adriamontoto/value-object-pattern) value objects. Errors name the mother, the argument, and the received value:
 
 ```text
 TypeError: IntegerMother min <<<a>>> must be an integer. Got <<<str>>> type.
@@ -130,8 +126,7 @@ ValueError: PhoneNumberMother value <<<hello>>> is not a valid Spanish phone num
 | `ValueError` | `brand`, `plate_type`, `country_code`, `host_type` or `exclude_versions` is not a supported option. |
 | `ValueError` | `exclude` leaves no option, or no valid value fits the arguments. |
 
-`CreditCardMother` and `DiscoverCreditCardMother` check only that an explicit `value` is a string. The `Raises` section of
-each method lists its errors.
+`CreditCardMother` and `DiscoverCreditCardMother` check only that an explicit `value` is a string. The `Raises` section of each method lists its errors.
 
 ## Usage Checklist
 

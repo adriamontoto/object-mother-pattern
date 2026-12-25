@@ -77,5 +77,14 @@ class PhoneCodeMother(BaseMother[str]):
 
         Returns:
             str: Invalid phone code string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import PhoneCodeMother
+
+        value = PhoneCodeMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

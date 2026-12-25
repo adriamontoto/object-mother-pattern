@@ -50,8 +50,7 @@ with raises(TypeError):
     IntegerMother.create(value=IntegerMother.invalid_type())
 ```
 
-Some mothers override `invalid_type()` to avoid related acceptable types. For example, `FloatMother` accepts `int` and
-`float`, so its invalid-type helper excludes both.
+Some mothers override `invalid_type()` to avoid related acceptable types. For example, `FloatMother` accepts `int` and `float`, so its invalid-type helper excludes both.
 
 ## Invalid Values
 
@@ -65,8 +64,7 @@ value = UrlMother.invalid_value()
 assert type(value) is str
 ```
 
-`invalid_value()` is common on domain mothers, string UUID mothers, internet mothers, identifier mothers, money mothers,
-people mothers, and extra text mothers. Use the API catalog to confirm availability.
+`invalid_value()` is common on domain mothers, string UUID mothers, internet mothers, identifier mothers, money mothers, people mothers, and extra text mothers. Use the API catalog to confirm availability.
 
 ## Boundaries And Ranges
 

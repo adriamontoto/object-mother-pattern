@@ -77,5 +77,14 @@ class CountryTldMother(BaseMother[str]):
 
         Returns:
             str: Invalid country top-level domain string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import CountryTldMother
+
+        value = CountryTldMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

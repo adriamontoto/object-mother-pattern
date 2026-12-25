@@ -6,8 +6,7 @@ compatibility: Python projects using object-mother-pattern. The package supports
 
 # Object Mother Pattern
 
-Use this skill to work with the `object-mother-pattern` Python package in tests, fixtures, and downstream projects.
-The package provides reusable typed mother classes that generate valid, invalid, boundary, and explicit test data.
+Use this skill to work with the `object-mother-pattern` Python package in tests, fixtures, and downstream projects. The package provides reusable typed mother classes that generate valid, invalid, boundary, and explicit test data.
 
 ## First Steps
 
@@ -35,8 +34,7 @@ Read only the references needed for the task:
 - Use fixed literals for snapshots, serialization, exact strings, SQL, JSON, URLs, and reproduced bugs.
 - Use `create(value=...)` when a test needs a known value but should still exercise mother validation.
 - Keep random values out of exact assertions. Assert properties such as type, length, range, prefix, suffix, UUID version, URL scheme, or parsed components.
-- Date and datetime range helpers shift calendar years and clamp leap days to February 28 when necessary. Use explicit
-  bounds for deterministic boundary tests.
+- Date and datetime range helpers shift calendar years and clamp leap days to February 28 when necessary. Use explicit bounds for deterministic boundary tests.
 - Compose `ListMother` and `DictMother` with callables such as `IntegerMother.positive`, `StringMother.create`, or lambdas.
 - Treat generated financial, identifier, person, and network values as test fixtures only, not real credentials, identities, ownership proof, or production data.
 
@@ -49,8 +47,7 @@ from object_mother_pattern.mothers.internet import EmailAddressMother, UrlMother
 from object_mother_pattern.mothers.identifiers.uuid import UuidV4Mother
 ```
 
-Use top-level imports for common primitives, dates, datetimes, and money mothers. Use category imports for specialized
-internet, identifier, people, extra text, and country-specific mothers.
+Use top-level imports for common primitives, dates, datetimes, and money mothers. Use category imports for specialized internet, identifier, people, extra text, and country-specific mothers.
 
 ## Quick Examples
 

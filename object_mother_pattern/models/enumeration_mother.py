@@ -54,7 +54,7 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
 
     color = color_mother.create()
     print(color)
-    # >>> Color.GREEN
+    # >>> ColorEnumeration.GREEN
     ```
     """
 
@@ -66,7 +66,7 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         Capture and validate the enum type declared by a concrete mother.
 
         Args:
-            **kwargs: Keyword arguments forwarded to the parent class hook.
+            **kwargs (Any): Keyword arguments forwarded to the parent class hook.
 
         Raises:
             TypeError: If the class parameter is not an `Enum` subclass.
@@ -95,8 +95,8 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         configured enumeration after removing any values passed through `exclude`.
 
         Args:
-            value: Specific enum value to return.
-            exclude: Enum values to exclude from random selection.
+            value (E | None, optional): Specific enum value to return. Defaults to None.
+            exclude (Iterable[E] | None, optional): Enum values to exclude from random selection. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not an instance of the enumeration class.
@@ -128,7 +128,7 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
 
         color = color_mother.create()
         print(color)
-        # >>> Color.GREEN
+        # >>> ColorEnumeration.GREEN
         ```
         """
         if value is not None:
@@ -162,10 +162,34 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         This helper is intended for negative-path tests that verify enum validation rejects non-enum inputs.
 
         Args:
-            remove_types: Candidate types to exclude from the generated invalid values.
+            remove_types (Iterable[type[Any]] | None, optional): Candidate types to exclude from the generated invalid
+            values. Defaults to None.
 
         Returns:
             Any: Value whose type differs from the excluded types.
+
+        Example:
+        ```python
+        from enum import Enum, unique
+
+        from object_mother_pattern.models import EnumerationMother
+
+
+        @unique
+        class ColorEnumeration(Enum):
+            RED = 1
+            GREEN = 2
+            BLUE = 3
+
+
+        class ColorMother(EnumerationMother[ColorEnumeration]):
+            pass
+
+
+        value = ColorMother.invalid_type()
+        print(isinstance(value, ColorEnumeration))
+        # >>> False
+        ```
         """
         faker = Faker()
 

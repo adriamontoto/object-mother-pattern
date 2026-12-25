@@ -38,7 +38,7 @@ class StringTimezoneMother(BaseMother[str]):
         Create a timezone name as a string.
 
         Args:
-            value: A specific timezone name to use. If None, a random one is generated.
+            value (str | None, optional): Specific timezone name to return. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not a string.

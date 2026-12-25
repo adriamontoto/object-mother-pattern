@@ -77,5 +77,14 @@ class CurrencyCodeMother(BaseMother[str]):
 
         Returns:
             str: Invalid ISO 4217 currency code string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.money import CurrencyCodeMother
+
+        value = CurrencyCodeMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

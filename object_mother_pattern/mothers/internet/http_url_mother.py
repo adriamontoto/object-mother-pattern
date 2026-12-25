@@ -38,7 +38,7 @@ class HttpUrlMother(BaseMother[str]):
         """
         Create a random HTTP URL value.
 
-        If a specific HTTP URL value is provided via `value`, it is returned after type validation. Otherwise, a random
+        If a specific HTTP URL value is provided via `value`, it is returned after validation. Otherwise, a random
         URL with the `http` scheme is generated.
 
         Args:
@@ -78,5 +78,14 @@ class HttpUrlMother(BaseMother[str]):
 
         Returns:
             str: Invalid HTTP URL string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import HttpUrlMother
+
+        value = HttpUrlMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

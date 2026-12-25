@@ -37,16 +37,16 @@ class TimezoneMother(BaseMother[tzinfo]):
     @override
     def create(cls, *, value: tzinfo | None = None) -> tzinfo:
         """
-        Creates a timezone object.
+        Create a timezone object.
 
         Args:
-            value: A specific timezone object to use. If None, a random one is generated.
+            value (tzinfo | None, optional): Specific timezone object to return. Defaults to None.
 
         Raises:
             TypeError: If the provided `value` is not a tzinfo.
 
         Returns:
-            A timezone object.
+            tzinfo: A timezone object.
 
         Example:
         ```python
@@ -54,7 +54,7 @@ class TimezoneMother(BaseMother[tzinfo]):
 
         timezone = TimezoneMother.create()
         print(timezone)
-        # >>> 'UTC'
+        # >>> UTC
         ```
         """
         if value is not None:

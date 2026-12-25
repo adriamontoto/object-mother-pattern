@@ -108,5 +108,14 @@ class Ipv6AddressMother(BaseMother[str]):
 
         Returns:
             str: Invalid IPv6 address string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import Ipv6AddressMother
+
+        value = Ipv6AddressMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

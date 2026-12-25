@@ -30,6 +30,16 @@ class MacAddressFormat(StrEnum):
 
     `MacAddressMother.create()` accepts this enum to force raw, separated, Cisco-style, null, or broadcast MAC address
     values instead of picking a random format.
+
+    Example:
+    ```python
+    from object_mother_pattern.mothers.internet import MacAddressMother
+    from object_mother_pattern.mothers.internet.mac_address_mother import MacAddressFormat
+
+    mac_address = MacAddressMother.create(mac_format=MacAddressFormat.BROADCAST)
+    print(mac_address)
+    # >>> ff:ff:ff:ff:ff:ff
+    ```
     """
 
     RAW = 'raw'
@@ -368,5 +378,14 @@ class MacAddressMother(BaseMother[str]):
 
         Returns:
             str: Invalid MAC address string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import MacAddressMother
+
+        value = MacAddressMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

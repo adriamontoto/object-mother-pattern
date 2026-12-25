@@ -88,7 +88,7 @@ class DomainMother(BaseMother[str]):
         Create a random domain value. If a specific domain value is provided via `value`, it is returned after
         validation. Otherwise, a random domain value is generated within the provided range of `min_length` and
         `max_length` (both included) and with the provided range of `min_labels` and `max_labels` (both included). If
-        `domain_case` is None, a random case is chosen from the available DomainCase options.
+        `string_case` is None, a random case is chosen from the available StringCase options.
 
         Args:
             value (str | None, optional): Specific value to return. Defaults to None.
@@ -456,5 +456,14 @@ class DomainMother(BaseMother[str]):
 
         Returns:
             str: Invalid domain string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import DomainMother
+
+        value = DomainMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

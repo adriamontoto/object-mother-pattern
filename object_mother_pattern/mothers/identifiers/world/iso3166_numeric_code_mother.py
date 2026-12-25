@@ -76,5 +76,14 @@ class Iso3166NumericCodeMother(BaseMother[int]):
 
         Returns:
             int: Invalid ISO 3166-1 numeric code.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import Iso3166NumericCodeMother
+
+        value = Iso3166NumericCodeMother.invalid_value()
+        print(value)
+        # >>> 0
+        ```
         """
         return 0

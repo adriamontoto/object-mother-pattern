@@ -12,6 +12,15 @@ class VehiclePlateType(StrEnum):
 
     The enum is used by the aggregate vehicle plate mother to select or exclude a plate type while keeping tests
     explicit about the plate format they need.
+
+    Example:
+    ```python
+    from object_mother_pattern.mothers.identifiers.countries.spain import VehiclePlateMother, VehiclePlateType
+
+    plate = VehiclePlateMother.create(plate_type=VehiclePlateType.ORDINARY)
+    print(plate)
+    # >>> 3278SMB
+    ```
     """
 
     ADMINISTRATIVE_TECHNICIAN = 'administrative_technician'

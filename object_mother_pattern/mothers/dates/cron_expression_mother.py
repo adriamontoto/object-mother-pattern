@@ -81,6 +81,15 @@ class CronExpressionMother(BaseMother[str]):
 
         Returns:
             str: Invalid cron expression string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import CronExpressionMother
+
+        value = CronExpressionMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 

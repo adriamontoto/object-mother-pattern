@@ -68,7 +68,7 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         wrapper class.
 
         Args:
-            **kwargs: Keyword arguments forwarded to the parent class hook.
+            **kwargs (Any): Keyword arguments forwarded to the parent class hook.
 
         Raises:
             TypeError: If the class parameter is not a type-like value.
@@ -104,7 +104,7 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         accept the builtin primitive, so that primitive is the type invalid-value helpers must exclude.
 
         Args:
-            mother_type: Inner type reported by the value object.
+            mother_type (Any): Inner type reported by the value object.
 
         Returns:
             Any: The matching builtin primitive, or `mother_type` unchanged when it is not a primitive subclass.
@@ -139,7 +139,7 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         generate a random value that satisfies the same invariants.
 
         Args:
-            value: Optional explicit value to validate and return.
+            value (Any | None, optional): Specific value to return. Defaults to None.
 
         Returns:
             T: Valid value for the concrete mother.
@@ -154,10 +154,20 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         available, then randomly selects from common primitive, collection, date, and UUID types.
 
         Args:
-            remove_types: Additional candidate types to exclude from the generated invalid values.
+            remove_types (Iterable[type[Any]] | None, optional): Additional candidate types to exclude from the
+            generated invalid values. Defaults to None.
 
         Returns:
             Any: Value whose type differs from the excluded types.
+
+        Example:
+        ```python
+        from object_mother_pattern import IntegerMother
+
+        value = IntegerMother.invalid_type(remove_types=(bool,))
+        print(type(value) in (int, bool))
+        # >>> False
+        ```
         """
         faker = Faker()
 

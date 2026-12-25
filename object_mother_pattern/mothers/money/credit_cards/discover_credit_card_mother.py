@@ -26,6 +26,15 @@ class DiscoverCreditCardMother(BaseMother[str]):
 
     Generated values use Discover prefixes and lengths, then compute a Luhn-valid number. Passing `value` returns the
     explicit value after type validation for deterministic tests.
+
+    Example:
+    ```python
+    from object_mother_pattern import DiscoverCreditCardMother
+
+    card = DiscoverCreditCardMother.create()
+    print(card)
+    # >>> 6452217131881534
+    ```
     """
 
     _PREFIXES: tuple[str, ...] = ('6011', '65', *(str(prefix) for prefix in range(644, 650)))
@@ -38,13 +47,22 @@ class DiscoverCreditCardMother(BaseMother[str]):
         Create a random Discover card number or return the provided value.
 
         Args:
-            value (str | None): Explicit card number to validate and return.
+            value (str | None, optional): Specific card number to return. Defaults to None.
 
         Raises:
-            TypeError: If `value` is not a string.
+            TypeError: If the provided `value` is not a string.
 
         Returns:
             str: Explicit or generated Discover-like card number.
+
+        Example:
+        ```python
+        from object_mother_pattern import DiscoverCreditCardMother
+
+        card = DiscoverCreditCardMother.create()
+        print(card)
+        # >>> 6511588579180020
+        ```
         """
         if value is not None:
             StringValueObject(value=value, title=cls.__name__)
@@ -60,5 +78,14 @@ class DiscoverCreditCardMother(BaseMother[str]):
 
         Returns:
             str: Invalid card-number value.
+
+        Example:
+        ```python
+        from object_mother_pattern import DiscoverCreditCardMother
+
+        value = DiscoverCreditCardMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

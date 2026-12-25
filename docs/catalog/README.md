@@ -1,7 +1,6 @@
 # Mother Catalog
 
-This catalog summarizes the package surface by category. Import paths vary by group: common mothers are re-exported from
-`object_mother_pattern`, while specialized mothers live under their category packages.
+This catalog summarizes the package surface by category. Import paths vary by group: common mothers are re-exported from `object_mother_pattern`, while specialized mothers live under their category packages.
 
 For deeper category references, use:
 
@@ -40,7 +39,7 @@ from object_mother_pattern.models import BaseMother, DictMother, EnumerationMoth
 Import:
 
 ```python
-from object_mother_pattern import BooleanMother, FloatMother, IntegerMother, StringMother
+from object_mother_pattern import BooleanMother, BytesMother, FloatMother, IntegerMother, StringMother
 ```
 
 See [Primitive Mothers](primitives/README.md) for method-level guidance and examples.
@@ -97,8 +96,7 @@ World identifier examples:
 from object_mother_pattern.mothers.identifiers.world import Iso3166Alpha2CodeMother, VinMother
 ```
 
-Use exact-version UUID mothers when a test needs a specific UUID version. Use `UuidMother.create(exclude_versions=...)`
-when the test only needs any supported UUID except some versions.
+Use exact-version UUID mothers when a test needs a specific UUID version. Use `UuidMother.create(exclude_versions=...)` when the test only needs any supported UUID except some versions.
 
 See [Identifier Mothers](identifiers/README.md) for UUID, world, Spanish, and vehicle-plate families.
 
@@ -111,8 +109,8 @@ Internet mothers cover network and web-shaped values:
 | URLs and hosts | `UrlMother`, `HttpUrlMother`, `HttpsUrlMother`, `HttpHttpsUrlMother`, `HostMother`, `DomainMother` |
 | Addresses and networks | `IpAddressMother`, `Ipv4AddressMother`, `Ipv6AddressMother`, `IpNetworkMother` |
 | Network metadata | `MacAddressMother`, `PortMother`, `AwsCloudRegionMother`, `UserAgentMother` |
-| Keys and slugs | `KeyMother`, `SlugMother` |
-| Protocol values | `MediaTypeMother`, `SemanticVersionMother` |
+| Keys and slugs | `KeyMother`, `SnakeCaseKeyMother`, `KebabCaseKeyMother`, `SlugMother` |
+| Protocol values | `HttpMethodMother`, `HttpStatusCodeMother`, `MediaTypeMother`, `SemanticVersionMother` |
 | Contact-like values | `EmailAddressMother`, `ImeiMother` |
 
 Import:

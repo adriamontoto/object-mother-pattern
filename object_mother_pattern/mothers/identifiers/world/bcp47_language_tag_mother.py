@@ -79,6 +79,15 @@ class Bcp47LanguageTagMother(BaseMother[str]):
 
         Returns:
             str: A language tag such as `es`.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import Bcp47LanguageTagMother
+
+        tag = Bcp47LanguageTagMother.language()
+        print(tag)
+        # >>> ml
+        ```
         """
         return choice(seq=get_bcp47_language_subtags())  # noqa: S311
 
@@ -89,6 +98,15 @@ class Bcp47LanguageTagMother(BaseMother[str]):
 
         Returns:
             str: A language tag such as `es-ES`.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import Bcp47LanguageTagMother
+
+        tag = Bcp47LanguageTagMother.language_region()
+        print(tag)
+        # >>> sm-DZ
+        ```
         """
         return f'{cls.language()}-{choice(seq=get_iso3166_alpha2_codes())}'  # noqa: S311
 
@@ -99,5 +117,14 @@ class Bcp47LanguageTagMother(BaseMother[str]):
 
         Returns:
             str: Invalid BCP 47 language tag string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import Bcp47LanguageTagMother
+
+        value = Bcp47LanguageTagMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

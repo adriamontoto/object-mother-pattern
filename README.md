@@ -23,9 +23,7 @@
     </a>
 </p>
 
-The **Object Mother Pattern** is a Python 🐍 package that simplifies and standardizes the creation of test 🧪 data.
-Instead of hand-writing random values, invalid values, range boundaries, dates, identifiers, URLs, credit cards, and
-other fixtures in every test module, you use reusable object mother classes with consistent validation behavior.
+The **Object Mother Pattern** is a Python 🐍 package that simplifies and standardizes the creation of test 🧪 data. Instead of hand-writing random values, invalid values, range boundaries, dates, identifiers, URLs, credit cards, and other fixtures in every test module, you use reusable object mother classes with consistent validation behavior.
 <br><br>
 
 ## Table of Contents
@@ -62,8 +60,7 @@ You can install the companion AI-agent skill from [skills.sh](https://www.skills
 npx skills add adriamontoto/object-mother-pattern
 ```
 
-Review the skill source in [`skills/object-mother-pattern`](skills/object-mother-pattern) before installing it in
-sensitive environments.
+Review the skill source in [`skills/object-mother-pattern`](skills/object-mother-pattern) before installing it in sensitive environments.
 
 <p align="right">
     <a href="#readme-top">🔼 Back to top</a>
@@ -78,15 +75,11 @@ The root README is the entry point. Deeper guides live in this repository and ar
 - [`docs/README.md`](docs/README.md): Documentation hub.
 - [`docs/usage/README.md`](docs/usage/README.md): Core usage, imports, validation, and custom mothers.
 - [`docs/catalog/README.md`](docs/catalog/README.md): Feature map by mother category.
-- Catalog details: [`primitives`](docs/catalog/primitives/README.md), [`dates`](docs/catalog/dates/README.md),
-  [`identifiers`](docs/catalog/identifiers/README.md), [`internet`](docs/catalog/internet/README.md),
-  [`money`](docs/catalog/money/README.md), and [`people/text`](docs/catalog/people/README.md).
-- [`docs/testing/README.md`](docs/testing/README.md): Testing patterns for valid, invalid, boundary, and deterministic
-  data.
+- Catalog details: [`primitives`](docs/catalog/primitives/README.md), [`dates`](docs/catalog/dates/README.md), [`identifiers`](docs/catalog/identifiers/README.md), [`internet`](docs/catalog/internet/README.md), [`money`](docs/catalog/money/README.md), and [`people/text`](docs/catalog/people/README.md).
+- [`docs/testing/README.md`](docs/testing/README.md): Testing patterns for valid, invalid, boundary, and deterministic data.
 - [`AI Skill`](skills/object-mother-pattern/SKILL.md): Installable skill package that teaches AI agents how to use Object Mother Pattern.
 
-This [project's DeepWiki documentation](https://deepwiki.com/adriamontoto/object-mother-pattern) is also available for
-generated repository navigation.
+This [project's DeepWiki documentation](https://deepwiki.com/adriamontoto/object-mother-pattern) is also available for generated repository navigation.
 
 <p align="right">
     <a href="#readme-top">🔼 Back to top</a>
@@ -149,8 +142,7 @@ Most mothers follow the same pattern:
 
 - `create(value=...)` validates and returns an explicit value.
 - `create(...)` without `value` generates a valid random value.
-- Dedicated helpers such as `empty()`, `of_length()`, `positive()`, `odd()`, or `out_of_range()` express common test
-  shapes.
+- Dedicated helpers such as `empty()`, `of_length()`, `positive()`, `odd()`, or `out_of_range()` express common test shapes.
 - `invalid_type()` generates a value with the wrong type for negative-path tests.
 - Collection mothers can compose other mothers with callables such as `item_mother`, `key_mother`, and `value_mother`.
 
@@ -174,10 +166,7 @@ payload = DictMother.of_length(
 
 ## 🤔 Why Object Mothers?
 
-Object mothers help tests say what kind of value they need instead of repeating how that value is built. A hardcoded
-literal such as `'john@example.com'`, `'550e8400-e29b-41d4-a716-446655440000'`, or `42` can be perfectly valid, but when
-every test invents its own literals the setup becomes duplicated, inconsistent, and harder to update when a validation
-rule changes.
+Object mothers help tests say what kind of value they need instead of repeating how that value is built. A hardcoded literal such as `'john@example.com'`, `'550e8400-e29b-41d4-a716-446655440000'`, or `42` can be perfectly valid, but when every test invents its own literals the setup becomes duplicated, inconsistent, and harder to update when a validation rule changes.
 
 Use object mothers when the exact value does not matter and the test only needs a value that satisfies a shape:
 
@@ -192,18 +181,14 @@ assert '@' in email
 assert quantity > 0
 ```
 
-This keeps the test focused on the behavior under test. The mother owns the details of valid email generation, positive
-integer generation, invalid types, ranges, and special formats. If those rules evolve, tests that only need "a valid
-email" or "a positive integer" do not need to be rewritten.
+This keeps the test focused on the behavior under test. The mother owns the details of valid email generation, positive integer generation, invalid types, ranges, and special formats. If those rules evolve, tests that only need "a valid email" or "a positive integer" do not need to be rewritten.
 
 Hardcoded values are still the best choice when the value is the point of the test:
 
 - Use fixed literals for exact serialization, snapshots, URLs, JSON, SQL, error messages, and UI copy.
-- Use explicit boundary values for deliberate limits such as minimum length, maximum length, zero, one, empty strings,
-  first date, last date, or a known invalid format.
+- Use explicit boundary values for deliberate limits such as minimum length, maximum length, zero, one, empty strings, first date, last date, or a known invalid format.
 - Use a known literal when reproducing a specific bug.
-- Use `create(value=...)` when you want an explicit value but still want the mother to validate that it belongs to the
-  expected shape.
+- Use `create(value=...)` when you want an explicit value but still want the mother to validate that it belongs to the expected shape.
 
 ```python
 from object_mother_pattern import IntegerMother, StringMother
@@ -212,8 +197,7 @@ assert StringMother.create(value='invoice-paid') == 'invoice-paid'
 assert IntegerMother.create(value=10) == 10
 ```
 
-The practical rule is simple: generate values for invariant-based tests, hardcode values for exact examples and
-intentional limits.
+The practical rule is simple: generate values for invariant-based tests, hardcode values for exact examples and intentional limits.
 
 <p align="right">
     <a href="#readme-top">🔼 Back to top</a>
@@ -285,9 +269,7 @@ More guidance is available in [`docs/testing/README.md`](docs/testing/README.md)
 
 ## 🎄 Real-Life Case: Christmas Detector Service
 
-This service checks whether a date falls within a Christmas holiday range. Tests use
-[`DateMother`](https://github.com/adriamontoto/object-mother-pattern/blob/master/object_mother_pattern/mothers/dates/date/date_mother.py)
-to create dates inside and outside the accepted range without duplicating date-generation logic.
+This service checks whether a date falls within a Christmas holiday range. Tests use [`DateMother`](https://github.com/adriamontoto/object-mother-pattern/blob/master/object_mother_pattern/mothers/dates/date/date_mother.py) to create dates inside and outside the accepted range without duplicating date-generation logic.
 
 ```python
 from datetime import date
@@ -332,9 +314,7 @@ def test_christmas_detector_is_not_christmas() -> None:
 
 ## 🧑‍🔧 Creating Your Own Object Mother
 
-You can extend the functionality of this library by subclassing the
-[`BaseMother`](https://github.com/adriamontoto/object-mother-pattern/blob/master/object_mother_pattern/models/base_mother.py)
-class. A custom mother should validate explicit values and generate valid values when no value is provided.
+You can extend the functionality of this library by subclassing the [`BaseMother`](https://github.com/adriamontoto/object-mother-pattern/blob/master/object_mother_pattern/models/base_mother.py) class. A custom mother should validate explicit values and generate valid values when no value is provided.
 
 ```python
 from random import randint

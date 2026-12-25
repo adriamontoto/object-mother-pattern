@@ -113,5 +113,14 @@ class KebabCaseKeyMother(BaseMother[str]):
 
         Returns:
             str: Invalid kebab-case dotted key string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import KebabCaseKeyMother
+
+        value = KebabCaseKeyMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -53,7 +53,7 @@ class UrlMother(BaseMother[str]):
         """
         Create a random URL value.
 
-        If a specific URL value is provided via `value`, it is returned after type validation. Otherwise, a complete
+        If a specific URL value is provided via `value`, it is returned after validation. Otherwise, a complete
         random URL is generated with a random valid scheme, selected host type, slug path, query, and fragment.
 
         Args:
@@ -278,5 +278,14 @@ class UrlMother(BaseMother[str]):
 
         Returns:
             str: Invalid URL string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import UrlMother
+
+        value = UrlMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

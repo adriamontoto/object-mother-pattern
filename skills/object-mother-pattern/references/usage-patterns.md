@@ -62,13 +62,11 @@ from object_mother_pattern.mothers.identifiers.uuid import UuidV4Mother
 from object_mother_pattern.mothers.people import UsernameMother
 ```
 
-Top-level imports cover the most common primitives, date/datetime values, and money values. Specialized categories live
-under `object_mother_pattern.mothers.<category>`.
+Top-level imports cover the most common primitives, date/datetime values, and money values. Specialized categories live under `object_mother_pattern.mothers.<category>`.
 
 ## Collections
 
-`ListMother` and `DictMother` accept callables. Pass a class method directly when no extra arguments are needed, and use a
-lambda when the nested mother needs parameters.
+`ListMother` and `DictMother` accept callables. Pass a class method directly when no extra arguments are needed, and use a lambda when the nested mother needs parameters.
 
 ```python
 from object_mother_pattern import IntegerMother, StringMother
@@ -83,8 +81,7 @@ payload = DictMother.of_length(
 )
 ```
 
-Dictionary keys must be hashable and distinct enough to satisfy the requested length. Use exact keys when field names are
-important to the assertion.
+Dictionary keys must be hashable and distinct enough to satisfy the requested length. Use exact keys when field names are important to the assertion.
 
 ## Enums
 
@@ -110,8 +107,7 @@ class StatusMother(EnumerationMother[Status]):
 status = StatusMother.create(exclude={Status.ARCHIVED})
 ```
 
-Use `create(value=...)` to validate that an explicit enum member belongs to the enum. Use `exclude=...` when the code path
-must avoid one or more enum values.
+Use `create(value=...)` to validate that an explicit enum member belongs to the enum. Use `exclude=...` when the code path must avoid one or more enum values.
 
 ## Domain Selection
 
@@ -124,9 +120,7 @@ must avoid one or more enum values.
 
 ## Exactness And Randomness
 
-Generated values are intentionally random. Do not assert the exact generated value unless the helper is deterministic by
-definition, such as `BooleanMother.true()`, `StringMother.empty()`, or a known port helper such as `PortMother.https()`.
-When randomness is involved, assert invariants:
+Generated values are intentionally random. Do not assert the exact generated value unless the helper is deterministic by definition, such as `BooleanMother.true()`, `StringMother.empty()`, or a known port helper such as `PortMother.https()`. When randomness is involved, assert invariants:
 
 ```python
 from object_mother_pattern import StringMother

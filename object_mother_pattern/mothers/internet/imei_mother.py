@@ -79,5 +79,14 @@ class ImeiMother(BaseMother[str]):
 
         Returns:
             str: Invalid International Mobile Equipment Identity string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import ImeiMother
+
+        value = ImeiMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -70,5 +70,14 @@ class Ipv4NetworkMother(BaseMother[str]):
 
         Returns:
             str: Invalid IPv4 network string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import Ipv4NetworkMother
+
+        value = Ipv4NetworkMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

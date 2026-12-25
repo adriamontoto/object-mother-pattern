@@ -137,5 +137,14 @@ class UsernameMother(BaseMother[str]):
 
         Returns:
             str: Invalid string username string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.people import UsernameMother
+
+        value = UsernameMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -25,7 +25,16 @@ class MastercardCreditCardMother(BaseMother[str]):
     Generate Mastercard-like card numbers for tests.
 
     Generated values use Mastercard prefixes and lengths, then compute a Luhn-valid number. Passing `value` returns the
-    explicit value after type validation for deterministic tests.
+    explicit value after validation for deterministic tests.
+
+    Example:
+    ```python
+    from object_mother_pattern import MastercardCreditCardMother
+
+    card = MastercardCreditCardMother.create()
+    print(card)
+    # >>> 2498519680507377
+    ```
     """
 
     _PREFIXES: tuple[str, ...] = tuple(str(prefix) for prefix in range(51, 56)) + tuple(str(prefix) for prefix in range(2221, 2721))  # noqa: E501  # fmt: skip
@@ -38,14 +47,23 @@ class MastercardCreditCardMother(BaseMother[str]):
         Create a random Mastercard number or return the provided value.
 
         Args:
-            value (str | None): Explicit card number to validate and return.
+            value (str | None, optional): Specific card number to return. Defaults to None.
 
         Raises:
-            TypeError: If `value` is not a string.
+            TypeError: If the provided `value` is not a string.
             ValueError: If the provided `value` does not have a valid format.
 
         Returns:
             str: Explicit or generated Mastercard-like card number.
+
+        Example:
+        ```python
+        from object_mother_pattern import MastercardCreditCardMother
+
+        card = MastercardCreditCardMother.create()
+        print(card)
+        # >>> 2609008257497499
+        ```
         """
         if value is not None:
             MastercardCreditCardValueObject(value=value, title=cls.__name__)
@@ -61,5 +79,14 @@ class MastercardCreditCardMother(BaseMother[str]):
 
         Returns:
             str: Invalid card-number value.
+
+        Example:
+        ```python
+        from object_mother_pattern import MastercardCreditCardMother
+
+        value = MastercardCreditCardMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

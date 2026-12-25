@@ -78,5 +78,14 @@ class StringUuidMother(BaseMother[str]):
 
         Returns:
             str: Invalid string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers import StringUuidMother
+
+        value = StringUuidMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

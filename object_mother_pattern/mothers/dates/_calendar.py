@@ -17,8 +17,8 @@ def shift_years(*, value: _DateType, years: int) -> _DateType:  # noqa: UP047 - 
     offset arithmetic does, so an ambiguous datetime with `fold=1` is returned with `fold=0`.
 
     Args:
-        value: Date or datetime to shift.
-        years: Number of calendar years to add. Negative values shift into the past.
+        value (_DateType): Date or datetime to shift.
+        years (int): Number of calendar years to add. Negative values shift into the past.
 
     Raises:
         ValueError: If the shifted year is outside the range supported by `date`.
@@ -45,11 +45,11 @@ def out_of_range_windows(  # noqa: UP047 - Python 3.11 compatibility
     supported calendar limits, and it is left out when it has no room.
 
     Args:
-        start: Beginning of the range to avoid.
-        end: End of the range to avoid.
-        years: Number of calendar years that each window covers.
-        minimum: Earliest supported value.
-        maximum: Latest supported value.
+        start (_DateType): Beginning of the range to avoid.
+        end (_DateType): End of the range to avoid.
+        years (int): Number of calendar years that each window covers.
+        minimum (_DateType): Earliest supported value.
+        maximum (_DateType): Latest supported value.
 
     Returns:
         list[tuple[date | datetime, date | datetime]]: First and last value of each window.

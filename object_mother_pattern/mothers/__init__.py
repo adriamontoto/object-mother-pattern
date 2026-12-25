@@ -5,6 +5,16 @@ from enum import StrEnum, unique
 class StringCase(StrEnum):
     """
     Type of string case.
+
+    Example:
+    ```python
+    from object_mother_pattern import StringCase
+    from object_mother_pattern.mothers.people import FullNameMother
+
+    name = FullNameMother.create(string_case=StringCase.UPPERCASE)
+    print(name.isupper())
+    # >>> True
+    ```
     """
 
     LOWERCASE = 'lowercase'

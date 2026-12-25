@@ -126,5 +126,14 @@ class SemanticVersionMother(BaseMother[str]):
 
         Returns:
             str: Invalid semantic version string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import SemanticVersionMother
+
+        value = SemanticVersionMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

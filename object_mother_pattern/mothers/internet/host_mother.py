@@ -46,7 +46,7 @@ class HostMother(BaseMother[str]):
         """
         Create a random host value.
 
-        If a specific host value is provided via `value`, it is returned after type validation. Otherwise, a random host
+        If a specific host value is provided via `value`, it is returned after validation. Otherwise, a random host
         is generated from one of the supported host families: domain, IPv4 address, or IPv6 address.
 
         Args:
@@ -139,5 +139,14 @@ class HostMother(BaseMother[str]):
 
         Returns:
             str: Invalid host string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import HostMother
+
+        value = HostMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

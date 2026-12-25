@@ -1,7 +1,6 @@
 # Testing Guide
 
-Object mothers are most useful when tests describe the kind of data they need. The goal is not to maximize randomness;
-the goal is to make setup reusable and assertions clear.
+Object mothers are most useful when tests describe the kind of data they need. The goal is not to maximize randomness; the goal is to make setup reusable and assertions clear.
 
 ## Valid-Value Tests
 
@@ -42,8 +41,7 @@ with raises(TypeError):
     StringMother.create(value=StringMother.invalid_type())
 ```
 
-Some mothers override `invalid_type()` to avoid related acceptable types. For example, float validation accepts both
-`int` and `float`, so its invalid-type helper excludes both.
+Some mothers override `invalid_type()` to avoid related acceptable types. For example, float validation accepts both `int` and `float`, so its invalid-type helper excludes both.
 
 ## Boundary Tests
 

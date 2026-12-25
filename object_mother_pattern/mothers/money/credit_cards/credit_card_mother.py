@@ -29,6 +29,15 @@ class CreditCardMother(BaseMother[str]):
     """
     CreditCardMother randomly generates a card number from the supported networks (Visa, Mastercard, American Express,
     Discover).
+
+    Example:
+    ```python
+    from object_mother_pattern import CreditCardMother
+
+    card = CreditCardMother.create()
+    print(card)
+    # >>> 349280312844184
+    ```
     """
 
     _NETWORK_MOTHERS = (
@@ -51,9 +60,10 @@ class CreditCardMother(BaseMother[str]):
         Create a random credit card number or return the provided value.
 
         Args:
-            value: Optional concrete number to return.
-            brand: Target network (enum or string); if omitted, a random brand is chosen.
-            exclude: Brands to skip when picking randomly.
+            value (str | None, optional): Specific card number to return. Defaults to None.
+            brand (CreditCardBrand | str | None, optional): Brand to generate. Defaults to None (random brand).
+            exclude (Iterable[CreditCardBrand | str] | None, optional): Brands to skip when picking randomly. Defaults
+            to None.
 
         Raises:
             TypeError: If the provided `value` is not a string.
@@ -64,6 +74,15 @@ class CreditCardMother(BaseMother[str]):
 
         Returns:
             str: A credit card number.
+
+        Example:
+        ```python
+        from object_mother_pattern import CreditCardBrand, CreditCardMother
+
+        card = CreditCardMother.create(brand=CreditCardBrand.AMEX)
+        print(card)
+        # >>> 340000651810136
+        ```
         """
         if value is not None:
             StringValueObject(value=value, title=cls.__name__)
@@ -88,6 +107,15 @@ class CreditCardMother(BaseMother[str]):
 
         Returns:
             str: Invalid credit-card value.
+
+        Example:
+        ```python
+        from object_mother_pattern import CreditCardMother
+
+        value = CreditCardMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()
 
@@ -97,7 +125,7 @@ class CreditCardMother(BaseMother[str]):
         Get the brands that are not excluded.
 
         Args:
-            exclude: Brands to exclude.
+            exclude (Iterable[CreditCardBrand | str] | None): Brands to exclude.
 
         Raises:
             TypeError: If an item of `exclude` is not a CreditCardBrand or string.
@@ -124,7 +152,7 @@ class CreditCardMother(BaseMother[str]):
         Convert a brand or its string value to a CreditCardBrand.
 
         Args:
-            value: Brand to convert.
+            value (CreditCardBrand | str): Brand to convert.
 
         Raises:
             TypeError: If `value` is not a CreditCardBrand or string.
@@ -151,7 +179,7 @@ class CreditCardMother(BaseMother[str]):
         Get the mother that generates the brand.
 
         Args:
-            brand: Brand to generate.
+            brand (CreditCardBrand): Brand to generate.
 
         Returns:
             type[BaseMother[str]]: The mother of the brand.

@@ -77,5 +77,14 @@ class AwsCloudRegionMother(BaseMother[str]):
 
         Returns:
             str: Invalid AWS cloud region string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import AwsCloudRegionMother
+
+        value = AwsCloudRegionMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

@@ -371,6 +371,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Random uppercase hexadecimal string with a length between `min_length` and `max_length`.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        string = StringMother.hexadecimal(min_length=8, max_length=16)
+        print(string)
+        # >>> AC15A01D
+        ```
         """
         PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
@@ -412,6 +421,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Random padded Base32 string with a length between `min_length` and `max_length`.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        string = StringMother.base32(min_length=8, max_length=16)
+        print(string)
+        # >>> W4RXAQKU37TP4PA=
+        ```
         """
         PositiveOrZeroIntegerValueObject(value=min_length, title=cls.__name__, parameter='min_length')
 
@@ -453,6 +471,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Random Base36 string using digits and uppercase ASCII letters.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        string = StringMother.base36(min_length=8, max_length=16)
+        print(string)
+        # >>> 4GNAGOBMZBWQL5
+        ```
         """
         return cls.create(min_length=min_length, max_length=max_length, characters=ALPHABET_BASE36)
 
@@ -474,6 +501,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Random Base56 string without `0`, `1`, `I`, `O`, `l`, or `o`.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        string = StringMother.base56(min_length=8, max_length=16)
+        print(string)
+        # >>> bz9eYbiMmdGFTxw2
+        ```
         """
         return cls.create(min_length=min_length, max_length=max_length, characters=ALPHABET_BASE56)
 
@@ -495,6 +531,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Random Base58 string using the Bitcoin alphabet.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        string = StringMother.base58(min_length=8, max_length=16)
+        print(string)
+        # >>> qKiUn7qK2NTTn
+        ```
         """
         return cls.create(min_length=min_length, max_length=max_length, characters=ALPHABET_BASE58)
 
@@ -1002,6 +1047,15 @@ class StringMother(BaseMother[str]):
 
         Returns:
             str: Invalid string.
+
+        Example:
+        ```python
+        from object_mother_pattern import StringMother
+
+        value = StringMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         PositiveOrZeroIntegerValueObject(value=length, title=cls.__name__, parameter='length')
 

@@ -96,6 +96,15 @@ class DurationMother(BaseMother[timedelta]):
 
         Returns:
             timedelta: A random positive duration.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import DurationMother
+
+        duration = DurationMother.positive()
+        print(duration)
+        # >>> 47 days, 16:12:50.708826
+        ```
         """
         return cls.create(min=timedelta.resolution, max=max)
 
@@ -113,6 +122,15 @@ class DurationMother(BaseMother[timedelta]):
 
         Returns:
             timedelta: A random positive duration (including 0).
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import DurationMother
+
+        duration = DurationMother.positive_or_zero()
+        print(duration)
+        # >>> 12 days, 0:55:19.211918
+        ```
         """
         return cls.create(min=timedelta(0), max=max)
 
@@ -130,6 +148,15 @@ class DurationMother(BaseMother[timedelta]):
 
         Returns:
             timedelta: A random negative duration.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import DurationMother
+
+        duration = DurationMother.negative()
+        print(duration)
+        # >>> -22 days, 8:11:12.484781
+        ```
         """
         return cls.create(min=min, max=-timedelta.resolution)
 
@@ -147,5 +174,14 @@ class DurationMother(BaseMother[timedelta]):
 
         Returns:
             timedelta: A random negative duration (including 0).
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import DurationMother
+
+        duration = DurationMother.negative_or_zero()
+        print(duration)
+        # >>> -86 days, 13:11:13.759912
+        ```
         """
         return cls.create(min=min, max=timedelta(0))

@@ -77,5 +77,14 @@ class IpNetworkMother(BaseMother[str]):
 
         Returns:
             str: Invalid IP network string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.internet import IpNetworkMother
+
+        value = IpNetworkMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

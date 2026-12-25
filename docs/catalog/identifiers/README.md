@@ -1,7 +1,6 @@
 # Identifier Mothers
 
-Identifier mothers generate UUIDs, country/world identifiers, Spanish document identifiers, phone numbers, and vehicle
-plates for tests.
+Identifier mothers generate UUIDs, country/world identifiers, Spanish document identifiers, phone numbers, and vehicle plates for tests.
 
 ## UUIDs
 
@@ -57,10 +56,20 @@ from object_mother_pattern.mothers.identifiers.countries.spain import DniMother,
 | `PhoneNumberMother` | Spanish mobile and landline numbers, with optional country prefix and digit grouping. |
 | `VehiclePlateMother` | Any supported Spanish vehicle plate format; supports `plate_type`, `exclude` and `string_case`. |
 
+`PhoneNumberMother` has helpers for the number type and the country prefix:
+
+| Helper | Value |
+| --- | --- |
+| `mobile()` | Number that starts with 6 or 7. |
+| `landline()` | Number that starts with 8 or 9. |
+| `with_plus_34_prefix()` | Number with the `+34` prefix and one space. |
+| `with_34_prefix()` | Number with the `34` prefix and one space. |
+| `with_0034_prefix()` | Number with the `0034` prefix and one space. |
+| `without_country_code()` | Number without a country prefix. |
+
 ## Spanish Vehicle Plates
 
-Specific vehicle-plate mothers are available from
-`object_mother_pattern.mothers.identifiers.countries.spain`.
+Specific vehicle-plate mothers are available from `object_mother_pattern.mothers.identifiers.countries.spain`.
 
 | Family | Examples |
 | --- | --- |
@@ -69,6 +78,15 @@ Specific vehicle-plate mothers are available from
 | Official and service plates | `CivilGuardVehiclePlateMother`, `NationalPoliceVehiclePlateMother`, `StateMotorPoolVehiclePlateMother`, `NavyVehiclePlateMother`, `ArmyVehiclePlateMother`, `AirForceVehiclePlateMother` |
 | Diplomatic and international plates | `DiplomaticCorpsVehiclePlateMother`, `ConsularCorpsVehiclePlateMother`, `InternationalOrganizationVehiclePlateMother` |
 | Other supported formats | `AdministrativeTechnicianVehiclePlateMother`, `CanariasPoliceVehiclePlateMother`, `CatalanPoliceVehiclePlateMother`, `EspecialVehiclePlateMother`, `HistoricalVehiclePlateMother`, `MinistryDevelopmentVehiclePlateMother`, `MinistryEnvironmentVehiclePlateMother`, `ProvincialSystemVehiclePlateMother` |
+
+`VehiclePlateMother.create()` accepts a `VehiclePlateType` member or its string value in `plate_type` and `exclude`. The members are `ADMINISTRATIVE_TECHNICIAN`, `AIR_FORCE`, `ARMY`, `CANARIAS_POLICE`, `CATALAN_POLICE`, `CIVIL_GUARD`, `CONSULAR_CORPS`, `DIPLOMATIC_CORPS`, `ESPECIAL`, `HISTORICAL`, `INTERNATIONAL_ORGANIZATION`, `MINISTRY_DEVELOPMENT`, `MINISTRY_ENVIRONMENT`, `NATIONAL_POLICE`, `NAVY`, `ORDINARY_TRUCK`, `ORDINARY`, `PROVINCIAL_SYSTEM`, `STATE_MOTOR_POOL`, `TEMPORAL_COMPANY_NOT_REGISTERED`, `TEMPORAL_COMPANY_REGISTERED`, `TEMPORAL_PRIVATE_INDIVIDUAL`, `TWO_WHEELS`.
+
+```python
+from object_mother_pattern.mothers.identifiers.countries.spain import VehiclePlateMother, VehiclePlateType
+
+ordinary = VehiclePlateMother.create(plate_type=VehiclePlateType.ORDINARY)
+other = VehiclePlateMother.create(exclude=(VehiclePlateType.ORDINARY,))
+```
 
 ## Guidance
 

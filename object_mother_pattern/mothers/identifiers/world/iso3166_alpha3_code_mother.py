@@ -77,5 +77,14 @@ class Iso3166Alpha3CodeMother(BaseMother[str]):
 
         Returns:
             str: Invalid ISO 3166-1 alpha-3 code string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.world import Iso3166Alpha3CodeMother
+
+        value = Iso3166Alpha3CodeMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

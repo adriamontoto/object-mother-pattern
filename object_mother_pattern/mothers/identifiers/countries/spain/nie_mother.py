@@ -109,5 +109,14 @@ class NieMother(BaseMother[str]):
 
         Returns:
             str: Invalid NIE string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.identifiers.countries.spain import NieMother
+
+        value = NieMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

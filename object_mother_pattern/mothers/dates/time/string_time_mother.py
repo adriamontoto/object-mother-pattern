@@ -88,5 +88,14 @@ class StringTimeMother(BaseMother[str]):
 
         Returns:
             str: Invalid string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.dates import StringTimeMother
+
+        value = StringTimeMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

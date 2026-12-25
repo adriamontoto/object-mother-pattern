@@ -194,5 +194,14 @@ class TextMother(BaseMother[str]):
 
         Returns:
             str: Invalid text string.
+
+        Example:
+        ```python
+        from object_mother_pattern.mothers.extra import TextMother
+
+        value = TextMother.invalid_value()
+        print(value.isprintable())
+        # >>> False
+        ```
         """
         return StringMother.invalid_value()

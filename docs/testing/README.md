@@ -43,6 +43,28 @@ with raises(TypeError):
 
 Some mothers override `invalid_type()` to avoid related acceptable types. For example, float validation accepts both `int` and `float`, so its invalid-type helper excludes both.
 
+The value can have any of these types:
+
+| Group | Types |
+| --- | --- |
+| Numbers | `int`, `float`, `complex`, `bool`, `Decimal`, `Fraction` |
+| Text and binary | `str`, `bytes`, `bytearray`, `memoryview` |
+| Collections | `list`, `tuple`, `set`, `frozenset`, `dict`, `deque`, `range` |
+| Dates | `date`, `datetime`, `time`, `timedelta`, `ZoneInfo` |
+| Others | `UUID`, `IPv4Address`, `IPv6Address`, `Path`, `Pattern`, an `Enum` member, `object` |
+
+It is never `None`, a function or a class, because some mothers accept them.
+
+Use `remove_types` when the tested code accepts more types than the mother. Removing a type also removes its subclasses, except `bool` for `int` and `datetime` for `date`:
+
+```python
+from decimal import Decimal
+
+from object_mother_pattern import IntegerMother
+
+amount = IntegerMother.invalid_type(remove_types=(bool, Decimal))
+```
+
 ## Boundary Tests
 
 Use dedicated helpers for boundary conditions:

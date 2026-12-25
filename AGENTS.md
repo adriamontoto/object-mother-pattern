@@ -128,7 +128,7 @@ Architecture conventions:
 
 - New mothers should subclass `object_mother_pattern.models.BaseMother[T]`.
 - `create()` should accept an optional explicit `value` when consistent with nearby mothers, validate it, and return it unchanged when valid.
-- Random generation currently uses standard-library `random` and `Faker`; do not add a new randomness dependency without a clear need.
+- Random generation uses standard-library `random`; do not add a new randomness dependency without a clear need.
 - Keep domain mothers in the closest existing category under `object_mother_pattern/mothers/`.
 - Add public exports only when the mother is intended for package users.
 - Keep static data files, such as word or region lists, under the relevant `utils/` package.

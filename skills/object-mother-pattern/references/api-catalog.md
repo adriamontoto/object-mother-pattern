@@ -151,7 +151,7 @@ from object_mother_pattern.mothers.dates import (
 
 ### DateMother
 
-Date and datetime ranges use calendar-year offsets. Leap days clamp to February 28 in a non-leap target year; datetime boundaries are normalized to UTC. Use explicit bounds when exact dates matter. Faker 36.1 or newer is required so older Faker releases cannot reintroduce `python-dateutil` transitively.
+Date and datetime ranges use calendar-year offsets. Leap days clamp to February 28 in a non-leap target year; datetime boundaries are normalized to UTC. Use explicit bounds when exact dates matter.
 
 - `create(*, value: date | None = None, start_date: date | None = None, end_date: date | None = None) -> date`
 - `out_of_range(*, start_date: date | None = None, end_date: date | None = None, range: int = 100) -> date`

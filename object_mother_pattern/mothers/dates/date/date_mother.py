@@ -96,7 +96,7 @@ class DateMother(BaseMother[date]):
         if start_date > end_date:
             raise ValueError(f'{cls.__name__} start_date <<<{start_date.isoformat()}>>> must be earlier than or equal to end_date <<<{end_date.isoformat()}>>>.')  # noqa: E501  # fmt: skip
 
-        return cls._random().date_between(start_date=start_date, end_date=end_date)
+        return start_date + timedelta(days=randint(a=0, b=(end_date - start_date).days))  # noqa: S311
 
     @classmethod
     def out_of_range(

@@ -1,4 +1,4 @@
-from re import escape
+from re import escape, fullmatch
 
 from pytest import mark, raises as assert_raises
 
@@ -141,3 +141,10 @@ def test_username_mother_create_method_empty_separators() -> None:
 
     assert len(value) == 60
     assert value.isalnum()
+
+
+@mark.unit_testing
+def test_username_mother_create_method_only_lowercase_alphanumeric_and_separators() -> None:
+    value = UsernameMother.create(separators='_')
+
+    assert fullmatch(pattern=r'[a-z0-9_]+', string=value)

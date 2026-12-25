@@ -11,7 +11,7 @@ else:
 
 
 from enum import StrEnum, unique
-from random import choice
+from random import choice, randbytes, randrange
 from typing import assert_never
 
 from value_object_pattern import EnumerationValueObject
@@ -173,12 +173,13 @@ class MacAddressMother(BaseMother[str]):
     @classmethod
     def _create(cls) -> str:
         """
-        Create a random MAC address value.
+        Create a random unicast MAC address value.
 
         Returns:
             str: Random MAC address string.
         """
-        return cls._random().mac_address()
+        # The lowest bit of the first octet marks multicast addresses, so that octet is always even.
+        return bytes((randrange(0, 256, 2), *randbytes(5))).hex(':')  # noqa: S311
 
     @classmethod
     def lowercase(cls) -> str:

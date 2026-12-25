@@ -11,6 +11,7 @@ else:
 
 
 from random import choice, randint
+from string import ascii_lowercase
 from typing import assert_never
 
 from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
@@ -19,6 +20,8 @@ from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
+
+from .utils import get_first_names, get_last_names
 
 
 class FullNameMother(BaseMother[str]):
@@ -98,13 +101,13 @@ class FullNameMother(BaseMother[str]):
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 
-        name = cls._random().name()
+        name = cls._full_name()
         while len(name) < length:
-            name += cls._random().name()
+            name += cls._full_name()
 
         name = name[:length]
         if name != name.strip():
-            name = name[:-1] + cls._random().lexify(text='?').lower()  # pragma: no cover
+            name = name[:-1] + choice(seq=ascii_lowercase)  # noqa: S311  # pragma: no cover
 
         match string_case:
             case StringCase.LOWERCASE:
@@ -120,6 +123,16 @@ class FullNameMother(BaseMother[str]):
                 assert_never(string_case)
 
         return name
+
+    @classmethod
+    def _full_name(cls) -> str:
+        """
+        Create a random first name and last name.
+
+        Returns:
+            str: First name and last name separated by a space.
+        """
+        return f'{choice(seq=get_first_names())} {choice(seq=get_last_names())}'  # noqa: S311
 
     @classmethod
     def of_length(cls, *, length: int) -> str:

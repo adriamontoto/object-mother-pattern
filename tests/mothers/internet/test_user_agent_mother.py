@@ -6,13 +6,8 @@ from object_mother_pattern.mothers import IntegerMother
 from object_mother_pattern.mothers.internet import UserAgentMother
 
 
-class _ShortUserAgentRandom:
-    def user_agent(self) -> str:
-        return 'short-agent'
-
-
-def _short_user_agent_random_factory(cls: type[UserAgentMother]) -> _ShortUserAgentRandom:
-    return _ShortUserAgentRandom()
+def _short_user_agent(cls: type[UserAgentMother]) -> str:
+    return 'short-agent'
 
 
 @mark.unit_testing
@@ -27,12 +22,12 @@ def test_user_agent_mother_create_method_happy_path() -> None:
 
 @mark.unit_testing
 def test_user_agent_mother_create_method_extends_short_generated_user_agent(monkeypatch: MonkeyPatch) -> None:
-    monkeypatch.setattr(UserAgentMother, '_random', classmethod(_short_user_agent_random_factory))
+    monkeypatch.setattr(UserAgentMother, '_user_agent', classmethod(_short_user_agent))
 
     value = UserAgentMother.create(min_length=30, max_length=30)
 
     assert type(value) is str
-    assert len(value) == 30
+    assert value == 'short-agentshort-agentshort-ag'
 
 
 @mark.unit_testing
@@ -153,3 +148,23 @@ def test_user_agent_mother_invalid_value_method() -> None:
 
     assert type(value) is str
     assert not value.isprintable()
+
+
+@mark.unit_testing
+def test_user_agent_mother_create_method_default_range_is_complete_user_agent() -> None:
+    for _ in range(2000):
+        value = UserAgentMother.create()
+
+        assert 64 <= len(value) <= 256
+        assert value.startswith('Mozilla/5.0 (')
+        assert value.count('Mozilla/5.0') == 1
+        assert '{' not in value
+        assert value[-1].isdigit()
+
+
+@mark.unit_testing
+def test_user_agent_mother_create_method_every_browser() -> None:
+    values = ' '.join(UserAgentMother.create() for _ in range(2000))
+
+    for browser in ('Chrome/', 'Edg/', 'OPR/', 'Vivaldi/', 'Firefox/', 'Version/', 'EdgA/', 'SamsungBrowser/', 'CriOS/', 'FxiOS/', 'EdgiOS/'):  # noqa: E501  # fmt: skip
+        assert browser in values

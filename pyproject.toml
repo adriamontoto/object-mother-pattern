@@ -41,7 +41,7 @@ keywords = [
 ]
 requires-python = '>=3.11'
 dependencies = [
-    'Faker>=36.1.0',
+    'tzdata>=2025.1; sys_platform == "win32"',
     'uuid6>=2025.0.1; python_version < "3.14"',
     'typing-extensions>=4.4.0; python_version < "3.12"',
     'value-object-pattern>=1.42.0',

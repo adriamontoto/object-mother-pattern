@@ -11,11 +11,14 @@ else:
 
 
 from random import choice, randint
+from string import ascii_lowercase
 
 from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
 
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
+
+from .utils import get_first_names, get_last_names
 
 
 class UsernameMother(BaseMother[str]):
@@ -92,16 +95,30 @@ class UsernameMother(BaseMother[str]):
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 
-        username = cls._random().user_name()
+        username = cls._username()
         while len(username) < length:
             separator = choice(seq=separators) if separators else ''  # noqa: S311  # pragma: no cover
-            username += separator + cls._random().user_name()  # pragma: no cover
+            username += separator + cls._username()  # pragma: no cover
 
         username = username[:length]
         if username[-1] in separators:
-            username = username[:-1] + cls._random().lexify(text='?').lower()  # pragma: no cover
+            username = username[:-1] + choice(seq=ascii_lowercase)  # noqa: S311  # pragma: no cover
 
         return username
+
+    @classmethod
+    def _username(cls) -> str:
+        """
+        Create a random username from a first name and a last name.
+
+        Returns:
+            str: Lowercase alphanumeric username, such as `rickydavila`, `rdavila` or `ricky42`.
+        """
+        first_name = choice(seq=get_first_names()).lower()  # noqa: S311
+        last_name = choice(seq=get_last_names()).lower()  # noqa: S311
+        number = randint(a=10, b=99)  # noqa: S311
+
+        return choice(seq=(f'{first_name}{last_name}', f'{first_name[0]}{last_name}', f'{first_name}{number}'))  # noqa: S311
 
     @classmethod
     def of_length(cls, *, length: int) -> str:

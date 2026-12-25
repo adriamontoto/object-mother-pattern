@@ -11,16 +11,13 @@ else:
 
 
 from abc import ABC, abstractmethod
-from datetime import date, datetime
 from inspect import isclass
-from random import choice
 from typing import Any, Generic, Iterable, TypeVar, get_args, get_origin
-from uuid import UUID, uuid4
 
-from faker import Faker
-from faker.providers import user_agent
 from value_object_pattern import ValueObject
 from value_object_pattern.models.collections import ListValueObject
+
+from ._invalid_type import create_invalid_type
 
 T = TypeVar('T')
 
@@ -117,19 +114,6 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         return mother_type
 
     @classmethod
-    def _random(cls) -> Faker:
-        """
-        Build a Faker instance configured for this package.
-
-        Returns:
-            Faker: Faker instance with the package's additional providers.
-        """
-        faker = Faker(use_weighting=False)
-        faker.add_provider(user_agent)
-
-        return faker
-
-    @classmethod
     @abstractmethod
     def create(cls, *, value: Any | None = None) -> T:
         """
@@ -146,16 +130,18 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         """
 
     @classmethod
-    def invalid_type(cls, *, remove_types: Iterable[type[Any]] | None = None) -> Any:  # noqa: C901
+    def invalid_type(cls, *, remove_types: Iterable[type[Any]] | None = None) -> Any:
         """
         Generate a value with a type that should be invalid for this mother.
 
         This helper is intended for negative-path tests. It automatically removes the concrete mother's target type when
-        available, then randomly selects from common primitive, collection, date, and UUID types.
+        available, then randomly selects from number, text, binary, collection, date, identifier, network, path,
+        pattern, enumeration and plain object types. It never returns `None`, a function or a class.
 
         Args:
             remove_types (Iterable[type[Any]] | None, optional): Additional candidate types to exclude from the
-            generated invalid values. Defaults to None.
+            generated invalid values. Their subclasses are excluded too, except `bool` for `int` and `datetime` for
+            `date`. Defaults to None.
 
         Returns:
             Any: Value whose type differs from the excluded types.
@@ -169,50 +155,11 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
         # >>> False
         ```
         """
-        faker = Faker()
-
         remove_types = set() if remove_types is None else set(remove_types)
         if hasattr(cls, '_type'):
             remove_types.add(cls._target_type())
 
-        types: list[Any] = []
-        if int not in remove_types:
-            types.append(faker.pyint())
-
-        if float not in remove_types:
-            types.append(faker.pyfloat())
-
-        if bool not in remove_types:
-            types.append(faker.pybool())
-
-        if str not in remove_types:
-            types.append(faker.pystr())
-
-        if bytes not in remove_types:
-            types.append(faker.pystr().encode())
-
-        if list not in remove_types:
-            types.append(faker.pylist())  #  pragma: no cover
-
-        if set not in remove_types:
-            types.append(faker.pyset())  #  pragma: no cover
-
-        if tuple not in remove_types:
-            types.append(faker.pytuple())  #  pragma: no cover
-
-        if dict not in remove_types:
-            types.append(faker.pydict())  #  pragma: no cover
-
-        if datetime not in remove_types:
-            types.append(faker.date_time())
-
-        if date not in remove_types:
-            types.append(faker.date_object())
-
-        if UUID not in remove_types:
-            types.append(uuid4())
-
-        return choice(seq=types)  # noqa: S311
+        return create_invalid_type(remove_types=remove_types)
 
     @classmethod
     def _target_type(cls) -> Any:

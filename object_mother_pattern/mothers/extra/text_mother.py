@@ -10,7 +10,8 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import choice, randint
+from random import choice, choices, randint
+from string import ascii_lowercase
 from typing import assert_never
 
 from value_object_pattern.usables import PositiveIntegerValueObject, StringValueObject
@@ -18,6 +19,7 @@ from value_object_pattern.usables import PositiveIntegerValueObject, StringValue
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers import StringCase
 from object_mother_pattern.mothers._string_case_value_object import StringCaseValueObject
+from object_mother_pattern.mothers.money.cryptocurrencies.utils import get_bip39_words
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
 
@@ -114,15 +116,15 @@ class TextMother(BaseMother[str]):
 
         length = randint(a=min_length, b=max_length)  # noqa: S311
 
-        text = cls._random().text(max_nb_chars=20) if length < 5 else cls._random().text(max_nb_chars=length)
+        text = cls._sentence()
         while len(text) < length:
-            text += cls._random().text(max_nb_chars=20) if length < 5 else cls._random().text(max_nb_chars=length)
+            text += choice(seq=(' ', '\n')) + cls._sentence()  # noqa: S311
 
         text = text[:length]
 
-        # Remove spaces at the end of the text due to the string cut
-        if length > 1 and text[-2] == ' ':
-            text = text[:-2] + cls._random().lexify(text='?') + text[-1]  # pragma: no cover
+        # The cut can leave a space or a period before the final period, so a letter replaces it
+        if length > 1 and not text[-2].isalpha():
+            text = text[:-2] + choice(seq=ascii_lowercase) + text[-1]  # noqa: S311  # pragma: no cover
 
         text = text[:-1] + '.'
 
@@ -139,7 +141,19 @@ class TextMother(BaseMother[str]):
             case _:  # pragma: no cover
                 assert_never(string_case)
 
-        return text  # noqa: S311
+        return text
+
+    @classmethod
+    def _sentence(cls) -> str:
+        """
+        Create a sentence of random English words.
+
+        Returns:
+            str: Capitalized sentence that ends with a period.
+        """
+        words = choices(population=get_bip39_words(), k=randint(a=4, b=10))  # noqa: S311
+
+        return ' '.join(words).capitalize() + '.'
 
     @classmethod
     def empty(cls) -> str:

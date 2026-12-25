@@ -11,14 +11,12 @@ else:
 
 
 from abc import ABC
-from datetime import date, datetime
 from enum import Enum
 from inspect import isclass
 from random import choice
 from typing import Any, Generic, Iterable, TypeVar, get_args, get_origin
-from uuid import UUID, uuid4
 
-from faker import Faker
+from ._invalid_type import create_invalid_type
 
 E = TypeVar('E', bound=Enum)
 
@@ -155,7 +153,7 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         return choice(seq=available_values)  # noqa: S311
 
     @staticmethod
-    def invalid_type(remove_types: Iterable[type[Any]] | None = None) -> Any:  # noqa: C901
+    def invalid_type(remove_types: Iterable[type[Any]] | None = None) -> Any:
         """
         Generate a value with a type that should be invalid for enum mothers.
 
@@ -163,7 +161,8 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
 
         Args:
             remove_types (Iterable[type[Any]] | None, optional): Candidate types to exclude from the generated invalid
-            values. Defaults to None.
+            values. Their subclasses are excluded too, except `bool` for `int` and `datetime` for `date`.
+            Defaults to None.
 
         Returns:
             Any: Value whose type differs from the excluded types.
@@ -191,45 +190,6 @@ class EnumerationMother(ABC, Generic[E]):  # noqa: UP046
         # >>> False
         ```
         """
-        faker = Faker()
-
         remove_types = set() if remove_types is None else set(remove_types)
 
-        types: list[Any] = []
-        if int not in remove_types:
-            types.append(faker.pyint())  # pragma: no cover
-
-        if float not in remove_types:
-            types.append(faker.pyfloat())  # pragma: no cover
-
-        if bool not in remove_types:
-            types.append(faker.pybool())  # pragma: no cover
-
-        if str not in remove_types:
-            types.append(faker.pystr())  # pragma: no cover
-
-        if bytes not in remove_types:
-            types.append(faker.pystr().encode())  # pragma: no cover
-
-        if list not in remove_types:
-            types.append(faker.pylist())  # pragma: no cover
-
-        if set not in remove_types:
-            types.append(faker.pyset())  # pragma: no cover
-
-        if tuple not in remove_types:
-            types.append(faker.pytuple())  # pragma: no cover
-
-        if dict not in remove_types:
-            types.append(faker.pydict())  # pragma: no cover
-
-        if datetime not in remove_types:
-            types.append(faker.date_time())  # pragma: no cover
-
-        if date not in remove_types:
-            types.append(faker.date_object())  # pragma: no cover
-
-        if UUID not in remove_types:
-            types.append(uuid4())  # pragma: no cover
-
-        return choice(seq=types)  # noqa: S311
+        return create_invalid_type(remove_types=remove_types)

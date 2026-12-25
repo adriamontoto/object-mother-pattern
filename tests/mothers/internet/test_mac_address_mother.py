@@ -272,3 +272,10 @@ def test_mac_address_mother_invalid_type_method() -> None:
     value = MacAddressMother.invalid_type()
 
     assert type(value) is not str
+
+
+@mark.unit_testing
+def test_mac_address_mother_universal_format_method_is_unicast() -> None:
+    value = MacAddressMother.universal_format()
+
+    assert int(value.split(':')[0], 16) % 2 == 0

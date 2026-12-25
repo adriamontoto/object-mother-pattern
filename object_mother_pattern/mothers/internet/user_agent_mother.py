@@ -10,7 +10,8 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
-from random import randint
+from random import choice, randint
+from string import ascii_lowercase
 
 from value_object_pattern.usables import PositiveIntegerValueObject
 from value_object_pattern.usables.internet import UserAgentValueObject
@@ -18,10 +19,13 @@ from value_object_pattern.usables.internet import UserAgentValueObject
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
 
+from .utils._user_agents import create_browser_user_agent
+
 
 class UserAgentMother(BaseMother[str]):
     """
-    UserAgentMother class is responsible for creating random user agent values.
+    UserAgentMother class is responsible for creating random user agent values of current desktop, Android and iOS
+    browsers.
 
     Example:
     ```python
@@ -29,7 +33,7 @@ class UserAgentMother(BaseMother[str]):
 
     agent = UserAgentMother.create()
     print(agent)
-    # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/536.1 (KHTML, like Gecko) Chrome/44.0.865.0 Safari/536.1
+    # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36
     ```
     """
 
@@ -40,6 +44,9 @@ class UserAgentMother(BaseMother[str]):
         Create a random user agent value. If a specific user agent value is provided via `value`, it is returned after
         validation. Otherwise, a random user agent value is generated within the provided range of `min_length` and
         `max_length` (both included).
+
+        The value is a complete user agent when its length is in the range, which is always true for the default range.
+        Otherwise, it is repeated and cut to a length in the range.
 
         Args:
             value (str | None, optional): Specific value to return. Defaults to None.
@@ -65,7 +72,7 @@ class UserAgentMother(BaseMother[str]):
 
         agent = UserAgentMother.create()
         print(agent)
-        # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/536.1 (KHTML, like Gecko) Chrome/44.0.865.0 Safari/536.1
+        # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36
         ```
         """
         if value is not None:
@@ -80,17 +87,29 @@ class UserAgentMother(BaseMother[str]):
         if min_length > max_length:
             raise ValueError(f'{cls.__name__} min_length <<<{min_length}>>> must be lower than or equal to max_length <<<{max_length}>>>.')  # noqa: E501  # fmt: skip
 
-        length = randint(a=min_length, b=max_length)  # noqa: S311
+        user_agent = cls._user_agent()
+        if min_length <= len(user_agent) <= max_length:
+            return user_agent
 
-        user_agent = cls._random().user_agent()
+        length = randint(a=min_length, b=max_length)  # noqa: S311
         while len(user_agent) < length:
-            user_agent += cls._random().user_agent()
+            user_agent += cls._user_agent()
 
         user_agent = user_agent[:length]
         if user_agent != user_agent.strip():
-            user_agent = user_agent[:-1] + cls._random().lexify(text='?').lower()  # pragma: no cover
+            user_agent = user_agent[:-1] + choice(seq=ascii_lowercase)  # noqa: S311  # pragma: no cover
 
         return user_agent[:length]
+
+    @classmethod
+    def _user_agent(cls) -> str:
+        """
+        Create the user agent of a random desktop, Android or iOS browser.
+
+        Returns:
+            str: Complete user agent string.
+        """
+        return create_browser_user_agent()
 
     @classmethod
     def of_length(cls, *, length: int) -> str:
@@ -113,7 +132,7 @@ class UserAgentMother(BaseMother[str]):
 
         agent = UserAgentMother.of_length(length=100)
         print(agent)
-        # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/536.1 (KHTML, like Gecko) Chrome/44.0.865.0 Safari/536.1
+        # >>> Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36
         ```
         """
         return cls.create(min_length=length, max_length=length)

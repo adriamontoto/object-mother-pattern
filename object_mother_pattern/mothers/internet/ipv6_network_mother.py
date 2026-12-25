@@ -10,6 +10,9 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from ipaddress import IPv6Network
+from random import getrandbits, randint
+
 from value_object_pattern.usables.internet import Ipv6NetworkValueObject
 
 from object_mother_pattern.models import BaseMother
@@ -61,7 +64,7 @@ class Ipv6NetworkMother(BaseMother[str]):
 
             return value
 
-        return cls._random().ipv6(network=True)
+        return str(IPv6Network(address=(getrandbits(128), randint(a=0, b=128)), strict=False))  # noqa: S311
 
     @classmethod
     def invalid_value(cls) -> str:

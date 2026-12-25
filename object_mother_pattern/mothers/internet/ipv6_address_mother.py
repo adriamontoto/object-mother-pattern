@@ -10,6 +10,9 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from ipaddress import IPv6Address
+from random import getrandbits
+
 from value_object_pattern.usables.internet import Ipv6AddressValueObject
 
 from object_mother_pattern.models import BaseMother
@@ -61,7 +64,7 @@ class Ipv6AddressMother(BaseMother[str]):
 
             return value
 
-        return cls._random().ipv6()
+        return str(IPv6Address(address=getrandbits(128)))
 
     @classmethod
     def unspecified(cls) -> str:

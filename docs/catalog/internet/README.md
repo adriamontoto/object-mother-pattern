@@ -83,7 +83,7 @@ from object_mother_pattern.mothers.internet import (
 | `EmailAddressMother` | Email address strings. |
 | `ImeiMother` | IMEI values. |
 | `AwsCloudRegionMother` | AWS region identifiers. |
-| `UserAgentMother` | User-agent strings. |
+| `UserAgentMother` | User-agent strings of current desktop, Android, and iOS browsers. |
 | `MediaTypeMother` | Common media types such as `application/json`; `with_parameters()` adds a `charset`. |
 | `SemanticVersionMother` | `major.minor.patch` versions such as `4.12.7`, up to `255.255.255`; `major`, `minor` and `patch` can be fixed. |
 

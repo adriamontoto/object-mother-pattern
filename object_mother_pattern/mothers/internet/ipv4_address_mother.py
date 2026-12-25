@@ -10,10 +10,15 @@ else:
     from typing_extensions import override  # pragma: no cover
 
 
+from ipaddress import IPv4Address, IPv4Network
+from random import choice, getrandbits, randint
+
 from value_object_pattern.usables.internet import Ipv4AddressValueObject
 
 from object_mother_pattern.models import BaseMother
 from object_mother_pattern.mothers.primitives.string_mother import StringMother
+
+_PRIVATE_NETWORKS = (IPv4Network('10.0.0.0/8'), IPv4Network('172.16.0.0/12'), IPv4Network('192.168.0.0/16'))
 
 
 class Ipv4AddressMother(BaseMother[str]):
@@ -61,7 +66,7 @@ class Ipv4AddressMother(BaseMother[str]):
 
             return value
 
-        return cls._random().ipv4()
+        return str(IPv4Address(address=getrandbits(32)))
 
     @classmethod
     def public(cls) -> str:
@@ -80,7 +85,11 @@ class Ipv4AddressMother(BaseMother[str]):
         # >>> 67.137.90.113
         ```
         """
-        return cls._random().ipv4_public()
+        address = IPv4Address(address=getrandbits(32))
+        while not address.is_global or address.is_multicast:
+            address = IPv4Address(address=getrandbits(32))  # pragma: no cover
+
+        return str(address)
 
     @classmethod
     def private(cls) -> str:
@@ -102,7 +111,9 @@ class Ipv4AddressMother(BaseMother[str]):
         # >>> 192.168.73.117
         ```
         """
-        return cls._random().ipv4_private()
+        network = choice(seq=_PRIVATE_NETWORKS)  # noqa: S311
+
+        return str(network[randint(a=0, b=network.num_addresses - 1)])  # noqa: S311
 
     @classmethod
     def unspecified(cls) -> str:

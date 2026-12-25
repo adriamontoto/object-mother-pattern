@@ -240,3 +240,11 @@ def test_text_mother_invalid_value_method_happy_path() -> None:
 
     assert type(value) is str
     assert not value.isprintable()
+
+
+@mark.unit_testing
+def test_text_mother_create_method_ends_with_letter_and_period() -> None:
+    value = TextMother.create(min_length=2)
+
+    assert value[-2].isalpha()
+    assert value[-1] == '.'

@@ -288,6 +288,7 @@ from object_mother_pattern.mothers.identifiers.countries.spain import (
     PassportMother,
     PhoneNumberMother,
     VehiclePlateMother,
+    VehiclePlateType,
 )
 ```
 
@@ -316,13 +317,18 @@ from object_mother_pattern.mothers.identifiers.countries.spain import (
 
 All specific Spanish vehicle-plate mothers support:
 
-- `create(*, value: str | None = None) -> str`
+- `create(*, value: str | None = None, string_case: StringCase | None = None) -> str`
 - `invalid_value() -> str`
 
 Aggregate mother:
 
-- `VehiclePlateMother.create(*, value: str | None = None) -> str`
+- `VehiclePlateMother.create(*, value: str | None = None, plate_type: VehiclePlateType | str | None = None, exclude: Iterable[VehiclePlateType | str] | None = None, string_case: StringCase | None = None) -> str`
 - `VehiclePlateMother.invalid_value() -> str`
+
+Plates have no separators and use a random case unless `string_case` is given.
+
+`VehiclePlateType` is the supported plate-type enum. Use the specific mothers when the plate type matters; otherwise use
+`VehiclePlateMother`.
 
 Specific plate-family mothers:
 

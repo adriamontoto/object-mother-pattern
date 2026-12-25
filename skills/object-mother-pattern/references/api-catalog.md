@@ -142,6 +142,7 @@ Imports:
 ```python
 from object_mother_pattern import DateMother, DatetimeMother, StringDateMother, StringDatetimeMother
 from object_mother_pattern.mothers.dates import (
+    CronExpressionMother,
     DurationMother,
     StringTimeMother,
     StringTimezoneMother,
@@ -202,6 +203,13 @@ Generated times have no timezone. Range bounds with a timezone raise `ValueError
 - `positive_or_zero(*, max: timedelta = timedelta(days=100)) -> timedelta`
 - `negative(*, min: timedelta = timedelta(days=-100)) -> timedelta`
 - `negative_or_zero(*, min: timedelta = timedelta(days=-100)) -> timedelta`
+
+### CronExpressionMother
+
+- `create(*, value: str | None = None) -> str`
+- `invalid_value() -> str`
+
+Generated expressions have five numeric fields. Names such as `MON` and macros such as `@daily` are not generated.
 
 ## ULID Identifiers
 

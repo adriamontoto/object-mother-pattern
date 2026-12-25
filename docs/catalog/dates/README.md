@@ -12,6 +12,7 @@ The package requires Faker 36.1 or newer, whose runtime dependencies no longer i
 ```python
 from object_mother_pattern import DateMother, DatetimeMother, StringDateMother, StringDatetimeMother
 from object_mother_pattern.mothers.dates import (
+    CronExpressionMother,
     DurationMother,
     StringTimeMother,
     StringTimezoneMother,
@@ -33,6 +34,7 @@ from object_mother_pattern.mothers.dates import (
 | `TimeMother` | `time` values without timezone, inside an optional range. |
 | `StringTimeMother` | ISO 8601 time strings without timezone. |
 | `DurationMother` | `timedelta` values with ranges and sign helpers. |
+| `CronExpressionMother` | Five-field cron expressions such as `*/15 8-18 * * 1,3,5`. |
 
 ## Example
 

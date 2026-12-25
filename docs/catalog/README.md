@@ -58,6 +58,7 @@ See [Primitive Mothers](primitives/README.md) for method-level guidance and exam
 | `TimeMother` | `time` values without timezone. |
 | `StringTimeMother` | ISO 8601 time strings. |
 | `DurationMother` | `timedelta` values. |
+| `CronExpressionMother` | Five-field cron expressions. |
 
 Import:
 

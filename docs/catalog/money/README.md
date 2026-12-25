@@ -6,6 +6,7 @@ Money mothers generate payment-shaped and cryptocurrency-shaped values for tests
 
 ```python
 from object_mother_pattern import CreditCardMother, IbanMother
+from object_mother_pattern.mothers.money import CurrencyCodeMother
 from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 ```
 
@@ -14,6 +15,7 @@ from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 | Mother | Typical Uses |
 | --- | --- |
 | `IbanMother` | IBAN values with supported country lengths and computed check digits. Spanish values also have valid national control digits. |
+| `CurrencyCodeMother` | ISO 4217 alphabetic currency codes such as `EUR`. |
 | `CreditCardMother` | Any supported credit-card brand. |
 | `VisaCreditCardMother` | Visa-like card numbers with Luhn checksum. |
 | `MastercardCreditCardMother` | Mastercard-like card numbers with Luhn checksum. |

@@ -232,7 +232,7 @@ The package includes mothers for:
 | Dates | `DateMother`, `DatetimeMother`, `StringDateMother`, `StringDatetimeMother`, timezone mothers |
 | Identifiers | UUID mothers, Spanish identifiers, world/country code identifiers |
 | Internet | URLs, domains, hosts, ports, IP addresses, networks, MAC addresses, email addresses, user agents |
-| Money | IBANs, credit cards by brand, Bitcoin wallet values |
+| Money | IBANs, currency codes, credit cards by brand, Bitcoin wallet values |
 | People | Full names, usernames, passwords |
 | Extra | Text snippets |
 

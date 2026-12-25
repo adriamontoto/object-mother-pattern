@@ -117,6 +117,7 @@ See [Internet Mothers](internet/README.md) for URL, address, network, slug, key,
 | Mother | Purpose |
 | --- | --- |
 | `IbanMother` | IBAN-like values. |
+| `CurrencyCodeMother` | ISO 4217 currency codes. |
 | `CreditCardMother` | Credit card values across supported brands. |
 | Brand-specific credit card mothers | Visa, Mastercard, American Express, and Discover values. |
 | `BtcWalletMother` | Bitcoin wallet-like values using the bundled BIP39 word list. |
@@ -125,6 +126,7 @@ Import:
 
 ```python
 from object_mother_pattern import CreditCardMother, IbanMother
+from object_mother_pattern.mothers.money import CurrencyCodeMother
 from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 ```
 

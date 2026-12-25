@@ -502,6 +502,7 @@ from object_mother_pattern import (
     MastercardCreditCardMother,
     VisaCreditCardMother,
 )
+from object_mother_pattern.mothers.money import CurrencyCodeMother
 from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 ```
 
@@ -509,6 +510,13 @@ from object_mother_pattern.mothers.money.cryptocurrencies import BtcWalletMother
 
 - `IbanMother.create(*, value: str | None = None, country_code: str | None = None) -> str`
 - `IbanMother.invalid_value() -> str`
+
+Spanish IBANs also have valid national control digits.
+
+### Currency Codes
+
+- `CurrencyCodeMother.create(*, value: str | None = None) -> str`
+- `CurrencyCodeMother.invalid_value() -> str`
 
 ### Credit Cards
 

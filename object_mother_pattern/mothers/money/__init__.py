@@ -7,6 +7,7 @@ from .credit_cards import (
     VisaCreditCardMother,
 )
 from .cryptocurrencies import BtcWalletMother
+from .currency_code_mother import CurrencyCodeMother
 from .iban_mother import IbanMother
 
 __all__ = (
@@ -14,6 +15,7 @@ __all__ = (
     'BtcWalletMother',
     'CreditCardBrand',
     'CreditCardMother',
+    'CurrencyCodeMother',
     'DiscoverCreditCardMother',
     'IbanMother',
     'MastercardCreditCardMother',

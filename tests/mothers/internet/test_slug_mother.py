@@ -9,7 +9,7 @@ _SLUG_REGEX: Pattern[str] = re_compile(pattern=r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 
 
 @mark.unit_testing
-def test_slug_mother_happy_path() -> None:
+def test_slug_mother_create_method_happy_path() -> None:
     value = SlugMother.create()
 
     assert type(value) is str
@@ -18,44 +18,44 @@ def test_slug_mother_happy_path() -> None:
 
 
 @mark.unit_testing
-def test_slug_mother_value() -> None:
+def test_slug_mother_create_method_value() -> None:
     value = SlugMother.create()
 
     assert SlugMother.create(value=value) == value
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_value_type() -> None:
+def test_slug_mother_create_method_invalid_value_type() -> None:
     with assert_raises(TypeError, match='SlugMother value must be a string.'):
         SlugMother.create(value=SlugMother.invalid_type())
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_min_length_type() -> None:
+def test_slug_mother_create_method_invalid_min_length_type() -> None:
     with assert_raises(TypeError, match='SlugMother min_length must be an integer.'):
         SlugMother.create(min_length=IntegerMother.invalid_type())
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_max_length_type() -> None:
+def test_slug_mother_create_method_invalid_max_length_type() -> None:
     with assert_raises(TypeError, match='SlugMother max_length must be an integer.'):
         SlugMother.create(max_length=IntegerMother.invalid_type())
 
 
 @mark.unit_testing
-def test_slug_mother_min_length_less_than_one() -> None:
+def test_slug_mother_create_method_min_length_less_than_one() -> None:
     with assert_raises(ValueError, match='SlugMother min_length must be greater than or equal to 1.'):
         SlugMother.create(min_length=IntegerMother.negative())
 
 
 @mark.unit_testing
-def test_slug_mother_max_length_less_than_one() -> None:
+def test_slug_mother_create_method_max_length_less_than_one() -> None:
     with assert_raises(ValueError, match='SlugMother max_length must be greater than or equal to 1.'):
         SlugMother.create(max_length=IntegerMother.negative())
 
 
 @mark.unit_testing
-def test_slug_mother_min_length_greater_than_max_length() -> None:
+def test_slug_mother_create_method_min_length_greater_than_max_length() -> None:
     min_value = IntegerMother.create(min=1, max=31)
     max_value = IntegerMother.create(min=32, max=64)
 
@@ -64,7 +64,7 @@ def test_slug_mother_min_length_greater_than_max_length() -> None:
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_type() -> None:
+def test_slug_mother_invalid_type_method() -> None:
     assert type(SlugMother.invalid_type()) is not str
 
 
@@ -87,7 +87,7 @@ def test_slug_mother_of_length_method_with_single_character() -> None:
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_slug_value() -> None:
+def test_slug_mother_invalid_value_method() -> None:
     value = SlugMother.invalid_value()
 
     assert type(value) is str
@@ -95,6 +95,6 @@ def test_slug_mother_invalid_slug_value() -> None:
 
 
 @mark.unit_testing
-def test_slug_mother_invalid_min_length_type_for_of_length() -> None:
+def test_slug_mother_of_length_method_invalid_length_type() -> None:
     with assert_raises(TypeError, match='SlugMother min_length must be an integer.'):
         SlugMother.of_length(length=StringMother.invalid_type(remove_types=(int,)))

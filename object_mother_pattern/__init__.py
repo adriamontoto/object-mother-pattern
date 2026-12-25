@@ -1,4 +1,4 @@
-__version__ = '3.16.1'
+__version__ = '3.17.0'
 
 from .mothers import (
     AmexCreditCardMother,

@@ -2,6 +2,163 @@
 
 <!-- version list -->
 
+## v3.17.0 (2026-12-25)
+
+### 🐛 Bug Fixes
+
+- Update dependencies and remove deprecated packages
+  ([`33a5c21`](https://github.com/adriamontoto/object-mother-pattern/commit/33a5c2106c78091053bbd14e1dd887cea234240a))
+
+- **internet**: Raise a clear error for impossible DomainMother constraints
+  ([`3eaa282`](https://github.com/adriamontoto/object-mother-pattern/commit/3eaa282beb238d6d50baf25fefa835345a886d07))
+
+- **internet**: Return normalized lines from the content list loaders
+  ([`3460f97`](https://github.com/adriamontoto/object-mother-pattern/commit/3460f97aed654da66742351cdfff9556c049e36b))
+
+- **models**: Exclude accepted types from BaseMother invalid_type
+  ([`7528ad5`](https://github.com/adriamontoto/object-mother-pattern/commit/7528ad5c5ffaeb50bdf7fad1eee9f5ad33b1c471))
+
+- **money**: Generate valid control digits for Spanish IBANs
+  ([`23fdfa4`](https://github.com/adriamontoto/object-mother-pattern/commit/23fdfa4a32bd8869d5901947e07f5c42d0b5eefe))
+
+- **money**: Guard unknown brands in CreditCardMother with assert_never
+  ([`689eeaa`](https://github.com/adriamontoto/object-mother-pattern/commit/689eeaa7b84517288bb27b5267cb5e6818ea0c6e))
+
+### 📦 Build System
+
+- Bump filelock from 4.2.4 to 4.3.0
+  ([#169](https://github.com/adriamontoto/object-mother-pattern/pull/169),
+  [`9c91547`](https://github.com/adriamontoto/object-mother-pattern/commit/9c9154770cf42f994476447adadb7efe8ce48590))
+
+- Bump the uv-minor-patch group across 1 directory with 5 updates
+  ([#168](https://github.com/adriamontoto/object-mother-pattern/pull/168),
+  [`540f5e4`](https://github.com/adriamontoto/object-mother-pattern/commit/540f5e41ef8f46093da1947cf0f6f9263a9a064b))
+
+- Bump types-python-dateutil from 2.9.0.20261021 to 2.9.0.20261029
+  ([#164](https://github.com/adriamontoto/object-mother-pattern/pull/164),
+  [`559fda3`](https://github.com/adriamontoto/object-mother-pattern/commit/559fda33ceba424e9b2082b19ab7d82270d593a7))
+
+- Use ty instead of mypy
+  ([`c877164`](https://github.com/adriamontoto/object-mother-pattern/commit/c877164c1601ee639ab4a84ededac300e2097b2c))
+
+### 🧹 Chores
+
+- Update content lists ([#166](https://github.com/adriamontoto/object-mother-pattern/pull/166),
+  [`f17f118`](https://github.com/adriamontoto/object-mother-pattern/commit/f17f118995c01e6d50465e5b4054cc1d58131a65))
+
+- Update content lists ([#162](https://github.com/adriamontoto/object-mother-pattern/pull/162),
+  [`911eeff`](https://github.com/adriamontoto/object-mother-pattern/commit/911eeffce0da2c429010acb81017cb44ed3bbede))
+
+### 🤖 Continuous Integration
+
+- Bump actions/download-artifact from 5.0.0 to 8.0.2
+  ([#158](https://github.com/adriamontoto/object-mother-pattern/pull/158),
+  [`998e6b4`](https://github.com/adriamontoto/object-mother-pattern/commit/998e6b4ab0f30692d8994f22e1904dd5c122a131))
+
+- Bump actions/upload-artifact from 4.6.2 to 7.0.2
+  ([#159](https://github.com/adriamontoto/object-mother-pattern/pull/159),
+  [`faa6d51`](https://github.com/adriamontoto/object-mother-pattern/commit/faa6d5128493e9a1098653823959f79c92270247))
+
+- Bump https://github.com/commitizen-tools/commitizen from v4.7.1 to 4.19.4
+  ([#167](https://github.com/adriamontoto/object-mother-pattern/pull/167),
+  [`99ab45f`](https://github.com/adriamontoto/object-mother-pattern/commit/99ab45f81bade55531f206eee185c6431c44c69b))
+
+- Bump https://github.com/gitleaks/gitleaks from v8.27.0 to 8.30.1
+  ([#154](https://github.com/adriamontoto/object-mother-pattern/pull/154),
+  [`834b67b`](https://github.com/adriamontoto/object-mother-pattern/commit/834b67bc46e6afc10c20aefe802fbfc8036115c3))
+
+- Bump https://github.com/pre-commit/pre-commit-hooks from v5.0.0 to 6.0.0
+  ([#155](https://github.com/adriamontoto/object-mother-pattern/pull/155),
+  [`ceb09fa`](https://github.com/adriamontoto/object-mother-pattern/commit/ceb09fa0922d97f57170f5f1e1691acb452c0aa8))
+
+- Bump peter-evans/create-pull-request from 7.0.11 to 8.1.1
+  ([#148](https://github.com/adriamontoto/object-mother-pattern/pull/148),
+  [`171b857`](https://github.com/adriamontoto/object-mother-pattern/commit/171b857dd894ba7d9f2a15a48261f286c37dbc84))
+
+- Bump py-cov-action/python-coverage-comment-action from 3.37 to 4.5
+  ([#160](https://github.com/adriamontoto/object-mother-pattern/pull/160),
+  [`c71f96b`](https://github.com/adriamontoto/object-mother-pattern/commit/c71f96bfbae98db9340ffcdf3d73a9057989fc08))
+
+- Bump the actions-minor-patch group across 1 directory with 4 updates
+  ([#157](https://github.com/adriamontoto/object-mother-pattern/pull/157),
+  [`0da1317`](https://github.com/adriamontoto/object-mother-pattern/commit/0da131757e494d6f48f56c816078a84b7b665deb))
+
+- Commits do not trigger a release by themselves
+  ([`8355602`](https://github.com/adriamontoto/object-mother-pattern/commit/835560220281f18ba3f50fda7cc684f031eadfb7))
+
+### 📚 Documentation
+
+- Align docstrings and documentation with value-object-pattern
+  ([`db5753f`](https://github.com/adriamontoto/object-mother-pattern/commit/db5753f9b7882a81f3ddfbb15e2eb770ea4d3b00))
+
+- Update the agent skill for Python 3.15 and new mothers
+  ([`552dfd3`](https://github.com/adriamontoto/object-mother-pattern/commit/552dfd3d250a344c342e56c94d4b016b6f6e1d8c))
+
+### ✨ Features
+
+- Implement UnionMother to combine several mothers
+  ([`efd17c7`](https://github.com/adriamontoto/object-mother-pattern/commit/efd17c70932ac4f4d7686026a24cee50aa72f858))
+
+- Make object mothers predictible
+  ([`a289d95`](https://github.com/adriamontoto/object-mother-pattern/commit/a289d9571c3a4238c29e1ea179796b76935dd202))
+
+- **dates**: Implement CronExpressionMother
+  ([`343e4e4`](https://github.com/adriamontoto/object-mother-pattern/commit/343e4e4c0042e2918a21f3f6f4943d58576bb1ce))
+
+- **dates**: Implement TimeMother, StringTimeMother and DurationMother
+  ([`5958866`](https://github.com/adriamontoto/object-mother-pattern/commit/59588660621fc0cf53fc66dc5d8ae578ca85bb5c))
+
+- **identifiers**: Implement Spanish PhoneNumberMother
+  ([`6463276`](https://github.com/adriamontoto/object-mother-pattern/commit/6463276113f6b9b9c4d73535e2c343fb8ddf580b))
+
+- **identifiers**: Implement Spanish vehicle plate mothers
+  ([`713ede6`](https://github.com/adriamontoto/object-mother-pattern/commit/713ede6e3dbceb4a3e8915e1d949bf7489068e09))
+
+- **identifiers**: Implement UlidMother
+  ([`0e1cbd9`](https://github.com/adriamontoto/object-mother-pattern/commit/0e1cbd90f943ccde5c023de88aa3ca2e8f42d399))
+
+- **identifiers**: Implement world identifier mothers
+  ([`e2e6c14`](https://github.com/adriamontoto/object-mother-pattern/commit/e2e6c14aeac657eab8ab5b1b8b838a5d2f01ef35))
+
+- **internet**: Implement HttpMethodMother
+  ([`efaf5fb`](https://github.com/adriamontoto/object-mother-pattern/commit/efaf5fbb46c6bb6a1a752c0ba71a4dd6cc6e4cea))
+
+- **internet**: Implement HttpStatusCodeMother
+  ([`8ca098d`](https://github.com/adriamontoto/object-mother-pattern/commit/8ca098d0a2ed4f95ae8781280170734ad5fb94bc))
+
+- **internet**: Implement MediaTypeMother and SemanticVersionMother
+  ([`fa32cfe`](https://github.com/adriamontoto/object-mother-pattern/commit/fa32cfe4044365c08fa0aaf4c98fa6f6afb675f5))
+
+- **internet**: Implement SnakeCaseKeyMother and KebabCaseKeyMother
+  ([`323b6a4`](https://github.com/adriamontoto/object-mother-pattern/commit/323b6a46f285e0d7060f3c9c6aac689504aeb18c))
+
+- **money**: Implement CurrencyCodeMother
+  ([`6b4901c`](https://github.com/adriamontoto/object-mother-pattern/commit/6b4901cfddd3b016b718a3f458415d0635911850))
+
+### 🚀 Performance Improvements
+
+- Replace Faker with the standard library in the mothers
+  ([`cbb3568`](https://github.com/adriamontoto/object-mother-pattern/commit/cbb3568244844880db5dea34dc8fa6725bc136f9))
+
+### 🔨 Refactoring
+
+- Use value objects to validate the mothers parameters
+  ([`6f93713`](https://github.com/adriamontoto/object-mother-pattern/commit/6f93713f304ae60009d5b0fe2ef73f81c84855f1))
+
+- **dates**: Replace python-dateutil with standard-library year shifts
+  ([`991ef58`](https://github.com/adriamontoto/object-mother-pattern/commit/991ef587939b89344b1c36fc9017055bd4be18b1))
+
+### 🧪 Testing
+
+- Remove docstrings from tests
+  ([`60a4a8e`](https://github.com/adriamontoto/object-mother-pattern/commit/60a4a8e34e68745af7aec1f2f92fedcd166e9c15))
+
+- Split combined tests and match complete error messages
+  ([`9e0e678`](https://github.com/adriamontoto/object-mother-pattern/commit/9e0e6789c19af6947224087bd8e94e0ac1520077))
+
+- Unify test names across mothers
+  ([`f3f9d48`](https://github.com/adriamontoto/object-mother-pattern/commit/f3f9d48219e0347456809c9e5e2b6441f24070a3))
+
 ## v3.16.1 (2026-11-06)
 
 ### 🐛 Bug Fixes

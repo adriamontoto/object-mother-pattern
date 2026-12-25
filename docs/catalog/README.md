@@ -102,6 +102,7 @@ Internet mothers cover network and web-shaped values:
 | Addresses and networks | `IpAddressMother`, `Ipv4AddressMother`, `Ipv6AddressMother`, `IpNetworkMother` |
 | Network metadata | `MacAddressMother`, `PortMother`, `AwsCloudRegionMother`, `UserAgentMother` |
 | Keys and slugs | `KeyMother`, `SlugMother` |
+| Protocol values | `MediaTypeMother`, `SemanticVersionMother` |
 | Contact-like values | `EmailAddressMother`, `ImeiMother` |
 
 Import:

@@ -358,7 +358,9 @@ from object_mother_pattern.mothers.internet import (
     KebabCaseKeyMother,
     KeyMother,
     MacAddressMother,
+    MediaTypeMother,
     PortMother,
+    SemanticVersionMother,
     SlugMother,
     SnakeCaseKeyMother,
     SnakeCaseKeyMother,
@@ -366,6 +368,14 @@ from object_mother_pattern.mothers.internet import (
     UserAgentMother,
 )
 ```
+
+### Media Types And Versions
+
+- `MediaTypeMother.create(*, value: str | None = None) -> str`
+- `MediaTypeMother.invalid_value() -> str`
+- `MediaTypeMother.with_parameters() -> str`
+- `SemanticVersionMother.create(*, value: str | None = None, major: int | None = None, minor: int | None = None, patch: int | None = None) -> str`
+- `SemanticVersionMother.invalid_value() -> str`
 
 ### URLs, Hosts, Domains, And Email
 

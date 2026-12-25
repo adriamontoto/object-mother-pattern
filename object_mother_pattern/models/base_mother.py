@@ -22,6 +22,7 @@ from faker.providers import user_agent
 
 try:
     from value_object_pattern import ValueObject
+    from value_object_pattern.models.collections import ListValueObject
 
     HAS_VALUE_OBJECTS = True
 
@@ -92,13 +93,38 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
                 if not isclass(object=mother_type) and get_origin(tp=mother_type) is None:
                     raise TypeError(f'BaseMother[...] <<<{mother_type}>>> must be a type. Got <<<{type(mother_type).__name__}>>> type.')  # noqa: E501  # fmt: skip
 
-                if HAS_VALUE_OBJECTS and isclass(object=mother_type) and issubclass(mother_type, ValueObject):
-                    mother_type = mother_type.type()
+                if HAS_VALUE_OBJECTS and isclass(object=mother_type) and issubclass(mother_type, ListValueObject):
+                    # List value objects report their item type, so the wrapped primitive is recorded as list.
+                    mother_type = list
+
+                elif HAS_VALUE_OBJECTS and isclass(object=mother_type) and issubclass(mother_type, ValueObject):
+                    mother_type = cls._builtin_type(mother_type=mother_type.type())
 
                 cls._type = mother_type
                 return
 
         raise TypeError('BaseMother must be parameterized, e.g. "class BooleanMother(BaseMother[bool])".')
+
+    @staticmethod
+    def _builtin_type(*, mother_type: Any) -> Any:
+        """
+        Reduce a value-object inner type to the builtin primitive it accepts.
+
+        Enumeration value objects report their enumeration class (for example a `StrEnum`) as inner type, but they
+        accept the builtin primitive, so that primitive is the type invalid-value helpers must exclude.
+
+        Args:
+            mother_type: Inner type reported by the value object.
+
+        Returns:
+            Any: The matching builtin primitive, or `mother_type` unchanged when it is not a primitive subclass.
+        """
+        if isclass(object=mother_type):
+            for primitive in (bool, int, float, str, bytes):
+                if issubclass(mother_type, primitive):
+                    return primitive
+
+        return mother_type
 
     @classmethod
     def _random(cls) -> Faker:
@@ -147,7 +173,7 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
 
         remove_types = set() if remove_types is None else set(remove_types)
         if hasattr(cls, '_type'):
-            remove_types.add(cls._type)
+            remove_types.add(cls._target_type())
 
         types: list[Any] = []
         if int not in remove_types:
@@ -187,3 +213,18 @@ class BaseMother(ABC, Generic[T]):  # noqa: UP046
             types.append(uuid4())
 
         return choice(seq=types)  # noqa: S311
+
+    @classmethod
+    def _target_type(cls) -> Any:
+        """
+        Return the runtime class of the concrete mother's target type.
+
+        Parameterized generic targets such as `list[T]` or `dict[K, V]` are reduced to their origin class (`list` or
+        `dict`), so invalid-value helpers exclude the values the mother actually accepts.
+
+        Returns:
+            Any: The target runtime class, or `None` when the class declares no target type.
+        """
+        mother_type = getattr(cls, '_type', None)
+
+        return get_origin(tp=mother_type) or mother_type

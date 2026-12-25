@@ -141,10 +141,20 @@ Imports:
 
 ```python
 from object_mother_pattern import DateMother, DatetimeMother, StringDateMother, StringDatetimeMother
-from object_mother_pattern.mothers.dates import StringTimezoneMother, TimezoneMother
+from object_mother_pattern.mothers.dates import (
+    DurationMother,
+    StringTimeMother,
+    StringTimezoneMother,
+    TimeMother,
+    TimezoneMother,
+)
 ```
 
 ### DateMother
+
+Date and datetime ranges use calendar-year offsets. Leap days clamp to February 28 in a non-leap target year;
+datetime boundaries are normalized to UTC. Use explicit bounds when exact dates matter.
+Faker 36.1 or newer is required so older Faker releases cannot reintroduce `python-dateutil` transitively.
 
 - `create(*, value: date | None = None, start_date: date | None = None, end_date: date | None = None) -> date`
 - `out_of_range(*, start_date: date | None = None, end_date: date | None = None, range: int = 100) -> date`
@@ -173,6 +183,25 @@ from object_mother_pattern.mothers.dates import StringTimezoneMother, TimezoneMo
 ### StringTimezoneMother
 
 - `create(*, value: str | None = None) -> str`
+
+### TimeMother
+
+- `create(*, value: time | None = None, start_time: time | None = None, end_time: time | None = None) -> time`
+
+### StringTimeMother
+
+- `create(*, value: str | None = None, start_time: time | None = None, end_time: time | None = None) -> str`
+- `invalid_value() -> str`
+
+Generated times have no timezone. Range bounds with a timezone raise `ValueError`.
+
+### DurationMother
+
+- `create(*, value: timedelta | None = None, min: timedelta = timedelta(days=-100), max: timedelta = timedelta(days=100)) -> timedelta`
+- `positive(*, max: timedelta = timedelta(days=100)) -> timedelta`
+- `positive_or_zero(*, max: timedelta = timedelta(days=100)) -> timedelta`
+- `negative(*, min: timedelta = timedelta(days=-100)) -> timedelta`
+- `negative_or_zero(*, min: timedelta = timedelta(days=-100)) -> timedelta`
 
 ## ULID Identifiers
 

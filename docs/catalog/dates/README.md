@@ -11,7 +11,13 @@ The package requires Faker 36.1 or newer, whose runtime dependencies no longer i
 
 ```python
 from object_mother_pattern import DateMother, DatetimeMother, StringDateMother, StringDatetimeMother
-from object_mother_pattern.mothers.dates import StringTimezoneMother, TimezoneMother
+from object_mother_pattern.mothers.dates import (
+    DurationMother,
+    StringTimeMother,
+    StringTimezoneMother,
+    TimeMother,
+    TimezoneMother,
+)
 ```
 
 ## Catalog
@@ -24,6 +30,9 @@ from object_mother_pattern.mothers.dates import StringTimezoneMother, TimezoneMo
 | `StringDatetimeMother` | Datetime strings for parser and API-boundary tests. |
 | `TimezoneMother` | Timezone objects. |
 | `StringTimezoneMother` | Timezone names as strings. |
+| `TimeMother` | `time` values without timezone, inside an optional range. |
+| `StringTimeMother` | ISO 8601 time strings without timezone. |
+| `DurationMother` | `timedelta` values with ranges and sign helpers. |
 
 ## Example
 

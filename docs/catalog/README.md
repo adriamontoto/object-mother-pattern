@@ -55,12 +55,15 @@ See [Primitive Mothers](primitives/README.md) for method-level guidance and exam
 | `StringDatetimeMother` | ISO-like datetime strings. |
 | `TimezoneMother` | `tzinfo` timezone objects. |
 | `StringTimezoneMother` | Timezone names as strings. |
+| `TimeMother` | `time` values without timezone. |
+| `StringTimeMother` | ISO 8601 time strings. |
+| `DurationMother` | `timedelta` values. |
 
 Import:
 
 ```python
 from object_mother_pattern import DateMother, DatetimeMother, StringDateMother, StringDatetimeMother
-from object_mother_pattern.mothers.dates import StringTimezoneMother, TimezoneMother
+from object_mother_pattern.mothers.dates import DurationMother, StringTimezoneMother, TimeMother, TimezoneMother
 ```
 
 See [Date And Time Mothers](dates/README.md) for boundary and deterministic-test guidance.

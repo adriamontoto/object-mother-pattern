@@ -229,7 +229,7 @@ The package includes mothers for:
 | --- | --- |
 | Models | `BaseMother`, `EnumerationMother`, `ListMother`, `DictMother` |
 | Primitives | `BooleanMother`, `BytesMother`, `FloatMother`, `IntegerMother`, `StringMother` |
-| Dates | `DateMother`, `DatetimeMother`, `StringDateMother`, `StringDatetimeMother`, timezone mothers |
+| Dates | `DateMother`, `DatetimeMother`, `StringDateMother`, `StringDatetimeMother`, times, durations, timezone mothers |
 | Identifiers | UUID mothers, ULIDs, language tags, Spanish identifiers, world/country code identifiers |
 | Internet | URLs, domains, hosts, ports, IP addresses, networks, MAC addresses, email addresses, user agents, media types, semantic versions |
 | Money | IBANs, currency codes, credit cards by brand, Bitcoin wallet values |

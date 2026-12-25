@@ -60,7 +60,7 @@ develop = ['pre-commit>=3.0.0']
 format = ['ruff>=0.11.10']
 lint = [
     'ruff>=0.11.10',
-    'mypy[reports]>=1.0.0',
+    'ty>=0.0.102',
     { include-group = 'test' },
     { include-group = 'types' },
 ]
@@ -117,6 +117,7 @@ link-mode = 'clone'
 
 [tool.pytest.ini_options]
 pythonpath = '.'
+testpaths = ['tests']
 addopts = [
     '--strict-config',  # fail if an unregistered option is used
     '--strict-markers', # fail if an unregistered marker is used
@@ -223,15 +224,11 @@ known-first-party = ['object_mother_pattern']
 combine-as-imports = true
 
 
-[tool.mypy]
-strict = true
-warn_unreachable = true
-enable_error_code = [
-    'redundant-expr',
-    'possibly-undefined',
-    'truthy-bool',
-    'explicit-override',
-]
+[tool.ty.rules]
+missing-override-decorator = 'error'
+missing-type-argument = 'error'
+possibly-unresolved-reference = 'warn'
+unsound-return = 'error'
 
 
 [tool.semantic_release]

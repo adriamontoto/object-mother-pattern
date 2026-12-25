@@ -365,7 +365,7 @@ def test_vehicle_plate_mother_mother_for_plate_type_method_no_match() -> None:
         expected_exception=AssertionError,
         match="Expected code to be unreachable, but got: 'unknown'",
     ):
-        VehiclePlateMother._mother_for_plate_type(plate_type='unknown')  # type: ignore[arg-type]
+        VehiclePlateMother._mother_for_plate_type(plate_type='unknown')  # type: ignore[ty:invalid-argument-type]
 
 
 @mark.unit_testing

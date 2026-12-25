@@ -99,7 +99,7 @@ class VinMother(BaseMother[str]):
         return StringMother.invalid_value()
 
     @classmethod
-    def _calculate_check_digit(cls, vin: str) -> str:
+    def _calculate_check_digit(cls, *, vin: str) -> str:
         """
         Calculate the ISO 3779 / North American check digit of a 17 character VIN. The character at the check digit
         position is ignored because its weight is 0.

@@ -85,7 +85,7 @@ def test_base_mother_init_method_abstract_class() -> None:
         expected_exception=TypeError,
         match=r"(?:Can't instantiate abstract class BaseMother with abstract method create|Can't instantiate abstract class BaseMother without an implementation for abstract method 'create')",  # noqa: E501
     ):
-        BaseMother()  # type: ignore[abstract]
+        BaseMother()  # type: ignore[ty:abstract-class-instantiation]
 
 
 @mark.unit_testing
@@ -97,7 +97,7 @@ def test_base_mother_init_subclass_method_invalid_type() -> None:
         match=r'BaseMother\[.*\] <<<.*>>> must be a type. Got <<<.*>>> type.',
     ):
 
-        class BooleanMother(BaseMother[value]):  # type: ignore[valid-type]
+        class BooleanMother(BaseMother[value]):  # type: ignore[ty:invalid-type-form]
             pass
 
 
@@ -108,7 +108,7 @@ def test_base_mother_init_subclass_method_without_parameterization() -> None:
         match=escape(pattern='BaseMother must be parameterized, e.g. "class BooleanMother(BaseMother[bool])".'),
     ):
 
-        class BooleanMother(BaseMother):  # type: ignore[type-arg]
+        class BooleanMother(BaseMother):  # type: ignore[ty:missing-type-argument]
             pass
 
 

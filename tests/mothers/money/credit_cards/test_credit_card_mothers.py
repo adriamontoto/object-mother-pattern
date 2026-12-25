@@ -110,7 +110,7 @@ def test_credit_card_mother_mother_for_brand_method_no_match() -> None:
         expected_exception=AssertionError,
         match="Expected code to be unreachable, but got: 'unknown'",
     ):
-        CreditCardMother._mother_for_brand(brand='unknown')  # type: ignore[arg-type]
+        CreditCardMother._mother_for_brand(brand='unknown')  # type: ignore[ty:invalid-argument-type]
 
 
 @mark.unit_testing

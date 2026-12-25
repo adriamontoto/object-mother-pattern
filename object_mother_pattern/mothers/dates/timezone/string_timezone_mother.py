@@ -34,7 +34,8 @@ class StringTimezoneMother(BaseMother[str]):
     @classmethod
     @override
     def create(cls, *, value: str | None = None) -> str:
-        """Creates a timezone name as a string.
+        """
+        Create a timezone name as a string.
 
         Args:
             value: A specific timezone name to use. If None, a random one is generated.

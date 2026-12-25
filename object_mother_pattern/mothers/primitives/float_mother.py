@@ -165,8 +165,8 @@ class FloatMother(BaseMother[float]):
 
         return float(max if exclude_min else min)
 
-    @override
     @classmethod
+    @override
     def invalid_type(cls, *, remove_types: Iterable[type[Any]] | None = None) -> Any:  # noqa: C901
         """
         Create an invalid type.

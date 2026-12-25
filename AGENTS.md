@@ -97,6 +97,7 @@ Test conventions:
 
 - Tests live under `tests/` and mirror package structure.
 - Test files use `test_*.py` naming.
+- Do not add parametrized tests; use separate test functions for distinct cases.
 - Existing tests use `pytest.mark.unit_testing`.
 - Assertions are plain `assert`; Ruff permits `assert` in test files.
 - Prefer focused tests near the mother being changed.
@@ -109,15 +110,19 @@ Coverage is configured in `pyproject.toml` with branch coverage enabled for `obj
 The canonical style is defined in `pyproject.toml`.
 
 - Format with Ruff: `make format`
-- Lint and type-check with Ruff and mypy: `make lint`
+- Lint and type-check with Ruff and ty: `make lint`
 - Ruff line length is `120`.
 - Ruff format uses single quotes and spaces for indentation.
-- Mypy runs in strict mode.
+- Ty runs with the project rules configured in `pyproject.toml`.
 - Imports are sorted by Ruff/isort with `object_mother_pattern` as first-party.
 - Public modules and classes use docstrings following the existing PEP 257 style.
+- Always use multiline docstrings with the opening and closing triple quotes on separate lines; do not use one-line docstrings.
+- Test modules, test functions, and test helpers carry no docstrings; name each test after the behavior it checks.
+- Keep each error message as one string on one line, in `raise` statements and in `match=`. Do not split it to fit the line length; add `# noqa: E501`, and `# fmt: skip` where Ruff would wrap it.
+- In Markdown files, keep each paragraph and list item on one line in new or changed text; do not hard-wrap prose.
 - Keep runtime code compatible with Python `>=3.11`.
 - When using `typing.override`, preserve the existing compatibility pattern that imports `version_info` first, then imports `override` from `typing` on Python 3.12+ and `typing_extensions` otherwise.
-- Use existing `value_object_pattern` validators for argument validation when nearby code does so.
+- Validate arguments with `value_object_pattern` value objects, passing `title=cls.__name__` and `parameter`. Raise manually only when no value object fits, with the same message format: `Title parameter <<<value>>> must be ...`.
 
 Architecture conventions:
 
@@ -127,6 +132,7 @@ Architecture conventions:
 - Keep domain mothers in the closest existing category under `object_mother_pattern/mothers/`.
 - Add public exports only when the mother is intended for package users.
 - Keep static data files, such as word or region lists, under the relevant `utils/` package.
+- Document every public mother by name in both `docs/catalog/` and `skills/object-mother-pattern/`.
 
 ## Content Lists
 

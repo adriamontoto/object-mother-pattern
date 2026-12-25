@@ -121,7 +121,7 @@ def test_full_name_mother_create_method_invalid_full_name_case_type() -> None:
     string_case = StringMother.invalid_type()
 
     with assert_raises(
-        TypeError,
+        expected_exception=TypeError,
         match=escape(pattern=f'FullNameMother string_case <<<{string_case}>>> must be from the enumeration <<<StringCase>>>. Got <<<{type(string_case).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
         FullNameMother.create(string_case=string_case)

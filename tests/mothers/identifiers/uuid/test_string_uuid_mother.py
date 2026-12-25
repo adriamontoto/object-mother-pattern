@@ -79,7 +79,7 @@ def test_string_uuid_mother_create_method_invalid_exclude_versions_type() -> Non
         expected_exception=TypeError,
         match=escape(pattern=f'UuidMother exclude_versions <<<{exclude_versions}>>> must be a set. Got <<<{type(exclude_versions).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
-        StringUuidMother.create(exclude_versions=exclude_versions)  # type: ignore[arg-type]
+        StringUuidMother.create(exclude_versions=exclude_versions)  # type: ignore[ty:invalid-argument-type]
 
 
 @mark.unit_testing

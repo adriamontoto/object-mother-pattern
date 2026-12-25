@@ -40,7 +40,7 @@ def test_username_mother_create_method_invalid_value_type() -> None:
     value = UsernameMother.invalid_type()
 
     with assert_raises(
-        TypeError,
+        expected_exception=TypeError,
         match=escape(pattern=f'UsernameMother value <<<{value}>>> must be a string. Got <<<{type(value).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
         UsernameMother.create(value=value)
@@ -51,7 +51,7 @@ def test_username_mother_create_method_invalid_min_length_type() -> None:
     min_length = IntegerMother.invalid_type()
 
     with assert_raises(
-        TypeError,
+        expected_exception=TypeError,
         match=escape(pattern=f'UsernameMother min_length <<<{min_length}>>> must be an integer. Got <<<{type(min_length).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
         UsernameMother.create(min_length=min_length)
@@ -62,7 +62,7 @@ def test_username_mother_create_method_invalid_max_length_type() -> None:
     max_length = IntegerMother.invalid_type()
 
     with assert_raises(
-        TypeError,
+        expected_exception=TypeError,
         match=escape(pattern=f'UsernameMother max_length <<<{max_length}>>> must be an integer. Got <<<{type(max_length).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
         UsernameMother.create(max_length=max_length)
@@ -73,7 +73,7 @@ def test_username_mother_create_method_invalid_separator_type() -> None:
     separators = StringMother.invalid_type()
 
     with assert_raises(
-        TypeError,
+        expected_exception=TypeError,
         match=escape(pattern=f'UsernameMother separators <<<{separators}>>> must be a string. Got <<<{type(separators).__name__}>>> type.'),  # noqa: E501
     ):  # fmt: skip
         UsernameMother.create(separators=separators)
@@ -84,7 +84,8 @@ def test_username_mother_create_method_min_length_less_than_one() -> None:
     min_length = IntegerMother.negative()
 
     with assert_raises(
-        ValueError, match=escape(pattern=f'UsernameMother min_length <<<{min_length}>>> must be a positive integer.')
+        expected_exception=ValueError,
+        match=escape(pattern=f'UsernameMother min_length <<<{min_length}>>> must be a positive integer.'),
     ):
         UsernameMother.create(min_length=min_length)
 
@@ -94,7 +95,8 @@ def test_username_mother_create_method_max_length_less_than_one() -> None:
     max_length = IntegerMother.negative()
 
     with assert_raises(
-        ValueError, match=escape(pattern=f'UsernameMother max_length <<<{max_length}>>> must be a positive integer.')
+        expected_exception=ValueError,
+        match=escape(pattern=f'UsernameMother max_length <<<{max_length}>>> must be a positive integer.'),
     ):
         UsernameMother.create(max_length=max_length)
 
@@ -105,7 +107,7 @@ def test_username_mother_create_method_min_length_greater_than_max_length() -> N
     max_value = IntegerMother.create(min=17, max=32)
 
     with assert_raises(
-        ValueError,
+        expected_exception=ValueError,
         match=escape(pattern=f'UsernameMother min_length <<<{max_value}>>> must be lower than or equal to max_length <<<{min_value}>>>.'),  # noqa: E501
     ):  # fmt: skip
         UsernameMother.create(min_length=max_value, max_length=min_value)

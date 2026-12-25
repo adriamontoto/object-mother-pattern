@@ -13,7 +13,7 @@ else:
 if version_info >= (3, 14):
     from uuid import uuid7  # pragma: no cover
 else:
-    from uuid6 import uuid7  # type: ignore  # pragma: no cover
+    from uuid6 import uuid7  # pragma: no cover
 
 
 from uuid import UUID
@@ -68,4 +68,6 @@ class UuidV7Mother(BaseMother[UUID]):
 
             return value
 
-        return uuid7()
+        uuid: UUID = uuid7()
+
+        return uuid

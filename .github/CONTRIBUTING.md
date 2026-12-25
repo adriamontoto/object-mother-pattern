@@ -128,7 +128,7 @@ The project provides a [`Makefile`](https://github.com/adriamontoto/object-mothe
 - **Environment Setup:** Run `make setup` to create a virtual environment, install all dependencies (development + production), and install pre-commit hooks. Run `make setup-all` to set up all configured Python versions.
 - **Install Dependencies:** Run `make install` to install all dependencies (development + production), use the `GROUP` variable to install only a specific group of dependencies (all, coverage, format, lint, release, test, types).
 - **Code Formatting:** Run `make format` to automatically format code using Ruff ([PEP 8](https://peps.python.org/pep-0008) and [PEP 257](https://peps.python.org/pep-0257) compliance), most style issues are auto-corrected.
-- **Linting:** Run `make lint` to check code quality using Ruff and mypy for static analysis and type checking.
+- **Linting:** Run `make lint` to check code quality using Ruff and ty for static analysis and type checking.
 - **Testing:** Run `make test` to execute all tests. Run `make test-all` to execute all tests for all configured Python versions.
 - **Coverage:** Run `make coverage` to generate a test coverage report. Run `make coverage-all` to generate a test coverage report for all configured Python versions.
 - **Build:** Run `make build-code` to build the project.

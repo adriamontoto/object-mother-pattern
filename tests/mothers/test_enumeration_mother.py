@@ -31,7 +31,7 @@ def test_enumeration_mother_init_subclass_method_invalid_type() -> None:
         match=r'EnumerationMother\[.*\] <<<.*>>> must be an Enum subclass. Got <<<.*>>> type.',
     ):
 
-        class BooleanMother(EnumerationMother[value]):  # type: ignore[valid-type]
+        class BooleanMother(EnumerationMother[value]):  # type: ignore[ty:invalid-type-form]
             pass
 
 
@@ -42,7 +42,7 @@ def test_enumeration_mother_init_subclass_method_without_parameterization() -> N
         match=escape(pattern='EnumerationMother must be parameterized, e.g. "class ColorMother(EnumerationMother[ColorEnumeration])".'),  # noqa: E501
     ):  # fmt: skip
 
-        class ColorMother(EnumerationMother):  # type: ignore[type-arg]
+        class ColorMother(EnumerationMother):  # type: ignore[ty:missing-type-argument]
             pass
 
 

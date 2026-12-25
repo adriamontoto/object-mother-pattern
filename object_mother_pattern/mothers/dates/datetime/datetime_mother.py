@@ -183,7 +183,7 @@ class DatetimeMother(BaseMother[datetime]):
         return start + timedelta(microseconds=randint(a=0, b=microseconds))  # noqa: S311
 
     @classmethod
-    def _force_utc(cls, date: datetime) -> datetime:
+    def _force_utc(cls, *, date: datetime) -> datetime:
         """
         Convert a datetime to UTC. A datetime without a timezone is taken as UTC.
 

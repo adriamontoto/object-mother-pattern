@@ -106,7 +106,7 @@ class IbanMother(BaseMother[str]):
             IbanValueObject(value=value, title=cls.__name__)
             return value
 
-        code = cls._pick_country(country_code)
+        code = cls._pick_country(country_code=country_code)
         length = cls._COUNTRY_LENGTHS[code]
         bban_length = length - 4
 
@@ -130,7 +130,7 @@ class IbanMother(BaseMother[str]):
         return StringMother.invalid_value()
 
     @classmethod
-    def _pick_country(cls, country_code: str | None) -> str:
+    def _pick_country(cls, *, country_code: str | None) -> str:
         """
         Pick and validate the country code used to generate an IBAN.
 

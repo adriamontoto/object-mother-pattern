@@ -2,6 +2,13 @@
 
 <!-- version list -->
 
+## v3.17.1 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- Update package versions and remove deprecated constraints
+  ([`5b7a92f`](https://github.com/adriamontoto/object-mother-pattern/commit/5b7a92fc9cd7f8ea71cdee27294655d9662556c3))
+
 ## v3.17.0 (2026-12-25)
 
 ### 🐛 Bug Fixes
